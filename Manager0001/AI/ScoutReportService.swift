@@ -33,11 +33,17 @@ struct ScoutInput: Hashable {
 
 /// The grounding check every AI digest must pass. Unit tested.
 enum ScoutValidator {
-    /// Keeps only items that cite at least one link, cite nothing outside the input set, and whose
+    /// Keeps only items that cite at least one supplied item (by link, or by the short ref the prompt
+    /// gave it), cite nothing outside the input set, and whose
     /// confidence matches the number of independent sources behind the cited links.
     static func validate(json text: String, input: [ScoutInput], requireBlurb: Bool = true) -> [ScoutItem] {
         guard let raw = parse(text) else { return [] }
         let byLink = Dictionary(input.map { ($0.link, $0) }, uniquingKeysWith: { a, _ in a })
+        // The prompt gives each item a short ref that stands for its link.
+        var linkForRef: [String: String] = [:]
+        for (index, item) in input.enumerated() {
+            linkForRef[Prompts.ref(index).lowercased()] = item.link
+        }
         var result: [ScoutItem] = []
 
         for entry in raw {
@@ -45,7 +51,9 @@ enum ScoutValidator {
             let blurb = tidy((entry["blurb"] as? String) ?? "")
             let confidenceText = ((entry["confidence"] as? String) ?? "").trimmingCharacters(in: .whitespaces).capitalized
             let rawLinks = (entry["sourceLinks"] as? [Any]) ?? (entry["source_links"] as? [Any]) ?? (entry["links"] as? [Any]) ?? []
-            let links = rawLinks.compactMap { ($0 as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) }
+            let links = rawLinks
+                .compactMap { ($0 as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .map { cited in byLink[cited] != nil ? cited : (linkForRef[cited.lowercased()] ?? cited) }
 
             guard !headline.isEmpty, !(requireBlurb && blurb.isEmpty) else { continue }
             guard !links.isEmpty else { continue }

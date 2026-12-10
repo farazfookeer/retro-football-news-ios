@@ -79,6 +79,23 @@ import Testing
         #expect(ScoutValidator.validate(json: snake, input: input).count == 1)
     }
 
+    @Test func shortRefsStandForTheSuppliedLinks() {
+        // The prompt gives each item a ref; the model cites refs and they are turned back into links.
+        let prompt = Prompts.digestUser(items: input, summaryLimit: 160)
+        #expect(prompt.contains("ref: S1 | Frimpong linked with Juventus switch"))
+        #expect(prompt.contains("ref: S4"))
+        #expect(!prompt.contains("https://"))
+        let text = json([
+            item("Juventus keen on Frimpong", "Strong", ["S1"]),
+            item("Lower case ref", "Thin", ["s3"]),
+            item("A ref that was never supplied", "Thin", ["S9"])
+        ].joined(separator: ","))
+        let valid = ScoutValidator.validate(json: text, input: input)
+        #expect(valid.map { $0.headline } == ["Juventus keen on Frimpong", "Lower case ref"])
+        #expect(valid[0].sourceLinks == ["https://example.com/1"])
+        #expect(valid[1].sourceLinks == ["https://example.com/3"])
+    }
+
     @Test func rubbishGivesNothing() {
         #expect(ScoutValidator.validate(json: "I could not find anything.", input: input).isEmpty)
         #expect(ScoutValidator.validate(json: "", input: input).isEmpty)

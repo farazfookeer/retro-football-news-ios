@@ -32,7 +32,7 @@ struct ResultsView: View {
         let formTeams: [Team] = currentClub.flatMap { app.team($0) }.map { [$0] } ?? app.followed
         VStack(spacing: 0) {
             SectionBar(title: "Results", meta: app.matchDataMeta, primaryHex: tintHex)
-            MissingDataNote()
+            MissingDataNote(club: currentClub)
             MatchFilterBar(club: $club, competition: $competition, available: availableCompetitions)
             ScrollView {
                 LazyVStack(spacing: 0) {

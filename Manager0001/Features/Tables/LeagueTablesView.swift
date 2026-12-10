@@ -111,8 +111,7 @@ struct LeagueTablesView: View {
 
     private func headerRow(showsGoals: Bool) -> some View {
         HStack(spacing: 0) {
-            Color.clear.frame(width: 4, height: 1)
-            header("Pos", .position).frame(width: TableColumns.pos + 4)
+            header("No", .position).frame(width: TableColumns.pos + 8)
             header("Club", .name, alignment: .leading)
             header("P", .played).frame(width: TableColumns.num)
             header("W", .won).frame(width: TableColumns.num)

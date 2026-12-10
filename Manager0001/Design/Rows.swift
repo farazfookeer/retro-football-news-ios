@@ -88,7 +88,7 @@ struct FixtureRow: View {
                     .lineLimit(1)
                 TextTag(text: model.competitionTag)
             }
-            .frame(width: 58, alignment: .leading)
+            .frame(width: 76, alignment: .leading)
             VStack(alignment: .leading, spacing: 1) {
                 Text("\(model.home) v \(model.away)")
                     .font(CMFont.table)
@@ -139,9 +139,9 @@ struct FixtureRow: View {
 
 /// Column widths shared by the table header and rows so the numbers line up like a spreadsheet.
 enum TableColumns {
-    static let pos: CGFloat = 24
-    static let num: CGFloat = 23
-    static let gd: CGFloat = 30
+    static let pos: CGFloat = 26
+    static let num: CGFloat = 22
+    static let gd: CGFloat = 34
     static let pts: CGFloat = 28
     /// Narrow screens drop goals for and against to keep the club name readable.
     static func showsGoals(width: CGFloat) -> Bool { width >= 400 }

@@ -22,6 +22,8 @@ struct RefreshDependencies {
     var engine: AIEngine?
     var notifier: Notifying = SilentNotifier()
     var reloadWidgets: () -> Void = {}
+    /// Where the widget snapshot goes: the shared app group file in the app, a capture in tests.
+    var saveWidgetSnapshot: (WidgetSnapshot) -> Void = { $0.save() }
     var now: () -> Date = Date.init
     /// Background AI runs only when charging or above 30% battery.
     var canRunBackgroundAI: () -> Bool = { true }
@@ -423,6 +425,7 @@ final class RefreshPipeline {
         var label = ""
         var model = ""
         var written = 0
+        settings.lastAIError = nil
 
         for team in followed {
             let result = await service.report(team: team, items: drafts, names: names, now: now)
@@ -443,6 +446,8 @@ final class RefreshPipeline {
                 // An empty digest records that the scout looked and found nothing solid.
                 if error == .validationFailed {
                     context.insert(AIDigest(teamSlug: team.slug, created: now, provider: "", model: "", kind: DigestKind.scout, items: []))
+                } else {
+                    settings.lastAIError = error.plainMessage
                 }
             }
         }
@@ -509,7 +514,7 @@ final class RefreshPipeline {
             scoutIsAI: isAI,
             aiProviderLabel: isAI ? digest?.provider : nil
         )
-        snapshot.save()
+        deps.saveWidgetSnapshot(snapshot)
     }
 
     private func scheduleMatchdayReminders(followedSlugs: Set<String>, names: NameResolver, now: Date) {

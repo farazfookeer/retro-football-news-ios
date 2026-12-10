@@ -1,4 +1,5 @@
 import Foundation
+import os
 #if canImport(FoundationModels)
 import FoundationModels
 
@@ -19,7 +20,7 @@ struct GeneratedDigestItem {
     var blurb: String
     @Guide(description: "Strong for three or more independent sources, Mixed for two, Thin for one", .anyOf(["Strong", "Mixed", "Thin"]))
     var confidence: String
-    @Guide(description: "Links copied exactly from the supplied items that support this item", .minimumCount(1))
+    @Guide(description: "Refs of the supplied items that support this item, copied exactly, such as S3", .minimumCount(1))
     var sourceLinks: [String]
 }
 
@@ -52,6 +53,8 @@ struct AppleOnDeviceProvider: AIProvider {
         } catch let error as AIError {
             throw error
         } catch {
+            // The error type only, never the prompt, so nothing the user reads ends up in the log.
+            Logger(subsystem: "manager0001", category: "ai").error("On-device generation failed: \(String(describing: type(of: error)), privacy: .public) \(String(describing: error).prefix(300), privacy: .public)")
             throw Self.map(error)
         }
     }
@@ -89,7 +92,9 @@ struct AppleOnDeviceProvider: AIProvider {
                 return .badResponse("On-device AI could not finish. Try again.")
             }
         }
-        return .badResponse("On-device AI could not finish. Try again.")
+        // Anything else comes from the system's model manager, for example when the model's files
+        // are not installed (as in a simulator that reports the model as available).
+        return .unavailable("Apple's on-device model could not be used just now. Try again later.")
     }
 }
 #endif

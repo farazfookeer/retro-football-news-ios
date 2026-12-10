@@ -121,7 +121,7 @@ struct PopupMenuPanel: View {
 
     var body: some View {
         let width = min(max(state.anchor.width, 220), bounds.width - 16)
-        let wanted = CGFloat(state.items.count) * rowHeight + 4
+        let wanted = state.items.reduce(CGFloat(4)) { $0 + ($1.isHeading ? 26 : rowHeight) }
         let spaceBelow = bounds.height - state.anchor.maxY - 8
         let spaceAbove = state.anchor.minY - 8
         let opensDown = spaceBelow >= min(wanted, 200) || spaceBelow >= spaceAbove

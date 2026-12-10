@@ -7,6 +7,12 @@ import Testing
 @MainActor
 @Suite struct RefreshPipelineTests {
     private let now = Fixtures.date("2026-12-10T19:00:00Z")
+    /// Widget snapshots are captured here, never written to the real shared container.
+    private let snapshots = SnapshotBox()
+
+    final class SnapshotBox {
+        var items: [WidgetSnapshot] = []
+    }
 
     private struct World {
         var container: ModelContainer
@@ -94,6 +100,7 @@ import Testing
             engine: engine ? world.engine : nil,
             notifier: world.notifier,
             reloadWidgets: {},
+            saveWidgetSnapshot: { [snapshots] in snapshots.items.append($0) },
             now: { clock },
             canRunBackgroundAI: { true },
             catalogue: FeedCatalogue.load()
@@ -186,6 +193,29 @@ import Testing
         #expect(!report.aiRan)
     }
 
+    @Test func theWidgetSnapshotDescribesThePrimaryClub() async {
+        let world = makeWorld()
+        world.settings.classicNames = true
+        await pipeline(world, engine: false).run()
+        let snapshot = snapshots.items.last
+        #expect(snapshot?.clubName == "Liverpool")
+        #expect(snapshot?.clubCode == "LIV")
+        #expect(snapshot?.primaryHex == "C8102E")
+        // Position always comes from the current-season table.
+        #expect(snapshot?.positionText.hasSuffix("in Premier League") == true)
+        #expect(snapshot?.positionText.first?.isNumber == true)
+        // Next fixture after "now" is Arsenal away on 13 December.
+        #expect(snapshot?.nextMatch?.opponent == "Arsenal")
+        #expect(snapshot?.nextMatch?.isHome == false)
+        #expect(snapshot?.nextMatch?.competition == "LGE")
+        #expect(snapshot?.headline?.title == "Frimpong linked with Juventus switch in January")
+        #expect(snapshot?.headline?.isGossip == true)
+        // With no AI report the Scout widget falls back to gossip headlines, not labelled as AI.
+        #expect(snapshot?.scoutIsAI == false)
+        #expect(snapshot?.scoutLines.first?.headline == "Frimpong linked with Juventus switch in January")
+        #expect(snapshot?.scoutLines.first?.confidence == nil)
+    }
+
     @Test func matchFilesUseConditionalRequestsOnTheNextRefresh() async {
         let world = makeWorld()
         await pipeline(world, engine: false).run()
@@ -231,7 +261,7 @@ import Testing
         // One grounded item, one citing a link that was never supplied, one with the wrong rating.
         let answer = """
         {"items":[
-          {"headline":"Juventus keen on Frimpong","blurb":"Two outlets say the Italian club are monitoring the full-back.","confidence":"Mixed","sourceLinks":["https://bbc.example/frimpong"]},
+          {"headline":"Juventus keen on Frimpong","blurb":"Two outlets say the Italian club are monitoring the full-back.","confidence":"Mixed","sourceLinks":["S1"]},
           {"headline":"Invented bid","blurb":"Made up.","confidence":"Thin","sourceLinks":["https://made-up.example/1"]},
           {"headline":"Over-rated","blurb":"One source only.","confidence":"Strong","sourceLinks":["https://bbc.example/chelsea"]}
         ]}
@@ -254,7 +284,8 @@ import Testing
         // On-device runs are never counted against the cloud cap.
         #expect(world.meter.requestsThisMonth == 0)
         // Only headlines, short summaries, sources and links were sent.
-        #expect(world.device.lastUser.contains("link: https://"))
+        #expect(world.device.lastUser.contains("ref: S1"))
+        #expect(!world.device.lastUser.contains("https://"))
         #expect(world.device.calls >= 1)
     }
 

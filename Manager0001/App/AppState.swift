@@ -66,6 +66,7 @@ final class AppState {
     private(set) var tables: [String: [TableRow]] = [:]
     var availability: AIAvailabilityState = .deviceNotEligible
     private(set) var isRefreshing = false
+    @ObservationIgnored private var sampleRequested = false
     var lastAIError: String?
 
     private(set) var screen: Screen = .inbox
@@ -130,7 +131,38 @@ final class AppState {
         availability = engine.availability()
         reload()
         if let active = activeTeam ?? primaryTeam { tablesLeague = active.leagueCode }
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-demoScoutReport") { insertDemoScoutReport() }
+        #endif
     }
+
+    #if DEBUG
+    /// Debug builds only, behind the `-demoScoutReport` launch argument: fills the Scout Report with
+    /// items built straight from stored gossip so its layout can be checked where no AI can run.
+    /// The badge reads "AI · demo", so it can never be mistaken for a real report.
+    private func insertDemoScoutReport() {
+        for digest in digests where digest.kind == DigestKind.scout { context.delete(digest) }
+        var reports: [[ScoutItem]] = []
+        for team in followed {
+            let gossip = news.filter { $0.kind == NewsKind.gossip && $0.teamSlugs.contains(team.slug) }.prefix(3)
+            let items = gossip.map { item -> ScoutItem in
+                let sources = Set([item.source] + item.alsoReportedBy).count
+                return ScoutItem(
+                    headline: item.title,
+                    blurb: "Demo item for layout checks. \(item.source) carries this story.",
+                    confidence: Confidence.forSourceCount(sources).rawValue,
+                    sourceLinks: [item.link],
+                    teamSlug: team.slug
+                )
+            }
+            reports.append(Array(items))
+            context.insert(AIDigest(teamSlug: team.slug, created: Date(), provider: "demo", model: "demo", kind: DigestKind.scout, items: Array(items)))
+        }
+        context.insert(AIDigest(teamSlug: nil, created: Date(), provider: "demo", model: "demo", kind: DigestKind.scout, items: ScoutReportService.merge(reports)))
+        try? context.save()
+        reload()
+    }
+    #endif
 
     static func bundledTeams(bundle: Bundle = .main) -> [TeamInfo] {
         guard let url = bundle.url(forResource: "Teams", withExtension: "json"),
@@ -332,6 +364,10 @@ final class AppState {
             await runPipeline(trigger: trigger, showProgress: true)
             overlays.processing = nil
             isRefreshing = false
+            if sampleRequested {
+                sampleRequested = false
+                skipWithSampleData()
+            }
         }
     }
 
@@ -381,9 +417,8 @@ final class AppState {
     }
 
     var editionMeta: String {
-        guard let date = settings.lastEditionDate else {
-            return settings.sampleMode ? "Sample data" : "No edition yet"
-        }
+        if settings.sampleMode { return "Sample data" }
+        guard let date = settings.lastEditionDate else { return "No edition yet" }
         let label = settings.lastEditionLabel.isEmpty ? "Edition" : settings.lastEditionLabel
         let day = Calendar.current.isDateInToday(date) ? "" : " \(Wording.shortDay(date))"
         return "\(label), updated\(day) \(Wording.time(date))"
@@ -466,6 +501,18 @@ final class AppState {
     }
 
     // MARK: Sample data and reset
+
+    /// "Skip, use sample data" during onboarding. If a refresh is still running (the picker loads
+    /// the league files for its positions), the sample is installed as soon as that finishes, so the
+    /// two never write to the store at the same time.
+    func skipWithSampleData() {
+        if isRefreshing {
+            sampleRequested = true
+            return
+        }
+        loadSampleData()
+        finishOnboarding()
+    }
 
     func loadSampleData() {
         guard let sample = SampleData.load() else { return }

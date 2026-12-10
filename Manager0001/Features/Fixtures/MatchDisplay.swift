@@ -83,13 +83,23 @@ struct MatchFilterBar: View {
 
 /// "Copa del Rey: no open data found", so a missing competition is never silently absent.
 struct MissingDataNote: View {
+    /// The club the screen is filtered to, or nil for all followed clubs.
+    var club: String?
     @Environment(AppState.self) private var app
     @Environment(AppSettings.self) private var settings
 
+    private var missing: [Competition] {
+        var all = settings.missingCompetitions.compactMap { Competition(rawValue: $0) }.filter { $0 != .league }
+        if let team = app.team(club), let league = LeagueInfo.find(team.leagueCode) {
+            let relevant = Set([Competition.championsLeague] + league.cupCompetitions)
+            all = all.filter { relevant.contains($0) }
+        }
+        return all
+    }
+
     var body: some View {
-        let missing = settings.missingCompetitions.compactMap { Competition(rawValue: $0) }
         if !missing.isEmpty, !settings.sampleMode {
-            Text(missing.map { "\($0.displayName): no open data found" }.joined(separator: ". ") + ". Add a club calendar in Options to fill the gaps.")
+            Text(missing.map { $0.displayName }.joined(separator: ", ") + ": no open data found. Add a club calendar in Options to fill the gaps.")
                 .font(CMFont.small)
                 .foregroundStyle(.black)
                 .padding(.horizontal, 8)

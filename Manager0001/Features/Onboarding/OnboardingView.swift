@@ -48,8 +48,7 @@ struct OnboardingView: View {
                             }
                             HStack(spacing: 6) {
                                 BevelButton(title: "Skip, use sample data") {
-                                    app.loadSampleData()
-                                    app.finishOnboarding()
+                                    app.skipWithSampleData()
                                 }
                                 if !app.followed.isEmpty {
                                     BevelButton(title: "Next", tint: .green) { step = .primary }

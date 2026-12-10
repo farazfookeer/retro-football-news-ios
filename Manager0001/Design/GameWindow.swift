@@ -53,7 +53,8 @@ struct TitleStrip: View {
         }
         .padding(.horizontal, 6)
         .frame(minHeight: 22)
-        .background(LinearGradient(colors: colours, startPoint: .leading, endPoint: .trailing))
+        // The strip stops at the safe area so the system clock stays readable on pale club colours.
+        .background(LinearGradient(colors: colours, startPoint: .leading, endPoint: .trailing), ignoresSafeAreaEdges: [])
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
     }

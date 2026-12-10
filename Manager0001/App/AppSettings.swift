@@ -45,6 +45,8 @@ final class AppSettings {
     var adjustmentsJSON: String { didSet { defaults.set(adjustmentsJSON, forKey: "adjustmentsJSON") } }
 
     var isOffline = false
+    /// Why the last Scout Report could not be written, in plain words. Not persisted.
+    var lastAIError: String?
 
     static let maxFavourites = 5
 

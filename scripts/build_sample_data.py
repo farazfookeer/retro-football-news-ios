@@ -11,7 +11,7 @@ import random
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 teams = json.load(open(os.path.join(HERE, "..", "Manager0001", "Resources", "Teams.json"), encoding="utf-8"))
-rng = random.Random(2001)
+rng = random.Random(2263)
 
 PLAYED_ROUNDS = 15
 matches = []

@@ -26,7 +26,16 @@ struct LeaguePickerView: View {
                         if count > 0 {
                             Text("\(count) selected").font(CMFont.small).foregroundStyle(CM.select)
                         }
-                        Text("▶").font(.custom("Verdana", fixedSize: 10)).foregroundStyle(CM.dim)
+                        // Hand-drawn pointer, not a system symbol.
+                        Path { p in
+                            p.move(to: CGPoint(x: 0, y: 0))
+                            p.addLine(to: CGPoint(x: 8, y: 6))
+                            p.addLine(to: CGPoint(x: 0, y: 12))
+                            p.closeSubpath()
+                        }
+                        .fill(CM.dim)
+                        .frame(width: 8, height: 12)
+                        .accessibilityHidden(true)
                     }
                     .padding(.horizontal, 8)
                     .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)

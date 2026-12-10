@@ -34,27 +34,17 @@ ctx.move(to: CGPoint(x: s, y: 0)); ctx.addLine(to: CGPoint(x: 0, y: 0)); ctx.add
 ctx.addLine(to: CGPoint(x: s - b, y: b)); ctx.addLine(to: CGPoint(x: s - b, y: s - b)); ctx.addLine(to: CGPoint(x: s, y: s))
 ctx.closePath(); ctx.fillPath()
 
-// Yellow title strip, like a selected row.
-ctx.setFillColor(colour(0xF6E05E))
-ctx.fill(CGRect(x: b, y: s - b - 150, width: s - 2 * b, height: 150))
-let stripText = NSAttributedString(string: "MANAGER", attributes: [
-    .font: NSFont(name: "Verdana-Bold", size: 96) ?? NSFont.boldSystemFont(ofSize: 96),
-    .foregroundColor: NSColor.black, .kern: 14
-])
-let stripSize = stripText.size()
-stripText.draw(at: CGPoint(x: (s - stripSize.width) / 2, y: s - b - 150 + (150 - stripSize.height) / 2))
-
 // White "00/01" with a hard black drop shadow.
 let font = NSFont(name: "Verdana-Bold", size: 250) ?? NSFont.boldSystemFont(ofSize: 250)
 let shadowText = NSAttributedString(string: "00/01", attributes: [.font: font, .foregroundColor: NSColor.black])
 let mainText = NSAttributedString(string: "00/01", attributes: [.font: font, .foregroundColor: NSColor.white])
 let textSize = mainText.size()
-let origin = CGPoint(x: (s - textSize.width) / 2, y: 440)
+let origin = CGPoint(x: (s - textSize.width) / 2, y: 520)
 shadowText.draw(at: CGPoint(x: origin.x + 12, y: origin.y - 12))
 mainText.draw(at: origin)
 
 // A small plain football: white disc, black outline, simple pentagon and seams.
-let centre = CGPoint(x: s / 2, y: 265)
+let centre = CGPoint(x: s / 2, y: 310)
 let radius: CGFloat = 130
 ctx.setFillColor(colour(0xFFFFFF))
 ctx.fillEllipse(in: CGRect(x: centre.x - radius, y: centre.y - radius, width: radius * 2, height: radius * 2))

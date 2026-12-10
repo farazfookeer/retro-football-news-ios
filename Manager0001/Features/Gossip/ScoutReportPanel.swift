@@ -6,6 +6,7 @@ struct ScoutReportPanel: View {
     /// The club the report is for, or nil for "All clubs".
     var teamSlug: String?
     @Environment(AppState.self) private var app
+    @Environment(AppSettings.self) private var settings
 
     var body: some View {
         let digest = app.latestDigest(kind: DigestKind.scout, teamSlug: teamSlug)
@@ -42,6 +43,11 @@ struct ScoutReportPanel: View {
                 Text("Written \(Wording.ago(digest.created)).")
                     .font(CMFont.small)
                     .foregroundStyle(CM.dim)
+            } else if let problem = settings.lastAIError {
+                Text(problem)
+                    .font(CMFont.meta)
+                    .foregroundStyle(CM.select)
+                    .fixedSize(horizontal: false, vertical: true)
             } else {
                 Text("No report yet. Tap Ask the scout.")
                     .font(CMFont.meta)

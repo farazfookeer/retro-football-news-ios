@@ -32,7 +32,7 @@ struct FixturesView: View {
         let upcoming = matches.filter { $0.date >= today }
         VStack(spacing: 0) {
             SectionBar(title: "Fixtures", meta: app.matchDataMeta, primaryHex: tintHex)
-            MissingDataNote()
+            MissingDataNote(club: currentClub)
             MatchFilterBar(club: $club, competition: $competition, available: availableCompetitions)
             ScrollViewReader { proxy in
                 ScrollView {
