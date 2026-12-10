@@ -22,7 +22,7 @@ final class Match {
     var penalties: String? // "6-5"
     var leg: Int // 0 = single match, 1 or 2 = leg of a two-legged tie
     var aggregate: String? // "3-2 on aggregate", set on the second leg, home side first
-    var source: String // "openfootball" or "club calendar"
+    var source: String // "fixturedownload", "openfootball" or "club calendar"
 
     init(record: MatchRecord) {
         key = record.key
@@ -154,7 +154,10 @@ enum MatchStage {
 }
 
 enum MatchSource {
+    static let fixtureFeed = "fixturedownload"
     static let openFootball = "openfootball"
+    /// Sources that publish whole competitions, as opposed to one club's calendar.
+    static let wholeCompetition: Set<String> = [fixtureFeed, openFootball]
     static let clubCalendar = "club calendar"
     static let sample = "sample"
 }

@@ -229,6 +229,100 @@ import Testing
         #expect(world.settings.matchFileStatus["Premier League"] == "Up to date")
     }
 
+    // MARK: Fixture feed first, open files as the fallback
+
+    private func feedRow(round: Int, _ date: String, _ home: String, _ away: String, _ score: (Int, Int)? = nil) -> String {
+        let homeScore = score.map { String($0.0) } ?? "null"
+        let awayScore = score.map { String($0.1) } ?? "null"
+        return "{\"RoundNumber\": \(round), \"DateUtc\": \"\(date)\", \"HomeTeam\": \"\(home)\", \"AwayTeam\": \"\(away)\", \"HomeTeamScore\": \(homeScore), \"AwayTeamScore\": \(awayScore)}"
+    }
+
+    /// The same four English matches as the open file, but up to date: the Arsenal game has been played.
+    private func englishFeed(arsenalScore: (Int, Int)? = (1, 3)) -> String {
+        "[" + [
+            feedRow(round: 14, "2026-11-28 15:00:00Z", "Liverpool", "Leeds", (2, 1)),
+            feedRow(round: 15, "2026-12-05 15:00:00Z", "Liverpool", "Chelsea", (0, 2)),
+            feedRow(round: 16, "2026-12-09 20:00:00Z", "Arsenal", "Liverpool", arsenalScore),
+            feedRow(round: 16, "2026-12-12 15:00:00Z", "Chelsea", "Man Utd")
+        ].joined(separator: ",") + "]"
+    }
+
+    @Test func theFixtureFeedIsUsedBeforeTheOpenFiles() async {
+        let world = makeWorld()
+        world.http.respond(to: "feed/json/epl-2026", body: englishFeed())
+        world.http.respond(to: "feed/json/champions-league-2026", body: "[" + feedRow(round: 6, "2026-12-08 20:00:00Z", "Real Madrid", "Porto", (2, 0)) + "]")
+        let report = await pipeline(world, engine: false).run()
+
+        let stored = matches(world)
+        let english = stored.filter { $0.leagueCode == "ENG" }
+        #expect(english.count == 4)
+        #expect(english.allSatisfy { $0.source == MatchSource.fixtureFeed })
+        #expect(english.first { $0.homeSlug == "arsenal" }?.awayGoals == 3)
+        #expect(english.first { $0.homeSlug == "chelsea" }?.awaySlug == "manchester-united")
+        // The open English file was not needed.
+        #expect(world.http.calls(containing: "en.1.json").isEmpty)
+        #expect(world.settings.matchFileStatus["Premier League"] == "4 matches loaded")
+
+        // Spain is not on the mocked feed, so it falls back to the open file and says so.
+        let spanish = stored.filter { $0.leagueCode == "ESP" }
+        #expect(spanish.count == 1)
+        #expect(spanish.allSatisfy { $0.source == MatchSource.openFootball })
+        #expect(world.settings.matchFileStatus["La Liga"] == "1 matches loaded (openfootball)")
+
+        // The Champions League now has data, so it is no longer listed as missing.
+        #expect(stored.contains { $0.competition == Competition.championsLeague.rawValue && $0.homeSlug == "real-madrid" })
+        #expect(!report.missingCompetitions.contains(Competition.championsLeague.rawValue))
+        #expect(report.missingCompetitions.contains(Competition.faCup.rawValue))
+
+        // A live feed with nothing overdue is as of now.
+        #expect(world.settings.matchDataAsOf == now)
+        #expect(report.unmatchedNames.isEmpty)
+    }
+
+    @Test func aFailedFeedFallsBackToTheOpenFilesOnlyWhenNothingFresherIsStored() async {
+        let world = makeWorld()
+        // First run: the feed is down, so the open file fills in.
+        world.http.respond(to: "feed/json/epl-2026", status: 500)
+        await pipeline(world, engine: false).run()
+        #expect(matches(world).filter { $0.leagueCode == "ENG" }.allSatisfy { $0.source == MatchSource.openFootball })
+        #expect(world.settings.matchFileStatus["Premier League"] == "4 matches loaded (openfootball)")
+
+        // Second run: the feed is back and replaces the open file's rows.
+        world.http.respond(to: "feed/json/epl-2026", body: englishFeed())
+        await pipeline(world, engine: false, at: now.addingTimeInterval(3600)).run()
+        #expect(matches(world).filter { $0.leagueCode == "ENG" }.allSatisfy { $0.source == MatchSource.fixtureFeed })
+
+        // Third run: the feed is down again. Its last copy is kept, not swapped for the older open file.
+        world.http.respond(to: "feed/json/epl-2026", status: 500)
+        let openCalls = world.http.calls(containing: "en.1.json").count
+        await pipeline(world, engine: false, at: now.addingTimeInterval(7200)).run()
+        let english = matches(world).filter { $0.leagueCode == "ENG" }
+        #expect(english.count == 4)
+        #expect(english.allSatisfy { $0.source == MatchSource.fixtureFeed })
+        #expect(english.first { $0.homeSlug == "arsenal" }?.awayGoals == 3)
+        #expect(world.http.calls(containing: "en.1.json").count == openCalls)
+        #expect(world.settings.matchFileStatus["Premier League"] == "The server answered 500.")
+    }
+
+    @Test func switchingToAFresherSourceDoesNotAnnounceOldResults() async {
+        let world = makeWorld()
+        // The open file is weeks behind: neither Liverpool match has a score in it.
+        let behind = englishFile
+            .replacingOccurrences(of: ", \"score\": {\"ht\": [1, 0], \"ft\": [2, 1]}", with: "")
+            .replacingOccurrences(of: ", \"score\": {\"ht\": [0, 0], \"ft\": [0, 2]}", with: "")
+            .replacingOccurrences(of: "\"date\": \"2026-12-13\", \"time\": \"16:30\"", with: "\"date\": \"2026-12-09\", \"time\": \"20:00\"")
+        world.http.respond(to: "2026-27/en.1.json", body: behind, etag: "\"en-v0\"")
+        await pipeline(world, engine: false).run()
+        #expect(matches(world).filter { $0.leagueCode == "ENG" && $0.isPlayed }.isEmpty)
+
+        // The feed arrives with every score. Only the match from the last few days is news.
+        world.http.respond(to: "feed/json/epl-2026", body: englishFeed())
+        let report = await pipeline(world, engine: false, at: now.addingTimeInterval(3600)).run()
+        #expect(report.results == ["Arsenal 1-3 Liverpool"])
+        #expect(world.notifier.results == ["Arsenal 1-3 Liverpool"])
+        #expect(matches(world).filter { $0.leagueCode == "ENG" && $0.isPlayed }.count == 3)
+    }
+
     @Test func aNewResultIsReportedAndMatchesFromOtherSeasonsAreDeleted() async {
         let world = makeWorld()
         await pipeline(world, engine: false).run()

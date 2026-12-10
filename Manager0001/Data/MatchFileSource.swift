@@ -22,6 +22,10 @@ enum MatchFileOutcome {
 /// Downloads openfootball `football.json` files: free, open, public-domain match data published as
 /// static JSON on GitHub. No API key, no sign-up and no match data service.
 ///
+/// These files are the fallback: leagues and the Champions League are tried on the fixture feed
+/// first (see `FixtureFeedSource`) because the open files can lag weeks behind real results.
+/// Domestic cups are only ever looked for here.
+///
 /// Verified on 2026-12-10:
 ///  - League files exist for all five leagues at `<season>/<code>.json` (codes en.1, es.1, it.1, de.1, fr.1).
 ///  - No 2026-27 file exists yet for the Champions League or any domestic cup, in this repository or in

@@ -1,7 +1,7 @@
 import Foundation
 
-/// Merges openfootball matches with club calendar matches.
-/// The same match is recognised by both clubs plus a date within one day. openfootball wins for
+/// Merges whole-competition matches (fixture feed or open match files) with club calendar matches.
+/// The same match is recognised by both clubs plus a date within one day. The competition source wins for
 /// scores, the club calendar wins for kick-off times (calendars update faster for TV changes).
 enum MatchMerger {
     static func merge(open: [MatchRecord], calendar: [MatchRecord]) -> [MatchRecord] {

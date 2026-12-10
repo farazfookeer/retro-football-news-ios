@@ -904,30 +904,30 @@
         }
       }
     },
-    "%@. Community-maintained files can lag behind real results by days or weeks.": {
+    "%@. Leagues and the Champions League come from fixturedownload.com, free for personal use. The open files from openfootball are the fallback and can lag behind real results by weeks.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@. Von der Community gepflegte Dateien können den echten Ergebnissen um Tage oder Wochen hinterherhinken."
+            "value": "%@. Ligen und Champions League kommen von fixturedownload.com, kostenlos für den privaten Gebrauch. Die offenen Dateien von openfootball sind der Ersatz und können den echten Ergebnissen um Wochen hinterherhinken."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@. Los archivos mantenidos por la comunidad pueden ir días o semanas por detrás de los resultados reales."
+            "value": "%@. Las ligas y la Champions League vienen de fixturedownload.com, gratis para uso personal. Los archivos abiertos de openfootball son la alternativa y pueden ir semanas por detrás de los resultados reales."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@. Les fichiers tenus par la communauté peuvent avoir des jours ou des semaines de retard sur les résultats réels."
+            "value": "%@. Les championnats et la Champions League viennent de fixturedownload.com, gratuit pour un usage personnel. Les fichiers ouverts d’openfootball servent de secours et peuvent avoir des semaines de retard sur les vrais résultats."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@. I file curati dalla comunità possono essere in ritardo di giorni o settimane rispetto ai risultati reali."
+            "value": "%@. I campionati e la Champions League arrivano da fixturedownload.com, gratuito per uso personale. I file aperti di openfootball sono la riserva e possono essere indietro di settimane rispetto ai risultati reali."
           }
         }
       }
@@ -5114,30 +5114,30 @@
         }
       }
     },
-    "Match data (openfootball, public domain)": {
+    "Match data": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spieldaten (openfootball, gemeinfrei)"
+            "value": "Spieldaten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Datos de partidos (openfootball, dominio público)"
+            "value": "Datos de partidos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Données de match (openfootball, domaine public)"
+            "value": "Données de match"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dati partite (openfootball, pubblico dominio)"
+            "value": "Dati partite"
           }
         }
       }

@@ -28,6 +28,8 @@ struct RefreshDependencies {
     /// Background AI runs only when charging or above 30% battery.
     var canRunBackgroundAI: () -> Bool = { true }
     var catalogue: FeedCatalogue = .load()
+    /// The fixture feed tried first for leagues and the Champions League; `.none` switches it off.
+    var fixtureFeed: FixtureFeedConfig = .load()
 }
 
 enum RefreshTrigger {
@@ -37,7 +39,7 @@ enum RefreshTrigger {
 }
 
 /// The whole refresh as one async function, testable with mocks:
-/// match files and club calendars -> parse -> match club names -> save matches -> (tables are
+/// fixture feed (open match files as fallback) and club calendars -> parse -> match club names -> save matches -> (tables are
 /// computed from the saved matches) -> fetch enabled feeds -> parse -> classify -> match teams ->
 /// de-duplicate -> save -> AI Scout Reports -> widget reload -> "edition ready" notification.
 @MainActor
@@ -45,6 +47,17 @@ final class RefreshPipeline {
     static let keepWindow: TimeInterval = 7 * 86_400
     static let deleteAfter: TimeInterval = 30 * 86_400
     static let aiMinimumGap: TimeInterval = 3 * 3600
+    /// A result is announced only if the match kicked off within this long ago.
+    static let resultNewsWindow: TimeInterval = 4 * 86_400
+
+    /// True when the feed looks out of date: several matches from the last ten days that should have
+    /// finished (kick-off more than two days ago) still have no score. A few postponed matches do
+    /// not trip it.
+    nonisolated static func feedIsBehind(_ records: [MatchRecord], now: Date) -> Bool {
+        let from = now.addingTimeInterval(-10 * 86_400)
+        let to = now.addingTimeInterval(-2 * 86_400)
+        return records.filter { !$0.isPlayed && $0.date > from && $0.date < to }.count >= 5
+    }
 
     let context: ModelContext
     let settings: AppSettings
@@ -147,6 +160,8 @@ final class RefreshPipeline {
     private func refreshMatches(season: String, infos: [TeamInfo], followed: [TeamInfo], directory: TeamDirectory, now: Date) async -> MatchOutcome {
         var outcome = MatchOutcome()
         let source = MatchFileSource(http: deps.http)
+        let feed = FixtureFeedSource(http: deps.http, config: deps.fixtureFeed)
+        let feedNames = FixtureFeedNames(teams: infos, overrides: deps.fixtureFeed.names)
         let existingRows = (try? context.fetch(FetchDescriptor<Match>())) ?? []
 
         // Current season only: anything from another season goes.
@@ -155,13 +170,14 @@ final class RefreshPipeline {
         }
         let currentRows = existingRows.filter { $0.season == season }
         let previous = Dictionary(currentRows.map { ($0.key, $0.record) }, uniquingKeysWith: { a, _ in a })
-        var openRecords = currentRows.filter { $0.source == MatchSource.openFootball }.map { $0.record }
+        var openRecords = currentRows.filter { MatchSource.wholeCompetition.contains($0.source) }.map { $0.record }
         var calendarRecords = currentRows.filter { $0.source == MatchSource.clubCalendar }.map { $0.record }
         let hadSample = currentRows.contains { $0.source == MatchSource.sample }
         var gotRealData = false
 
-        // All five league files are loaded so every table and the club picker can show today's positions.
-        // The Champions League and cup files are only looked for when a followed club could be in them.
+        // All five leagues are loaded so every table and the club picker can show today's positions.
+        // The Champions League and the cups are only looked for when a followed club could be in them.
+        // Each competition is tried on the fixture feed first; the open match files are the fallback.
         let followedLeagues = Set(followed.map { $0.leagueCode })
         var targets = LeagueInfo.all.map { MatchFileSource.leagueTarget($0, season: season) }
         targets += MatchFileSource.targets(leagueCodes: followedLeagues, season: season).filter { $0.competition != .league }
@@ -170,28 +186,42 @@ final class RefreshPipeline {
         var status = settings.matchFileStatus
         var missing: [String] = []
         var unmatched: [String] = []
+        var feedLoaded = false
 
-        await withTaskGroup(of: (MatchFileTarget, MatchFileOutcome).self) { group in
+        await withTaskGroup(of: (MatchFileTarget, MatchFileOutcome, Bool).self) { group in
             for target in targets {
-                // With no stored rows for a target the ETag is ignored, so a wiped database refills.
-                let hasRows = openRecords.contains { $0.competition == target.competition.rawValue && $0.leagueCode == target.leagueCode }
-                let useETags = hasRows ? etags : [:]
+                let stored = openRecords.filter { $0.competition == target.competition.rawValue && $0.leagueCode == target.leagueCode }
+                let hasFeedRows = stored.contains { $0.source == MatchSource.fixtureFeed }
+                // With no stored open-file rows for a target the ETag is ignored, so a wiped database refills.
+                let useETags = stored.contains { $0.source == MatchSource.openFootball } ? etags : [:]
                 group.addTask {
-                    (target, await source.load(target, season: season, etags: useETags, directory: directory))
+                    if feed.url(for: target, season: season) != nil {
+                        let fresh = await feed.load(target, season: season, names: feedNames)
+                        if case .parsed = fresh { return (target, fresh, true) }
+                        // The feed's last good copy is newer than the open files, so it is kept
+                        // rather than replaced by the fallback.
+                        if hasFeedRows {
+                            if case .missing = fresh { return (target, .failed(L("The match file could not be reached.")), true) }
+                            return (target, fresh, true)
+                        }
+                    }
+                    return (target, await source.load(target, season: season, etags: useETags, directory: directory), false)
                 }
             }
-            for await (target, result) in group {
+            for await (target, result, fromFeed) in group {
                 outcome.attempts += 1
                 switch result {
                 case .notModified:
                     status[target.label] = L("Up to date")
                 case .parsed(let parsed, let etag, let url):
                     gotRealData = true
+                    feedLoaded = feedLoaded || fromFeed
                     openRecords.removeAll { $0.competition == target.competition.rawValue && $0.leagueCode == target.leagueCode }
                     openRecords += parsed.matches
                     if let etag { etags[url.absoluteString] = etag }
                     unmatched += parsed.unmatchedNames
-                    status[target.label] = L("\(parsed.matches.count) matches loaded")
+                    let loaded = L("\(parsed.matches.count) matches loaded")
+                    status[target.label] = fromFeed ? loaded : "\(loaded) (openfootball)"
                 case .missing:
                     missing.append(target.competition.rawValue)
                     status[target.label] = L("No open data found")
@@ -264,15 +294,22 @@ final class RefreshPipeline {
             for record in previous.values {
                 previousByPair["\(record.competition)|\(record.round)|\(record.homeSlug)|\(record.awaySlug)"] = record
             }
-            for record in merged where record.isPlayed && (followedSlugs.contains(record.homeSlug) || followedSlugs.contains(record.awaySlug)) {
+            // Only recent matches count as news: a source catching up on old results stays quiet.
+            let recent = now.addingTimeInterval(-Self.resultNewsWindow)
+            for record in merged where record.isPlayed && record.date > recent && (followedSlugs.contains(record.homeSlug) || followedSlugs.contains(record.awaySlug)) {
                 let pair = "\(record.competition)|\(record.round)|\(record.homeSlug)|\(record.awaySlug)"
                 guard let before = previousByPair[pair], !before.isPlayed, let h = record.homeGoals, let a = record.awayGoals else { continue }
                 outcome.results.append("\(names.name(record.homeSlug, fallback: record.homeName)) \(h)-\(a) \(names.name(record.awaySlug, fallback: record.awayName))")
             }
         }
 
-        // Freshness: when the season's files last changed upstream, or failing that the newest result.
-        if gotRealData || settings.matchDataAsOf == nil {
+        // Freshness. The fixture feed is live, so its data is as of now unless it is visibly behind;
+        // then, as for the open files without a known change date, it is as of the newest result.
+        if feedLoaded {
+            let feedRecords = merged.filter { $0.source == MatchSource.fixtureFeed }
+            let newest = feedRecords.filter { $0.isPlayed }.map { $0.date }.max()
+            settings.matchDataAsOf = Self.feedIsBehind(feedRecords, now: now) ? (newest ?? now) : now
+        } else if gotRealData || settings.matchDataAsOf == nil {
             if let updated = await source.lastUpdate(season: season) {
                 settings.matchDataAsOf = updated
             } else if let newest = merged.filter({ $0.isPlayed && $0.source == MatchSource.openFootball }).map({ $0.date }).max() {

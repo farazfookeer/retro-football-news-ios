@@ -1,0 +1,29 @@
+{
+  "note": "Fixture and result feeds from fixturedownload.com, used for the five leagues and the Champions League. Free for personal, non-commercial use; the site's terms bar redistribution without written permission. Addresses are <base>/<slug>-<season start year>. 'names' holds only the club names the app cannot work out from Teams.json: feed name to team slug, per league code or competition.",
+  "base": "https://fixturedownload.com/feed/json",
+  "slugs": {
+    "ENG": "epl",
+    "ESP": "la-liga",
+    "ITA": "serie-a",
+    "GER": "bundesliga",
+    "FRA": "ligue-1",
+    "UCL": "champions-league"
+  },
+  "names": {
+    "ESP": {
+      "R. Racing Club": "racing-santander"
+    },
+    "GER": {
+      "Sport-Club Freiburg": "freiburg"
+    },
+    "FRA": {
+      "Havre Athletic Club": "le-havre",
+      "LOSC Lille": "lille",
+      "Stade Rennais FC": "rennes"
+    },
+    "UCL": {
+      "Paris": "psg",
+      "B. Dortmund": "dortmund"
+    }
+  }
+}

@@ -24,7 +24,7 @@ struct SourcesView: View {
             .background(CM.deep)
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
-                    group(L("Match data (openfootball, public domain)"))
+                    group(L("Match data"))
                     matchData
                     ForEach(app.followed, id: \.slug) { team in
                         let feeds = app.feeds.filter { $0.teamSlug == team.slug && !$0.isUserAdded }
@@ -85,7 +85,7 @@ struct SourcesView: View {
     @ViewBuilder private var matchData: some View {
         let meta = app.matchDataMeta
         VStack(alignment: .leading, spacing: 3) {
-            Text(L("\(meta). Community-maintained files can lag behind real results by days or weeks."))
+            Text(L("\(meta). Leagues and the Champions League come from fixturedownload.com, free for personal use. The open files from openfootball are the fallback and can lag behind real results by weeks."))
                 .font(CMFont.small)
                 .foregroundStyle(CM.ink)
             ForEach(settings.matchFileStatus.keys.sorted(), id: \.self) { label in
