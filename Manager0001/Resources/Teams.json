@@ -1,0 +1,2738 @@
+[
+ {
+  "slug": "arsenal",
+  "name": "Arsenal FC",
+  "shortName": "Arsenal",
+  "code": "ARS",
+  "founded": 1886,
+  "leagueCode": "ENG",
+  "primaryHex": "EF0107",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Arsenal"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Gunners"
+  ],
+  "classicName": "Arsenal",
+  "classicLongName": "Arsenal",
+  "classicUnsure": false,
+  "matchFileName": "Arsenal FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Arsenal FC\"",
+  "bbcSlug": "arsenal",
+  "guardianSlug": "arsenal",
+  "calendarURL": null
+ },
+ {
+  "slug": "manchester-city",
+  "name": "Manchester City FC",
+  "shortName": "Manchester City",
+  "code": "MCI",
+  "founded": 1880,
+  "leagueCode": "ENG",
+  "primaryHex": "6CABDD",
+  "secondaryHex": "1C2C5B",
+  "aliases": [
+   "Manchester City",
+   "Man City",
+   "MCFC"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "City",
+   "Cityzens"
+  ],
+  "classicName": "Man City",
+  "classicLongName": "Manchester City",
+  "classicUnsure": false,
+  "matchFileName": "Manchester City FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Manchester City\"",
+  "bbcSlug": "manchester-city",
+  "guardianSlug": "manchestercity",
+  "calendarURL": null
+ },
+ {
+  "slug": "liverpool",
+  "name": "Liverpool FC",
+  "shortName": "Liverpool",
+  "code": "LIV",
+  "founded": 1892,
+  "leagueCode": "ENG",
+  "primaryHex": "C8102E",
+  "secondaryHex": "F6EB61",
+  "aliases": [
+   "Liverpool FC",
+   "LFC",
+   "Liverpool"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Reds"
+  ],
+  "classicName": "Liverpool",
+  "classicLongName": "Liverpool",
+  "classicUnsure": false,
+  "matchFileName": "Liverpool FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Liverpool FC\"",
+  "bbcSlug": "liverpool",
+  "guardianSlug": "liverpool",
+  "calendarURL": null
+ },
+ {
+  "slug": "brighton",
+  "name": "Brighton & Hove Albion FC",
+  "shortName": "Brighton & Hove Albion",
+  "code": "BHA",
+  "founded": 1901,
+  "leagueCode": "ENG",
+  "primaryHex": "0057B8",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Brighton & Hove Albion",
+   "Brighton and Hove Albion",
+   "Brighton"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Seagulls"
+  ],
+  "classicName": "Brighton",
+  "classicLongName": "Brighton & Hove Albion",
+  "classicUnsure": false,
+  "matchFileName": "Brighton & Hove Albion FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Brighton\" football",
+  "bbcSlug": "brighton-and-hove-albion",
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "leeds-united",
+  "name": "Leeds United FC",
+  "shortName": "Leeds United",
+  "code": "LEE",
+  "founded": 1919,
+  "leagueCode": "ENG",
+  "primaryHex": "FFFFFF",
+  "secondaryHex": "1D428A",
+  "aliases": [
+   "Leeds United",
+   "Leeds",
+   "LUFC"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Whites"
+  ],
+  "classicName": "Leeds",
+  "classicLongName": "Leeds United",
+  "classicUnsure": false,
+  "matchFileName": "Leeds United FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Leeds United\"",
+  "bbcSlug": "leeds-united",
+  "guardianSlug": "leedsunited",
+  "calendarURL": null
+ },
+ {
+  "slug": "brentford",
+  "name": "Brentford FC",
+  "shortName": "Brentford",
+  "code": "BRE",
+  "founded": 1889,
+  "leagueCode": "ENG",
+  "primaryHex": "E30613",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Brentford"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Bees"
+  ],
+  "classicName": "Brentford",
+  "classicLongName": "Brentford",
+  "classicUnsure": false,
+  "matchFileName": "Brentford FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Brentford FC\"",
+  "bbcSlug": "brentford",
+  "guardianSlug": "brentford",
+  "calendarURL": null
+ },
+ {
+  "slug": "chelsea",
+  "name": "Chelsea FC",
+  "shortName": "Chelsea",
+  "code": "CHE",
+  "founded": 1905,
+  "leagueCode": "ENG",
+  "primaryHex": "034694",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Chelsea FC",
+   "Chelsea",
+   "CFC"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Blues"
+  ],
+  "classicName": "Chelsea",
+  "classicLongName": "Chelsea",
+  "classicUnsure": false,
+  "matchFileName": "Chelsea FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Chelsea FC\"",
+  "bbcSlug": "chelsea",
+  "guardianSlug": "chelsea",
+  "calendarURL": "https://calendar.google.com/calendar/ical/officialchelseafcfixtures%40gmail.com/public/basic.ics"
+ },
+ {
+  "slug": "bournemouth",
+  "name": "AFC Bournemouth",
+  "shortName": "Bournemouth",
+  "code": "BOU",
+  "founded": 1899,
+  "leagueCode": "ENG",
+  "primaryHex": "DA291C",
+  "secondaryHex": "000000",
+  "aliases": [
+   "AFC Bournemouth",
+   "Bournemouth"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Cherries"
+  ],
+  "classicName": "Bournemouth",
+  "classicLongName": "AFC Bournemouth",
+  "classicUnsure": false,
+  "matchFileName": "AFC Bournemouth",
+  "inClassicDatabase": true,
+  "newsQuery": "\"AFC Bournemouth\"",
+  "bbcSlug": "afc-bournemouth",
+  "guardianSlug": "bournemouth",
+  "calendarURL": null
+ },
+ {
+  "slug": "hull-city",
+  "name": "Hull City AFC",
+  "shortName": "Hull City",
+  "code": "HUL",
+  "founded": 1904,
+  "leagueCode": "ENG",
+  "primaryHex": "F5A12D",
+  "secondaryHex": "000000",
+  "aliases": [
+   "Hull City"
+  ],
+  "localNames": [
+   "Hull"
+  ],
+  "nicknames": [
+   "Tigers"
+  ],
+  "classicName": "Hull",
+  "classicLongName": "Hull City",
+  "classicUnsure": false,
+  "matchFileName": "Hull City AFC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Hull City\"",
+  "bbcSlug": "hull-city",
+  "guardianSlug": "hullcity",
+  "calendarURL": null
+ },
+ {
+  "slug": "tottenham",
+  "name": "Tottenham Hotspur FC",
+  "shortName": "Tottenham Hotspur",
+  "code": "TOT",
+  "founded": 1882,
+  "leagueCode": "ENG",
+  "primaryHex": "132257",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Tottenham Hotspur",
+   "Tottenham",
+   "Spurs",
+   "THFC"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Lilywhites"
+  ],
+  "classicName": "Tottenham",
+  "classicLongName": "Tottenham Hotspur",
+  "classicUnsure": false,
+  "matchFileName": "Tottenham Hotspur FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Tottenham\"",
+  "bbcSlug": "tottenham-hotspur",
+  "guardianSlug": "tottenham-hotspur",
+  "calendarURL": null
+ },
+ {
+  "slug": "aston-villa",
+  "name": "Aston Villa FC",
+  "shortName": "Aston Villa",
+  "code": "AVL",
+  "founded": 1874,
+  "leagueCode": "ENG",
+  "primaryHex": "670E36",
+  "secondaryHex": "95BFE5",
+  "aliases": [
+   "Aston Villa",
+   "AVFC"
+  ],
+  "localNames": [
+   "Villa"
+  ],
+  "nicknames": [
+   "Villans"
+  ],
+  "classicName": "Aston Villa",
+  "classicLongName": "Aston Villa",
+  "classicUnsure": false,
+  "matchFileName": "Aston Villa FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Aston Villa\"",
+  "bbcSlug": "aston-villa",
+  "guardianSlug": "aston-villa",
+  "calendarURL": null
+ },
+ {
+  "slug": "newcastle",
+  "name": "Newcastle United FC",
+  "shortName": "Newcastle United",
+  "code": "NEW",
+  "founded": 1892,
+  "leagueCode": "ENG",
+  "primaryHex": "241F20",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Newcastle United",
+   "Newcastle",
+   "NUFC"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Magpies",
+   "Toon"
+  ],
+  "classicName": "Newcastle",
+  "classicLongName": "Newcastle United",
+  "classicUnsure": false,
+  "matchFileName": "Newcastle United FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Newcastle United\"",
+  "bbcSlug": "newcastle-united",
+  "guardianSlug": "newcastleunited",
+  "calendarURL": null
+ },
+ {
+  "slug": "everton",
+  "name": "Everton FC",
+  "shortName": "Everton",
+  "code": "EVE",
+  "founded": 1878,
+  "leagueCode": "ENG",
+  "primaryHex": "003399",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Everton FC",
+   "Everton",
+   "EFC"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Toffees"
+  ],
+  "classicName": "Everton",
+  "classicLongName": "Everton",
+  "classicUnsure": false,
+  "matchFileName": "Everton FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Everton FC\"",
+  "bbcSlug": "everton",
+  "guardianSlug": "everton",
+  "calendarURL": null
+ },
+ {
+  "slug": "coventry",
+  "name": "Coventry City FC",
+  "shortName": "Coventry City",
+  "code": "COV",
+  "founded": 1883,
+  "leagueCode": "ENG",
+  "primaryHex": "59CBE8",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Coventry City",
+   "Coventry",
+   "CCFC"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Sky Blues"
+  ],
+  "classicName": "Coventry",
+  "classicLongName": "Coventry City",
+  "classicUnsure": false,
+  "matchFileName": "Coventry City FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Coventry City\"",
+  "bbcSlug": "coventry-city",
+  "guardianSlug": "coventry",
+  "calendarURL": null
+ },
+ {
+  "slug": "nottingham-forest",
+  "name": "Nottingham Forest FC",
+  "shortName": "Nottingham Forest",
+  "code": "NFO",
+  "founded": 1865,
+  "leagueCode": "ENG",
+  "primaryHex": "DD0000",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Nottingham Forest",
+   "Nott'm Forest",
+   "NFFC"
+  ],
+  "localNames": [
+   "Forest"
+  ],
+  "nicknames": [
+   "Tricky Trees"
+  ],
+  "classicName": "Nott'm Forest",
+  "classicLongName": "Nottingham Forest",
+  "classicUnsure": false,
+  "matchFileName": "Nottingham Forest FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Nottingham Forest\"",
+  "bbcSlug": "nottingham-forest",
+  "guardianSlug": "nottinghamforest",
+  "calendarURL": null
+ },
+ {
+  "slug": "fulham",
+  "name": "Fulham FC",
+  "shortName": "Fulham",
+  "code": "FUL",
+  "founded": 1879,
+  "leagueCode": "ENG",
+  "primaryHex": "FFFFFF",
+  "secondaryHex": "000000",
+  "aliases": [
+   "Fulham FC",
+   "Fulham",
+   "FFC"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Cottagers"
+  ],
+  "classicName": "Fulham",
+  "classicLongName": "Fulham",
+  "classicUnsure": false,
+  "matchFileName": "Fulham FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Fulham FC\"",
+  "bbcSlug": "fulham",
+  "guardianSlug": "fulham",
+  "calendarURL": null
+ },
+ {
+  "slug": "ipswich",
+  "name": "Ipswich Town FC",
+  "shortName": "Ipswich Town",
+  "code": "IPS",
+  "founded": 1878,
+  "leagueCode": "ENG",
+  "primaryHex": "0044A9",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Ipswich Town",
+   "Ipswich",
+   "ITFC"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Tractor Boys"
+  ],
+  "classicName": "Ipswich",
+  "classicLongName": "Ipswich Town",
+  "classicUnsure": false,
+  "matchFileName": "Ipswich Town FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Ipswich Town\"",
+  "bbcSlug": "ipswich-town",
+  "guardianSlug": "ipswichtown",
+  "calendarURL": null
+ },
+ {
+  "slug": "sunderland",
+  "name": "Sunderland AFC",
+  "shortName": "Sunderland",
+  "code": "SUN",
+  "founded": 1879,
+  "leagueCode": "ENG",
+  "primaryHex": "EB172B",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Sunderland AFC",
+   "Sunderland",
+   "SAFC"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Black Cats",
+   "Mackems"
+  ],
+  "classicName": "Sunderland",
+  "classicLongName": "Sunderland",
+  "classicUnsure": false,
+  "matchFileName": "Sunderland AFC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Sunderland AFC\"",
+  "bbcSlug": "sunderland",
+  "guardianSlug": "sunderland",
+  "calendarURL": null
+ },
+ {
+  "slug": "manchester-united",
+  "name": "Manchester United FC",
+  "shortName": "Manchester United",
+  "code": "MUN",
+  "founded": 1878,
+  "leagueCode": "ENG",
+  "primaryHex": "DA291C",
+  "secondaryHex": "FBE122",
+  "aliases": [
+   "Manchester United",
+   "Man Utd",
+   "Man United",
+   "MUFC"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Red Devils",
+   "United"
+  ],
+  "classicName": "Man Utd",
+  "classicLongName": "Manchester United",
+  "classicUnsure": false,
+  "matchFileName": "Manchester United FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Manchester United\"",
+  "bbcSlug": "manchester-united",
+  "guardianSlug": "manchester-united",
+  "calendarURL": "https://www.manutd.com/en/Manchester_United.ics"
+ },
+ {
+  "slug": "crystal-palace",
+  "name": "Crystal Palace FC",
+  "shortName": "Crystal Palace",
+  "code": "CRY",
+  "founded": 1905,
+  "leagueCode": "ENG",
+  "primaryHex": "1B458F",
+  "secondaryHex": "C4122E",
+  "aliases": [
+   "Crystal Palace",
+   "CPFC"
+  ],
+  "localNames": [
+   "Palace"
+  ],
+  "nicknames": [
+   "Eagles"
+  ],
+  "classicName": "Crystal Palace",
+  "classicLongName": "Crystal Palace",
+  "classicUnsure": false,
+  "matchFileName": "Crystal Palace FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Crystal Palace\"",
+  "bbcSlug": "crystal-palace",
+  "guardianSlug": "crystalpalace",
+  "calendarURL": null
+ },
+ {
+  "slug": "barcelona",
+  "name": "FC Barcelona",
+  "shortName": "Barcelona",
+  "code": "BAR",
+  "founded": 1899,
+  "leagueCode": "ESP",
+  "primaryHex": "A50044",
+  "secondaryHex": "004D98",
+  "aliases": [
+   "FC Barcelona",
+   "Barcelona",
+   "Barça",
+   "Barca"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Blaugrana",
+   "Culés"
+  ],
+  "classicName": "Barcelona",
+  "classicLongName": "FC Barcelona",
+  "classicUnsure": false,
+  "matchFileName": "FC Barcelona",
+  "inClassicDatabase": true,
+  "newsQuery": "\"FC Barcelona\"",
+  "bbcSlug": null,
+  "guardianSlug": "barcelona",
+  "calendarURL": null
+ },
+ {
+  "slug": "real-madrid",
+  "name": "Real Madrid CF",
+  "shortName": "Real Madrid",
+  "code": "RMA",
+  "founded": 1902,
+  "leagueCode": "ESP",
+  "primaryHex": "FFFFFF",
+  "secondaryHex": "FEBE10",
+  "aliases": [
+   "Real Madrid"
+  ],
+  "localNames": [
+   "Madrid"
+  ],
+  "nicknames": [
+   "Los Blancos",
+   "Merengues"
+  ],
+  "classicName": "Real Madrid",
+  "classicLongName": "Real Madrid",
+  "classicUnsure": false,
+  "matchFileName": "Real Madrid CF",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Real Madrid\"",
+  "bbcSlug": null,
+  "guardianSlug": "realmadrid",
+  "calendarURL": null
+ },
+ {
+  "slug": "atletico-madrid",
+  "name": "Club Atlético de Madrid",
+  "shortName": "Atlético Madrid",
+  "code": "ATM",
+  "founded": 1903,
+  "leagueCode": "ESP",
+  "primaryHex": "CB3524",
+  "secondaryHex": "272E61",
+  "aliases": [
+   "Atlético Madrid",
+   "Atlético de Madrid",
+   "Atleti"
+  ],
+  "localNames": [
+   "Atlético"
+  ],
+  "nicknames": [
+   "Colchoneros",
+   "Rojiblancos"
+  ],
+  "classicName": "Atlético Madrid",
+  "classicLongName": "Club Atlético de Madrid",
+  "classicUnsure": false,
+  "matchFileName": "Club Atlético de Madrid",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Atlético de Madrid\"",
+  "bbcSlug": null,
+  "guardianSlug": "atleticomadrid",
+  "calendarURL": null
+ },
+ {
+  "slug": "real-betis",
+  "name": "Real Betis Balompié",
+  "shortName": "Real Betis",
+  "code": "BET",
+  "founded": 1907,
+  "leagueCode": "ESP",
+  "primaryHex": "0BB363",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Real Betis",
+   "Betis"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Verdiblancos",
+   "Béticos"
+  ],
+  "classicName": "Betis",
+  "classicLongName": "Real Betis",
+  "classicUnsure": false,
+  "matchFileName": "Real Betis Balompié",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Real Betis\"",
+  "bbcSlug": null,
+  "guardianSlug": "realbetis",
+  "calendarURL": null
+ },
+ {
+  "slug": "sevilla",
+  "name": "Sevilla FC",
+  "shortName": "Sevilla",
+  "code": "SEV",
+  "founded": 1890,
+  "leagueCode": "ESP",
+  "primaryHex": "FFFFFF",
+  "secondaryHex": "D4001F",
+  "aliases": [
+   "Sevilla FC"
+  ],
+  "localNames": [
+   "Sevilla"
+  ],
+  "nicknames": [
+   "Nervionenses",
+   "Sevillistas"
+  ],
+  "classicName": "Sevilla",
+  "classicLongName": "Sevilla FC",
+  "classicUnsure": false,
+  "matchFileName": "Sevilla FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Sevilla FC\"",
+  "bbcSlug": null,
+  "guardianSlug": "sevilla",
+  "calendarURL": null
+ },
+ {
+  "slug": "athletic-club",
+  "name": "Athletic Club",
+  "shortName": "Athletic Club",
+  "code": "ATH",
+  "founded": 1898,
+  "leagueCode": "ESP",
+  "primaryHex": "EE2523",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Athletic Club",
+   "Athletic Bilbao"
+  ],
+  "localNames": [
+   "Athletic"
+  ],
+  "nicknames": [
+   "Leones"
+  ],
+  "classicName": "Athletic Bilbao",
+  "classicLongName": "Athletic Club de Bilbao",
+  "classicUnsure": false,
+  "matchFileName": "Athletic Club",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Athletic Club\" Bilbao",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "real-sociedad",
+  "name": "Real Sociedad de Fútbol",
+  "shortName": "Real Sociedad",
+  "code": "RSO",
+  "founded": 1909,
+  "leagueCode": "ESP",
+  "primaryHex": "0067B1",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Real Sociedad"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "La Real",
+   "Txuri-urdin"
+  ],
+  "classicName": "Real Sociedad",
+  "classicLongName": "Real Sociedad",
+  "classicUnsure": false,
+  "matchFileName": "Real Sociedad de Fútbol",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Real Sociedad\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "villarreal",
+  "name": "Villarreal CF",
+  "shortName": "Villarreal",
+  "code": "VIL",
+  "founded": 1923,
+  "leagueCode": "ESP",
+  "primaryHex": "FFE667",
+  "secondaryHex": "005187",
+  "aliases": [
+   "Villarreal CF",
+   "Villarreal"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Submarino Amarillo",
+   "Yellow Submarine"
+  ],
+  "classicName": "Villarreal",
+  "classicLongName": "Villarreal CF",
+  "classicUnsure": false,
+  "matchFileName": "Villarreal CF",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Villarreal\"",
+  "bbcSlug": null,
+  "guardianSlug": "villarreal",
+  "calendarURL": null
+ },
+ {
+  "slug": "alaves",
+  "name": "Deportivo Alavés",
+  "shortName": "Deportivo Alavés",
+  "code": "ALA",
+  "founded": 1921,
+  "leagueCode": "ESP",
+  "primaryHex": "0761AF",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Deportivo Alavés",
+   "Alavés"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Babazorros"
+  ],
+  "classicName": "Alavés",
+  "classicLongName": "Deportivo Alavés",
+  "classicUnsure": false,
+  "matchFileName": "Deportivo Alavés",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Alavés\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "racing-santander",
+  "name": "Real Racing Club de Santander",
+  "shortName": "Racing Santander",
+  "code": "RAC",
+  "founded": 1913,
+  "leagueCode": "ESP",
+  "primaryHex": "00A650",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Racing Santander",
+   "Racing de Santander",
+   "Real Racing Club"
+  ],
+  "localNames": [
+   "Racing"
+  ],
+  "nicknames": [
+   "Racinguistas"
+  ],
+  "classicName": "Racing Santander",
+  "classicLongName": "Real Racing Club",
+  "classicUnsure": false,
+  "matchFileName": "Real Racing Club de Santander",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Racing de Santander\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "osasuna",
+  "name": "CA Osasuna",
+  "shortName": "Osasuna",
+  "code": "OSA",
+  "founded": 1920,
+  "leagueCode": "ESP",
+  "primaryHex": "D91A21",
+  "secondaryHex": "0A346F",
+  "aliases": [
+   "CA Osasuna",
+   "Osasuna"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Rojillos"
+  ],
+  "classicName": "Osasuna",
+  "classicLongName": "CA Osasuna",
+  "classicUnsure": false,
+  "matchFileName": "CA Osasuna",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Osasuna\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "deportivo",
+  "name": "RC Deportivo La Coruña",
+  "shortName": "Deportivo La Coruña",
+  "code": "DEP",
+  "founded": 1906,
+  "leagueCode": "ESP",
+  "primaryHex": "0050A0",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Deportivo La Coruña",
+   "Deportivo de La Coruña",
+   "RC Deportivo",
+   "Dépor"
+  ],
+  "localNames": [
+   "Deportivo"
+  ],
+  "nicknames": [
+   "Blanquiazules"
+  ],
+  "classicName": "Deportivo",
+  "classicLongName": "RC Deportivo de La Coruña",
+  "classicUnsure": false,
+  "matchFileName": "RC Deportivo La Coruña",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Deportivo de La Coruña\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "rayo-vallecano",
+  "name": "Rayo Vallecano de Madrid",
+  "shortName": "Rayo Vallecano",
+  "code": "RAY",
+  "founded": 1924,
+  "leagueCode": "ESP",
+  "primaryHex": "FFFFFF",
+  "secondaryHex": "E53027",
+  "aliases": [
+   "Rayo Vallecano"
+  ],
+  "localNames": [
+   "Rayo"
+  ],
+  "nicknames": [
+   "Franjirrojos"
+  ],
+  "classicName": "Rayo Vallecano",
+  "classicLongName": "Rayo Vallecano",
+  "classicUnsure": false,
+  "matchFileName": "Rayo Vallecano de Madrid",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Rayo Vallecano\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "espanyol",
+  "name": "RCD Espanyol de Barcelona",
+  "shortName": "Espanyol",
+  "code": "ESP",
+  "founded": 1900,
+  "leagueCode": "ESP",
+  "primaryHex": "007FC8",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "RCD Espanyol",
+   "Espanyol"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Pericos"
+  ],
+  "classicName": "Espanyol",
+  "classicLongName": "RCD Espanyol",
+  "classicUnsure": false,
+  "matchFileName": "RCD Espanyol de Barcelona",
+  "inClassicDatabase": true,
+  "newsQuery": "\"RCD Espanyol\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "valencia",
+  "name": "Valencia CF",
+  "shortName": "Valencia",
+  "code": "VAL",
+  "founded": 1919,
+  "leagueCode": "ESP",
+  "primaryHex": "FFFFFF",
+  "secondaryHex": "EE3524",
+  "aliases": [
+   "Valencia CF"
+  ],
+  "localNames": [
+   "Valencia"
+  ],
+  "nicknames": [
+   "Los Che"
+  ],
+  "classicName": "Valencia",
+  "classicLongName": "Valencia CF",
+  "classicUnsure": false,
+  "matchFileName": "Valencia CF",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Valencia CF\"",
+  "bbcSlug": null,
+  "guardianSlug": "valencia",
+  "calendarURL": null
+ },
+ {
+  "slug": "celta-vigo",
+  "name": "RC Celta de Vigo",
+  "shortName": "Celta Vigo",
+  "code": "CEL",
+  "founded": 1923,
+  "leagueCode": "ESP",
+  "primaryHex": "8AC3EE",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Celta Vigo",
+   "Celta de Vigo",
+   "RC Celta"
+  ],
+  "localNames": [
+   "Celta"
+  ],
+  "nicknames": [
+   "Celestes"
+  ],
+  "classicName": "Celta Vigo",
+  "classicLongName": "RC Celta de Vigo",
+  "classicUnsure": false,
+  "matchFileName": "RC Celta de Vigo",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Celta de Vigo\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "getafe",
+  "name": "Getafe CF",
+  "shortName": "Getafe",
+  "code": "GET",
+  "founded": 1983,
+  "leagueCode": "ESP",
+  "primaryHex": "005999",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Getafe CF",
+   "Getafe"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Azulones"
+  ],
+  "classicName": "Getafe",
+  "classicLongName": "Getafe CF",
+  "classicUnsure": true,
+  "matchFileName": "Getafe CF",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Getafe CF\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "levante",
+  "name": "Levante UD",
+  "shortName": "Levante",
+  "code": "LEV",
+  "founded": 1909,
+  "leagueCode": "ESP",
+  "primaryHex": "B4053F",
+  "secondaryHex": "005CA5",
+  "aliases": [
+   "Levante UD"
+  ],
+  "localNames": [
+   "Levante"
+  ],
+  "nicknames": [
+   "Granotas"
+  ],
+  "classicName": "Levante",
+  "classicLongName": "Levante UD",
+  "classicUnsure": false,
+  "matchFileName": "Levante UD",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Levante UD\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "elche",
+  "name": "Elche CF",
+  "shortName": "Elche",
+  "code": "ELC",
+  "founded": 1923,
+  "leagueCode": "ESP",
+  "primaryHex": "05642C",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Elche CF"
+  ],
+  "localNames": [
+   "Elche"
+  ],
+  "nicknames": [
+   "Franjiverdes"
+  ],
+  "classicName": "Elche",
+  "classicLongName": "Elche CF",
+  "classicUnsure": false,
+  "matchFileName": "Elche CF",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Elche CF\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "malaga",
+  "name": "Málaga CF",
+  "shortName": "Málaga",
+  "code": "MAL",
+  "founded": 1904,
+  "leagueCode": "ESP",
+  "primaryHex": "6CADDF",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Málaga CF"
+  ],
+  "localNames": [
+   "Málaga"
+  ],
+  "nicknames": [
+   "Boquerones"
+  ],
+  "classicName": "Málaga",
+  "classicLongName": "Málaga CF",
+  "classicUnsure": false,
+  "matchFileName": "Málaga CF",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Málaga CF\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "lazio",
+  "name": "SS Lazio",
+  "shortName": "Lazio",
+  "code": "LAZ",
+  "founded": 1900,
+  "leagueCode": "ITA",
+  "primaryHex": "87D8F7",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "SS Lazio",
+   "Lazio"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Biancocelesti"
+  ],
+  "classicName": "Lazio",
+  "classicLongName": "SS Lazio",
+  "classicUnsure": false,
+  "matchFileName": "SS Lazio",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Lazio\" calcio",
+  "bbcSlug": null,
+  "guardianSlug": "lazio",
+  "calendarURL": null
+ },
+ {
+  "slug": "roma",
+  "name": "AS Roma",
+  "shortName": "Roma",
+  "code": "ROM",
+  "founded": 1927,
+  "leagueCode": "ITA",
+  "primaryHex": "8E1F2F",
+  "secondaryHex": "F0BC42",
+  "aliases": [
+   "AS Roma"
+  ],
+  "localNames": [
+   "Roma"
+  ],
+  "nicknames": [
+   "Giallorossi"
+  ],
+  "classicName": "Roma",
+  "classicLongName": "AS Roma",
+  "classicUnsure": false,
+  "matchFileName": "AS Roma",
+  "inClassicDatabase": true,
+  "newsQuery": "\"AS Roma\"",
+  "bbcSlug": null,
+  "guardianSlug": "roma",
+  "calendarURL": null
+ },
+ {
+  "slug": "inter",
+  "name": "FC Internazionale Milano",
+  "shortName": "Inter",
+  "code": "INT",
+  "founded": 1908,
+  "leagueCode": "ITA",
+  "primaryHex": "0068A8",
+  "secondaryHex": "000000",
+  "aliases": [
+   "Inter Milan",
+   "Internazionale",
+   "FC Internazionale"
+  ],
+  "localNames": [
+   "Inter"
+  ],
+  "nicknames": [
+   "Nerazzurri"
+  ],
+  "classicName": "Inter",
+  "classicLongName": "Internazionale",
+  "classicUnsure": false,
+  "matchFileName": "FC Internazionale Milano",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Inter\" calcio",
+  "bbcSlug": null,
+  "guardianSlug": "internazionale",
+  "calendarURL": null
+ },
+ {
+  "slug": "ac-milan",
+  "name": "AC Milan",
+  "shortName": "AC Milan",
+  "code": "MIL",
+  "founded": 1899,
+  "leagueCode": "ITA",
+  "primaryHex": "FB090B",
+  "secondaryHex": "000000",
+  "aliases": [
+   "AC Milan",
+   "Milan"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Rossoneri"
+  ],
+  "classicName": "Milan",
+  "classicLongName": "AC Milan",
+  "classicUnsure": false,
+  "matchFileName": "AC Milan",
+  "inClassicDatabase": true,
+  "newsQuery": "\"AC Milan\"",
+  "bbcSlug": null,
+  "guardianSlug": "acmilan",
+  "calendarURL": "https://calendar.google.com/calendar/ical/3d5ce89bb6c142fae86481dc140d764285d4f509fada2f9769ad6948a4652f41%40group.calendar.google.com/public/basic.ics"
+ },
+ {
+  "slug": "como",
+  "name": "Como 1907",
+  "shortName": "Como",
+  "code": "COM",
+  "founded": 1907,
+  "leagueCode": "ITA",
+  "primaryHex": "003DA5",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Como 1907",
+   "Calcio Como"
+  ],
+  "localNames": [
+   "Como"
+  ],
+  "nicknames": [
+   "Lariani"
+  ],
+  "classicName": "Como",
+  "classicLongName": "Calcio Como",
+  "classicUnsure": false,
+  "matchFileName": "Como 1907",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Como\" calcio",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "frosinone",
+  "name": "Frosinone Calcio",
+  "shortName": "Frosinone",
+  "code": "FRO",
+  "founded": 1906,
+  "leagueCode": "ITA",
+  "primaryHex": "FFD700",
+  "secondaryHex": "0055A4",
+  "aliases": [
+   "Frosinone Calcio",
+   "Frosinone"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Canarini",
+   "Ciociari"
+  ],
+  "classicName": null,
+  "classicLongName": null,
+  "classicUnsure": false,
+  "matchFileName": "Frosinone Calcio",
+  "inClassicDatabase": false,
+  "newsQuery": "\"Frosinone\" calcio",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "juventus",
+  "name": "Juventus FC",
+  "shortName": "Juventus",
+  "code": "JUV",
+  "founded": 1897,
+  "leagueCode": "ITA",
+  "primaryHex": "FFFFFF",
+  "secondaryHex": "000000",
+  "aliases": [
+   "Juventus",
+   "Juve"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Bianconeri"
+  ],
+  "classicName": "Juventus",
+  "classicLongName": "Juventus",
+  "classicUnsure": false,
+  "matchFileName": "Juventus FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Juventus\"",
+  "bbcSlug": null,
+  "guardianSlug": "juventus",
+  "calendarURL": null
+ },
+ {
+  "slug": "bologna",
+  "name": "Bologna FC 1909",
+  "shortName": "Bologna",
+  "code": "BOL",
+  "founded": 1909,
+  "leagueCode": "ITA",
+  "primaryHex": "A21C26",
+  "secondaryHex": "1A2F48",
+  "aliases": [
+   "Bologna FC"
+  ],
+  "localNames": [
+   "Bologna"
+  ],
+  "nicknames": [
+   "Rossoblù",
+   "Felsinei"
+  ],
+  "classicName": "Bologna",
+  "classicLongName": "Bologna FC",
+  "classicUnsure": false,
+  "matchFileName": "Bologna FC 1909",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Bologna\" calcio",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "napoli",
+  "name": "SSC Napoli",
+  "shortName": "Napoli",
+  "code": "NAP",
+  "founded": 1926,
+  "leagueCode": "ITA",
+  "primaryHex": "12A0D7",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "SSC Napoli",
+   "Napoli"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Partenopei",
+   "Azzurri"
+  ],
+  "classicName": "Napoli",
+  "classicLongName": "SSC Napoli",
+  "classicUnsure": false,
+  "matchFileName": "SSC Napoli",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Napoli\" calcio",
+  "bbcSlug": null,
+  "guardianSlug": "napoli",
+  "calendarURL": null
+ },
+ {
+  "slug": "atalanta",
+  "name": "Atalanta BC",
+  "shortName": "Atalanta",
+  "code": "ATA",
+  "founded": 1907,
+  "leagueCode": "ITA",
+  "primaryHex": "1E71B8",
+  "secondaryHex": "000000",
+  "aliases": [
+   "Atalanta BC",
+   "Atalanta"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "La Dea",
+   "Orobici"
+  ],
+  "classicName": "Atalanta",
+  "classicLongName": "Atalanta BC",
+  "classicUnsure": false,
+  "matchFileName": "Atalanta BC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Atalanta\"",
+  "bbcSlug": null,
+  "guardianSlug": "atalanta",
+  "calendarURL": null
+ },
+ {
+  "slug": "genoa",
+  "name": "Genoa CFC",
+  "shortName": "Genoa",
+  "code": "GEN",
+  "founded": 1893,
+  "leagueCode": "ITA",
+  "primaryHex": "A6192E",
+  "secondaryHex": "002B5C",
+  "aliases": [
+   "Genoa CFC",
+   "Genoa"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Grifone",
+   "Rossoblù"
+  ],
+  "classicName": "Genoa",
+  "classicLongName": "Genoa CFC",
+  "classicUnsure": false,
+  "matchFileName": "Genoa CFC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Genoa\" calcio",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "cagliari",
+  "name": "Cagliari Calcio",
+  "shortName": "Cagliari",
+  "code": "CAG",
+  "founded": 1920,
+  "leagueCode": "ITA",
+  "primaryHex": "A2003A",
+  "secondaryHex": "002350",
+  "aliases": [
+   "Cagliari Calcio"
+  ],
+  "localNames": [
+   "Cagliari"
+  ],
+  "nicknames": [
+   "Rossoblù",
+   "Isolani"
+  ],
+  "classicName": "Cagliari",
+  "classicLongName": "Cagliari Calcio",
+  "classicUnsure": false,
+  "matchFileName": "Cagliari Calcio",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Cagliari\" calcio",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "torino",
+  "name": "Torino FC",
+  "shortName": "Torino",
+  "code": "TOR",
+  "founded": 1906,
+  "leagueCode": "ITA",
+  "primaryHex": "8A1E03",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Torino FC"
+  ],
+  "localNames": [
+   "Torino"
+  ],
+  "nicknames": [
+   "Granata",
+   "Toro"
+  ],
+  "classicName": "Torino",
+  "classicLongName": "Torino Calcio",
+  "classicUnsure": false,
+  "matchFileName": "Torino FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Torino FC\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "monza",
+  "name": "AC Monza",
+  "shortName": "Monza",
+  "code": "MON",
+  "founded": 1912,
+  "leagueCode": "ITA",
+  "primaryHex": "E4002B",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "AC Monza"
+  ],
+  "localNames": [
+   "Monza"
+  ],
+  "nicknames": [
+   "Biancorossi",
+   "Brianzoli"
+  ],
+  "classicName": "Monza",
+  "classicLongName": "AC Monza",
+  "classicUnsure": true,
+  "matchFileName": "AC Monza",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Monza\" calcio",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "lecce",
+  "name": "US Lecce",
+  "shortName": "Lecce",
+  "code": "LEC",
+  "founded": 1908,
+  "leagueCode": "ITA",
+  "primaryHex": "FFED00",
+  "secondaryHex": "DA291C",
+  "aliases": [
+   "US Lecce"
+  ],
+  "localNames": [
+   "Lecce"
+  ],
+  "nicknames": [
+   "Giallorossi",
+   "Salentini"
+  ],
+  "classicName": "Lecce",
+  "classicLongName": "US Lecce",
+  "classicUnsure": false,
+  "matchFileName": "US Lecce",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Lecce\" calcio",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "fiorentina",
+  "name": "ACF Fiorentina",
+  "shortName": "Fiorentina",
+  "code": "FIO",
+  "founded": 1926,
+  "leagueCode": "ITA",
+  "primaryHex": "482E92",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "ACF Fiorentina",
+   "Fiorentina"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Viola"
+  ],
+  "classicName": "Fiorentina",
+  "classicLongName": "ACF Fiorentina",
+  "classicUnsure": false,
+  "matchFileName": "ACF Fiorentina",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Fiorentina\"",
+  "bbcSlug": null,
+  "guardianSlug": "fiorentina",
+  "calendarURL": null
+ },
+ {
+  "slug": "venezia",
+  "name": "Venezia FC",
+  "shortName": "Venezia",
+  "code": "VEN",
+  "founded": 1907,
+  "leagueCode": "ITA",
+  "primaryHex": "1B1B1B",
+  "secondaryHex": "FA4616",
+  "aliases": [
+   "Venezia FC"
+  ],
+  "localNames": [
+   "Venezia"
+  ],
+  "nicknames": [
+   "Arancioneroverdi",
+   "Lagunari"
+  ],
+  "classicName": "Venezia",
+  "classicLongName": "AC Venezia",
+  "classicUnsure": false,
+  "matchFileName": "Venezia FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Venezia\" calcio",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "sassuolo",
+  "name": "US Sassuolo Calcio",
+  "shortName": "Sassuolo",
+  "code": "SAS",
+  "founded": 1920,
+  "leagueCode": "ITA",
+  "primaryHex": "00A752",
+  "secondaryHex": "000000",
+  "aliases": [
+   "US Sassuolo",
+   "Sassuolo"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Neroverdi"
+  ],
+  "classicName": null,
+  "classicLongName": null,
+  "classicUnsure": false,
+  "matchFileName": "US Sassuolo Calcio",
+  "inClassicDatabase": false,
+  "newsQuery": "\"Sassuolo\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "udinese",
+  "name": "Udinese Calcio",
+  "shortName": "Udinese",
+  "code": "UDI",
+  "founded": 1896,
+  "leagueCode": "ITA",
+  "primaryHex": "000000",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Udinese Calcio",
+   "Udinese"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Friulani",
+   "Bianconeri"
+  ],
+  "classicName": "Udinese",
+  "classicLongName": "Udinese Calcio",
+  "classicUnsure": false,
+  "matchFileName": "Udinese Calcio",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Udinese\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "parma",
+  "name": "Parma Calcio 1913",
+  "shortName": "Parma",
+  "code": "PAR",
+  "founded": 1913,
+  "leagueCode": "ITA",
+  "primaryHex": "FFD200",
+  "secondaryHex": "1B4094",
+  "aliases": [
+   "Parma Calcio"
+  ],
+  "localNames": [
+   "Parma"
+  ],
+  "nicknames": [
+   "Crociati",
+   "Ducali"
+  ],
+  "classicName": "Parma",
+  "classicLongName": "Parma AC",
+  "classicUnsure": false,
+  "matchFileName": "Parma Calcio 1913",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Parma\" calcio",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "dortmund",
+  "name": "Borussia Dortmund",
+  "shortName": "Borussia Dortmund",
+  "code": "BVB",
+  "founded": 1909,
+  "leagueCode": "GER",
+  "primaryHex": "FDE100",
+  "secondaryHex": "000000",
+  "aliases": [
+   "Borussia Dortmund",
+   "Dortmund",
+   "BVB"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Schwarzgelben"
+  ],
+  "classicName": "Dortmund",
+  "classicLongName": "Borussia Dortmund",
+  "classicUnsure": false,
+  "matchFileName": "Borussia Dortmund",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Borussia Dortmund\"",
+  "bbcSlug": null,
+  "guardianSlug": "borussiadortmund",
+  "calendarURL": null
+ },
+ {
+  "slug": "bayern",
+  "name": "FC Bayern München",
+  "shortName": "Bayern Munich",
+  "code": "FCB",
+  "founded": 1900,
+  "leagueCode": "GER",
+  "primaryHex": "DC052D",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Bayern Munich",
+   "Bayern München",
+   "FC Bayern",
+   "Bayern"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Rekordmeister",
+   "Die Roten"
+  ],
+  "classicName": "Bayern München",
+  "classicLongName": "FC Bayern München",
+  "classicUnsure": false,
+  "matchFileName": "FC Bayern München",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Bayern München\"",
+  "bbcSlug": null,
+  "guardianSlug": "bayernmunich",
+  "calendarURL": null
+ },
+ {
+  "slug": "leverkusen",
+  "name": "Bayer 04 Leverkusen",
+  "shortName": "Bayer Leverkusen",
+  "code": "B04",
+  "founded": 1904,
+  "leagueCode": "GER",
+  "primaryHex": "E32221",
+  "secondaryHex": "000000",
+  "aliases": [
+   "Bayer Leverkusen",
+   "Bayer 04",
+   "Leverkusen"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Werkself"
+  ],
+  "classicName": "Leverkusen",
+  "classicLongName": "Bayer 04 Leverkusen",
+  "classicUnsure": false,
+  "matchFileName": "Bayer 04 Leverkusen",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Bayer Leverkusen\"",
+  "bbcSlug": null,
+  "guardianSlug": "bayerleverkusen",
+  "calendarURL": null
+ },
+ {
+  "slug": "freiburg",
+  "name": "SC Freiburg",
+  "shortName": "SC Freiburg",
+  "code": "SCF",
+  "founded": 1904,
+  "leagueCode": "GER",
+  "primaryHex": "E2001A",
+  "secondaryHex": "000000",
+  "aliases": [
+   "SC Freiburg"
+  ],
+  "localNames": [
+   "Freiburg"
+  ],
+  "nicknames": [
+   "Breisgau-Brasilianer"
+  ],
+  "classicName": "Freiburg",
+  "classicLongName": "SC Freiburg",
+  "classicUnsure": false,
+  "matchFileName": "SC Freiburg",
+  "inClassicDatabase": true,
+  "newsQuery": "\"SC Freiburg\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "leipzig",
+  "name": "RB Leipzig",
+  "shortName": "RB Leipzig",
+  "code": "RBL",
+  "founded": 2009,
+  "leagueCode": "GER",
+  "primaryHex": "DD0741",
+  "secondaryHex": "001F47",
+  "aliases": [
+   "RB Leipzig",
+   "RasenBallsport Leipzig"
+  ],
+  "localNames": [
+   "Leipzig"
+  ],
+  "nicknames": [
+   "Die Roten Bullen"
+  ],
+  "classicName": null,
+  "classicLongName": null,
+  "classicUnsure": false,
+  "matchFileName": "RB Leipzig",
+  "inClassicDatabase": false,
+  "newsQuery": "\"RB Leipzig\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "werder",
+  "name": "SV Werder Bremen",
+  "shortName": "Werder Bremen",
+  "code": "SVW",
+  "founded": 1899,
+  "leagueCode": "GER",
+  "primaryHex": "1D9053",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Werder Bremen",
+   "Werder"
+  ],
+  "localNames": [
+   "Bremen"
+  ],
+  "nicknames": [
+   "Grün-Weißen"
+  ],
+  "classicName": "Werder Bremen",
+  "classicLongName": "SV Werder Bremen",
+  "classicUnsure": false,
+  "matchFileName": "SV Werder Bremen",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Werder Bremen\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "frankfurt",
+  "name": "Eintracht Frankfurt",
+  "shortName": "Eintracht Frankfurt",
+  "code": "SGE",
+  "founded": 1899,
+  "leagueCode": "GER",
+  "primaryHex": "E1000F",
+  "secondaryHex": "000000",
+  "aliases": [
+   "Eintracht Frankfurt"
+  ],
+  "localNames": [
+   "Frankfurt",
+   "Eintracht"
+  ],
+  "nicknames": [
+   "Adler",
+   "SGE"
+  ],
+  "classicName": "Eintracht Frankfurt",
+  "classicLongName": "Eintracht Frankfurt",
+  "classicUnsure": false,
+  "matchFileName": "Eintracht Frankfurt",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Eintracht Frankfurt\"",
+  "bbcSlug": null,
+  "guardianSlug": "eintrachtfrankfurt",
+  "calendarURL": null
+ },
+ {
+  "slug": "augsburg",
+  "name": "FC Augsburg",
+  "shortName": "FC Augsburg",
+  "code": "FCA",
+  "founded": 1907,
+  "leagueCode": "GER",
+  "primaryHex": "BA3733",
+  "secondaryHex": "46714D",
+  "aliases": [
+   "FC Augsburg"
+  ],
+  "localNames": [
+   "Augsburg"
+  ],
+  "nicknames": [
+   "Fuggerstädter"
+  ],
+  "classicName": "Augsburg",
+  "classicLongName": "FC Augsburg",
+  "classicUnsure": true,
+  "matchFileName": "FC Augsburg",
+  "inClassicDatabase": true,
+  "newsQuery": "\"FC Augsburg\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "mainz",
+  "name": "1. FSV Mainz 05",
+  "shortName": "Mainz 05",
+  "code": "M05",
+  "founded": 1905,
+  "leagueCode": "GER",
+  "primaryHex": "C3141E",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Mainz 05",
+   "FSV Mainz"
+  ],
+  "localNames": [
+   "Mainz"
+  ],
+  "nicknames": [
+   "Nullfünfer"
+  ],
+  "classicName": "Mainz",
+  "classicLongName": "1. FSV Mainz 05",
+  "classicUnsure": false,
+  "matchFileName": "1. FSV Mainz 05",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Mainz 05\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "elversberg",
+  "name": "SV 07 Elversberg",
+  "shortName": "SV Elversberg",
+  "code": "ELV",
+  "founded": 1907,
+  "leagueCode": "GER",
+  "primaryHex": "000000",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "SV Elversberg",
+   "SV 07 Elversberg",
+   "Elversberg"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Elv"
+  ],
+  "classicName": null,
+  "classicLongName": null,
+  "classicUnsure": false,
+  "matchFileName": "SV 07 Elversberg",
+  "inClassicDatabase": false,
+  "newsQuery": "\"SV Elversberg\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "hamburg",
+  "name": "Hamburger SV",
+  "shortName": "Hamburger SV",
+  "code": "HSV",
+  "founded": 1887,
+  "leagueCode": "GER",
+  "primaryHex": "0A3F86",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Hamburger SV",
+   "HSV"
+  ],
+  "localNames": [
+   "Hamburg"
+  ],
+  "nicknames": [
+   "Rothosen"
+  ],
+  "classicName": "Hamburg",
+  "classicLongName": "Hamburger SV",
+  "classicUnsure": false,
+  "matchFileName": "Hamburger SV",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Hamburger SV\"",
+  "bbcSlug": null,
+  "guardianSlug": "hamburg",
+  "calendarURL": null
+ },
+ {
+  "slug": "stuttgart",
+  "name": "VfB Stuttgart",
+  "shortName": "VfB Stuttgart",
+  "code": "VFB",
+  "founded": 1893,
+  "leagueCode": "GER",
+  "primaryHex": "E32219",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "VfB Stuttgart"
+  ],
+  "localNames": [
+   "Stuttgart"
+  ],
+  "nicknames": [
+   "Schwaben"
+  ],
+  "classicName": "Stuttgart",
+  "classicLongName": "VfB Stuttgart",
+  "classicUnsure": false,
+  "matchFileName": "VfB Stuttgart",
+  "inClassicDatabase": true,
+  "newsQuery": "\"VfB Stuttgart\"",
+  "bbcSlug": null,
+  "guardianSlug": "stuttgart",
+  "calendarURL": null
+ },
+ {
+  "slug": "koln",
+  "name": "1. FC Köln",
+  "shortName": "1. FC Köln",
+  "code": "KOE",
+  "founded": 1948,
+  "leagueCode": "GER",
+  "primaryHex": "ED1C24",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "1. FC Köln",
+   "FC Köln",
+   "FC Cologne"
+  ],
+  "localNames": [
+   "Köln",
+   "Cologne"
+  ],
+  "nicknames": [
+   "Geißböcke",
+   "Effzeh"
+  ],
+  "classicName": "Köln",
+  "classicLongName": "1. FC Köln",
+  "classicUnsure": false,
+  "matchFileName": "1. FC Köln",
+  "inClassicDatabase": true,
+  "newsQuery": "\"1. FC Köln\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "paderborn",
+  "name": "SC Paderborn 07",
+  "shortName": "SC Paderborn 07",
+  "code": "SCP",
+  "founded": 1907,
+  "leagueCode": "GER",
+  "primaryHex": "005CA9",
+  "secondaryHex": "000000",
+  "aliases": [
+   "SC Paderborn",
+   "Paderborn"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "SCP"
+  ],
+  "classicName": "Paderborn",
+  "classicLongName": "SC Paderborn 07",
+  "classicUnsure": true,
+  "matchFileName": "SC Paderborn 07",
+  "inClassicDatabase": true,
+  "newsQuery": "\"SC Paderborn 07\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "hoffenheim",
+  "name": "TSG 1899 Hoffenheim",
+  "shortName": "TSG Hoffenheim",
+  "code": "TSG",
+  "founded": 1899,
+  "leagueCode": "GER",
+  "primaryHex": "1961B5",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "TSG Hoffenheim",
+   "TSG 1899 Hoffenheim",
+   "Hoffenheim"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Kraichgauer"
+  ],
+  "classicName": null,
+  "classicLongName": null,
+  "classicUnsure": false,
+  "matchFileName": "TSG 1899 Hoffenheim",
+  "inClassicDatabase": false,
+  "newsQuery": "\"TSG Hoffenheim\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "schalke",
+  "name": "FC Schalke 04",
+  "shortName": "Schalke 04",
+  "code": "S04",
+  "founded": 1904,
+  "leagueCode": "GER",
+  "primaryHex": "004D9D",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Schalke 04",
+   "FC Schalke",
+   "Schalke"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Königsblauen",
+   "Knappen"
+  ],
+  "classicName": "Schalke",
+  "classicLongName": "FC Schalke 04",
+  "classicUnsure": false,
+  "matchFileName": "FC Schalke 04",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Schalke 04\"",
+  "bbcSlug": null,
+  "guardianSlug": "schalke",
+  "calendarURL": null
+ },
+ {
+  "slug": "union-berlin",
+  "name": "1. FC Union Berlin",
+  "shortName": "Union Berlin",
+  "code": "FCU",
+  "founded": 1966,
+  "leagueCode": "GER",
+  "primaryHex": "EB1923",
+  "secondaryHex": "FFD700",
+  "aliases": [
+   "Union Berlin",
+   "1. FC Union"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Eisernen",
+   "Union"
+  ],
+  "classicName": "Union Berlin",
+  "classicLongName": "1. FC Union Berlin",
+  "classicUnsure": false,
+  "matchFileName": "1. FC Union Berlin",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Union Berlin\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "gladbach",
+  "name": "Borussia Mönchengladbach",
+  "shortName": "Borussia Mönchengladbach",
+  "code": "BMG",
+  "founded": 1900,
+  "leagueCode": "GER",
+  "primaryHex": "000000",
+  "secondaryHex": "2DB34A",
+  "aliases": [
+   "Borussia Mönchengladbach",
+   "Mönchengladbach",
+   "Gladbach",
+   "M'gladbach"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Fohlen"
+  ],
+  "classicName": "M'gladbach",
+  "classicLongName": "Borussia Mönchengladbach",
+  "classicUnsure": false,
+  "matchFileName": "Borussia Mönchengladbach",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Borussia Mönchengladbach\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "psg",
+  "name": "Paris Saint-Germain FC",
+  "shortName": "Paris Saint-Germain",
+  "code": "PSG",
+  "founded": 1970,
+  "leagueCode": "FRA",
+  "primaryHex": "004170",
+  "secondaryHex": "DA291C",
+  "aliases": [
+   "Paris Saint-Germain",
+   "Paris St-Germain",
+   "Paris SG",
+   "PSG"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Parisiens",
+   "Rouge et Bleu"
+  ],
+  "classicName": "Paris SG",
+  "classicLongName": "Paris Saint-Germain",
+  "classicUnsure": false,
+  "matchFileName": "Paris Saint-Germain FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Paris Saint-Germain\"",
+  "bbcSlug": null,
+  "guardianSlug": "parisstgermain",
+  "calendarURL": null
+ },
+ {
+  "slug": "marseille",
+  "name": "Olympique de Marseille",
+  "shortName": "Marseille",
+  "code": "OM",
+  "founded": 1899,
+  "leagueCode": "FRA",
+  "primaryHex": "2FAEE0",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Olympique de Marseille",
+   "Marseille"
+  ],
+  "localNames": [
+   "OM"
+  ],
+  "nicknames": [
+   "Phocéens",
+   "Olympiens"
+  ],
+  "classicName": "Marseille",
+  "classicLongName": "Olympique de Marseille",
+  "classicUnsure": false,
+  "matchFileName": "Olympique de Marseille",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Olympique de Marseille\"",
+  "bbcSlug": null,
+  "guardianSlug": "marseille",
+  "calendarURL": null
+ },
+ {
+  "slug": "paris-fc",
+  "name": "Paris FC",
+  "shortName": "Paris FC",
+  "code": "PFC",
+  "founded": 1969,
+  "leagueCode": "FRA",
+  "primaryHex": "14213D",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Paris FC"
+  ],
+  "localNames": [
+   "PFC"
+  ],
+  "nicknames": [
+   "Pépins"
+  ],
+  "classicName": null,
+  "classicLongName": null,
+  "classicUnsure": false,
+  "matchFileName": "Paris FC",
+  "inClassicDatabase": false,
+  "newsQuery": "\"Paris FC\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "lyon",
+  "name": "Olympique Lyonnais",
+  "shortName": "Lyon",
+  "code": "OL",
+  "founded": 1950,
+  "leagueCode": "FRA",
+  "primaryHex": "FFFFFF",
+  "secondaryHex": "DA001A",
+  "aliases": [
+   "Olympique Lyonnais"
+  ],
+  "localNames": [
+   "Lyon",
+   "OL"
+  ],
+  "nicknames": [
+   "Gones"
+  ],
+  "classicName": "Lyon",
+  "classicLongName": "Olympique Lyonnais",
+  "classicUnsure": false,
+  "matchFileName": "Olympique Lyonnais",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Olympique Lyonnais\"",
+  "bbcSlug": null,
+  "guardianSlug": "lyon",
+  "calendarURL": null
+ },
+ {
+  "slug": "monaco",
+  "name": "AS Monaco FC",
+  "shortName": "Monaco",
+  "code": "ASM",
+  "founded": 1924,
+  "leagueCode": "FRA",
+  "primaryHex": "E51B22",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "AS Monaco"
+  ],
+  "localNames": [
+   "Monaco"
+  ],
+  "nicknames": [
+   "Monégasques"
+  ],
+  "classicName": "Monaco",
+  "classicLongName": "AS Monaco",
+  "classicUnsure": false,
+  "matchFileName": "AS Monaco FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"AS Monaco\"",
+  "bbcSlug": null,
+  "guardianSlug": "monaco",
+  "calendarURL": null
+ },
+ {
+  "slug": "lille",
+  "name": "Lille OSC",
+  "shortName": "Lille",
+  "code": "LIL",
+  "founded": 1944,
+  "leagueCode": "FRA",
+  "primaryHex": "E01E13",
+  "secondaryHex": "20325F",
+  "aliases": [
+   "Lille OSC",
+   "LOSC"
+  ],
+  "localNames": [
+   "Lille"
+  ],
+  "nicknames": [
+   "Dogues"
+  ],
+  "classicName": "Lille",
+  "classicLongName": "Lille OSC",
+  "classicUnsure": false,
+  "matchFileName": "Lille OSC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"LOSC\" Lille",
+  "bbcSlug": null,
+  "guardianSlug": "lille",
+  "calendarURL": null
+ },
+ {
+  "slug": "brest",
+  "name": "Stade Brestois 29",
+  "shortName": "Brest",
+  "code": "SB29",
+  "founded": 1950,
+  "leagueCode": "FRA",
+  "primaryHex": "E30613",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Stade Brestois"
+  ],
+  "localNames": [
+   "Brest"
+  ],
+  "nicknames": [
+   "Pirates",
+   "Ty-Zefs"
+  ],
+  "classicName": null,
+  "classicLongName": null,
+  "classicUnsure": false,
+  "matchFileName": "Stade Brestois 29",
+  "inClassicDatabase": false,
+  "newsQuery": "\"Stade Brestois\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "nice",
+  "name": "OGC Nice",
+  "shortName": "Nice",
+  "code": "NIC",
+  "founded": 1904,
+  "leagueCode": "FRA",
+  "primaryHex": "000000",
+  "secondaryHex": "E2001A",
+  "aliases": [
+   "OGC Nice"
+  ],
+  "localNames": [
+   "Nice"
+  ],
+  "nicknames": [
+   "Aiglons",
+   "Gym"
+  ],
+  "classicName": "Nice",
+  "classicLongName": "OGC Nice",
+  "classicUnsure": false,
+  "matchFileName": "OGC Nice",
+  "inClassicDatabase": true,
+  "newsQuery": "\"OGC Nice\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "rennes",
+  "name": "Stade Rennais FC 1901",
+  "shortName": "Rennes",
+  "code": "REN",
+  "founded": 1901,
+  "leagueCode": "FRA",
+  "primaryHex": "E13327",
+  "secondaryHex": "000000",
+  "aliases": [
+   "Stade Rennais",
+   "Rennes"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Rouge et Noir"
+  ],
+  "classicName": "Rennes",
+  "classicLongName": "Stade Rennais",
+  "classicUnsure": false,
+  "matchFileName": "Stade Rennais FC 1901",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Stade Rennais\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "lorient",
+  "name": "FC Lorient",
+  "shortName": "Lorient",
+  "code": "LOR",
+  "founded": 1926,
+  "leagueCode": "FRA",
+  "primaryHex": "F58113",
+  "secondaryHex": "000000",
+  "aliases": [
+   "FC Lorient",
+   "Lorient"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "Merlus"
+  ],
+  "classicName": "Lorient",
+  "classicLongName": "FC Lorient",
+  "classicUnsure": false,
+  "matchFileName": "FC Lorient",
+  "inClassicDatabase": true,
+  "newsQuery": "\"FC Lorient\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "lens",
+  "name": "Racing Club de Lens",
+  "shortName": "Lens",
+  "code": "RCL",
+  "founded": 1906,
+  "leagueCode": "FRA",
+  "primaryHex": "EC1C24",
+  "secondaryHex": "FFF200",
+  "aliases": [
+   "RC Lens",
+   "Racing Club de Lens"
+  ],
+  "localNames": [
+   "Lens"
+  ],
+  "nicknames": [
+   "Sang et Or",
+   "Lensois"
+  ],
+  "classicName": "Lens",
+  "classicLongName": "RC Lens",
+  "classicUnsure": false,
+  "matchFileName": "Racing Club de Lens",
+  "inClassicDatabase": true,
+  "newsQuery": "\"RC Lens\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "toulouse",
+  "name": "Toulouse FC",
+  "shortName": "Toulouse",
+  "code": "TFC",
+  "founded": 1970,
+  "leagueCode": "FRA",
+  "primaryHex": "5A2D82",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Toulouse FC"
+  ],
+  "localNames": [
+   "Toulouse",
+   "TFC"
+  ],
+  "nicknames": [
+   "Violets",
+   "Téfécé"
+  ],
+  "classicName": "Toulouse",
+  "classicLongName": "Toulouse FC",
+  "classicUnsure": true,
+  "matchFileName": "Toulouse FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Toulouse FC\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "le-mans",
+  "name": "Le Mans FC",
+  "shortName": "Le Mans",
+  "code": "LMF",
+  "founded": 1985,
+  "leagueCode": "FRA",
+  "primaryHex": "D2232A",
+  "secondaryHex": "F6C900",
+  "aliases": [
+   "Le Mans FC"
+  ],
+  "localNames": [
+   "Le Mans"
+  ],
+  "nicknames": [
+   "Sang et Or",
+   "Manceaux"
+  ],
+  "classicName": "Le Mans",
+  "classicLongName": "Le Mans UC 72",
+  "classicUnsure": false,
+  "matchFileName": "Le Mans FC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Le Mans FC\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "strasbourg",
+  "name": "RC Strasbourg Alsace",
+  "shortName": "Strasbourg",
+  "code": "RCS",
+  "founded": 1906,
+  "leagueCode": "FRA",
+  "primaryHex": "009FE3",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "RC Strasbourg",
+   "Racing Strasbourg"
+  ],
+  "localNames": [
+   "Strasbourg"
+  ],
+  "nicknames": [
+   "Racing",
+   "RCSA"
+  ],
+  "classicName": "Strasbourg",
+  "classicLongName": "RC Strasbourg",
+  "classicUnsure": false,
+  "matchFileName": "RC Strasbourg Alsace",
+  "inClassicDatabase": true,
+  "newsQuery": "\"RC Strasbourg\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "auxerre",
+  "name": "AJ Auxerre",
+  "shortName": "Auxerre",
+  "code": "AJA",
+  "founded": 1905,
+  "leagueCode": "FRA",
+  "primaryHex": "0055A4",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "AJ Auxerre",
+   "Auxerre"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "AJA",
+   "Icaunais"
+  ],
+  "classicName": "Auxerre",
+  "classicLongName": "AJ Auxerre",
+  "classicUnsure": false,
+  "matchFileName": "AJ Auxerre",
+  "inClassicDatabase": true,
+  "newsQuery": "\"AJ Auxerre\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "troyes",
+  "name": "ES Troyes AC",
+  "shortName": "Troyes",
+  "code": "TRO",
+  "founded": 1986,
+  "leagueCode": "FRA",
+  "primaryHex": "005BAC",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "ES Troyes",
+   "ESTAC"
+  ],
+  "localNames": [
+   "Troyes"
+  ],
+  "nicknames": [
+   "Aubois"
+  ],
+  "classicName": "Troyes",
+  "classicLongName": "ESTAC Troyes",
+  "classicUnsure": false,
+  "matchFileName": "ES Troyes AC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"ESTAC\" Troyes",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "angers",
+  "name": "Angers SCO",
+  "shortName": "Angers",
+  "code": "SCO",
+  "founded": 1919,
+  "leagueCode": "FRA",
+  "primaryHex": "000000",
+  "secondaryHex": "FFFFFF",
+  "aliases": [
+   "Angers SCO",
+   "SCO Angers"
+  ],
+  "localNames": [
+   "Angers"
+  ],
+  "nicknames": [
+   "Scoïstes"
+  ],
+  "classicName": "Angers",
+  "classicLongName": "Angers SCO",
+  "classicUnsure": true,
+  "matchFileName": "Angers SCO",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Angers SCO\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ },
+ {
+  "slug": "le-havre",
+  "name": "Le Havre AC",
+  "shortName": "Le Havre",
+  "code": "HAC",
+  "founded": 1872,
+  "leagueCode": "FRA",
+  "primaryHex": "6EC1E4",
+  "secondaryHex": "1B3A6B",
+  "aliases": [
+   "Le Havre AC",
+   "Le Havre"
+  ],
+  "localNames": [],
+  "nicknames": [
+   "HAC",
+   "Ciel et Marine"
+  ],
+  "classicName": "Le Havre",
+  "classicLongName": "Le Havre AC",
+  "classicUnsure": false,
+  "matchFileName": "Le Havre AC",
+  "inClassicDatabase": true,
+  "newsQuery": "\"Le Havre AC\"",
+  "bbcSlug": null,
+  "guardianSlug": null,
+  "calendarURL": null
+ }
+]

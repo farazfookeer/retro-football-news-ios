@@ -1,0 +1,92 @@
+{
+  "verified": "2026-12-10",
+  "note": "Every address here was fetched and parsed on the verified date. Terms were read where the publisher allowed it. No publisher grants a licence for a publicly distributed app, so this list is for personal use: check each publisher's terms again before any TestFlight or App Store release.",
+  "teamTemplates": [
+    {
+      "id": "google-news",
+      "name": "Google News: {team}",
+      "publisher": "Google News",
+      "url": "https://news.google.com/rss/search?q={query}+when:2d&hl={hl}&gl={gl}&ceid={gl}:{lang}",
+      "scope": "team",
+      "language": "local",
+      "enabled": true,
+      "note": "Feed notice: for a personal feed reader, personal non-commercial use only. Links open through Google."
+    },
+    {
+      "id": "google-news-gossip",
+      "name": "Google News gossip: {team}",
+      "publisher": "Google News",
+      "url": "https://news.google.com/rss/search?q={query}+({gossipTerms})+when:2d&hl={hl}&gl={gl}&ceid={gl}:{lang}",
+      "scope": "gossip",
+      "language": "local",
+      "enabled": true,
+      "note": "Feed notice: for a personal feed reader, personal non-commercial use only. Links open through Google."
+    },
+    {
+      "id": "bbc-team",
+      "name": "BBC Sport: {team}",
+      "publisher": "BBC Sport",
+      "url": "https://feeds.bbci.co.uk/sport/football/teams/{bbcSlug}/rss.xml",
+      "scope": "team",
+      "language": "en",
+      "enabled": true,
+      "requires": "bbcSlug",
+      "note": "BBC terms: personal use with credit and a link back; business use needs permission."
+    },
+    {
+      "id": "guardian-team",
+      "name": "The Guardian: {team}",
+      "publisher": "The Guardian",
+      "url": "https://www.theguardian.com/football/{guardianSlug}/rss",
+      "scope": "team",
+      "language": "en",
+      "enabled": true,
+      "requires": "guardianSlug",
+      "note": "Guardian terms could not be read directly; its licensing team says personal use is fine and sharing an app with others needs a licence."
+    }
+  ],
+  "gossipTerms": {
+    "en": "transfer OR linked OR bid OR target",
+    "es": "fichaje OR oferta OR interesa OR rumor",
+    "it": "calciomercato OR offerta OR trattativa OR obiettivo",
+    "de": "Transfer OR Wechsel OR Angebot OR Gerücht",
+    "fr": "mercato OR transfert OR offre OR rumeur"
+  },
+  "league": [
+    { "url": "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml", "name": "BBC Sport: Premier League", "publisher": "BBC Sport", "leagueCode": "ENG", "language": "en", "enabled": true, "note": "BBC terms: personal use with credit and a link back; business use needs permission." },
+    { "url": "https://feeds.bbci.co.uk/sport/football/rss.xml", "name": "BBC Sport: Football", "publisher": "BBC Sport", "leagueCode": "ENG", "language": "en", "enabled": true, "note": "Also carries the daily gossip column, picked out by its title." },
+    { "url": "https://www.theguardian.com/football/premierleague/rss", "name": "The Guardian: Premier League", "publisher": "The Guardian", "leagueCode": "ENG", "language": "en", "enabled": true, "note": "Personal use only; a shared app needs a Guardian licence." },
+    { "url": "https://www.skysports.com/rss/11661", "name": "Sky Sports: Premier League", "publisher": "Sky Sports", "leagueCode": "ENG", "language": "en", "enabled": false, "note": "Off by default: Sky's terms (clause 2.8) bar automated access without written authorisation." },
+    { "url": "https://www.theguardian.com/football/laligafootball/rss", "name": "The Guardian: La Liga", "publisher": "The Guardian", "leagueCode": "ESP", "language": "en", "enabled": true, "note": "Personal use only; a shared app needs a Guardian licence." },
+    { "url": "https://www.marca.com/rss/futbol/primera-division.xml", "name": "Marca: Primera División", "publisher": "Marca", "leagueCode": "ESP", "language": "es", "enabled": true, "note": "Marca invites readers to use its feeds in a news reader; a distributed app needs written authorisation." },
+    { "url": "https://www.marca.com/en/rss/football.xml", "name": "Marca in English: Football", "publisher": "Marca", "leagueCode": "ESP", "language": "en", "enabled": false, "note": "Off by default: general football, not only La Liga." },
+    { "url": "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/subsection/primera/", "name": "AS: Primera", "publisher": "AS", "leagueCode": "ESP", "language": "es", "enabled": false, "note": "Off by default: AS's feed terms could not be read (its site blocked the check)." },
+    { "url": "https://www.theguardian.com/football/serieafootball/rss", "name": "The Guardian: Serie A", "publisher": "The Guardian", "leagueCode": "ITA", "language": "en", "enabled": true, "note": "Personal use only; a shared app needs a Guardian licence." },
+    { "url": "https://www.gazzetta.it/dynamic-feed/rss/section/Calcio/Serie-A.xml", "name": "La Gazzetta dello Sport: Serie A", "publisher": "La Gazzetta dello Sport", "leagueCode": "ITA", "language": "it", "enabled": true, "note": "Gazzetta invites readers to add its feeds to a reader; all rights reserved, public app use unclear." },
+    { "url": "https://football-italia.net/feed/", "name": "Football Italia", "publisher": "Football Italia", "leagueCode": "ITA", "language": "en", "enabled": false, "note": "Off by default: its terms allow personal use but exclude software with AI summaries. Items from this feed are never sent to the AI." },
+    { "url": "https://www.theguardian.com/football/bundesligafootball/rss", "name": "The Guardian: Bundesliga", "publisher": "The Guardian", "leagueCode": "GER", "language": "en", "enabled": true, "note": "Personal use only; a shared app needs a Guardian licence." },
+    { "url": "https://newsfeed.kicker.de/news/bundesliga", "name": "Kicker: Bundesliga", "publisher": "Kicker", "leagueCode": "GER", "language": "de", "enabled": false, "note": "Off by default: Kicker's robots notice bars automated access without permission; its terms could not be read." },
+    { "url": "https://www.bundesliga.com/rss/en/news", "name": "Bundesliga.com: News", "publisher": "Bundesliga.com", "leagueCode": "GER", "language": "en", "enabled": false, "note": "Off by default: an official feed exists but the site terms (6.2) bar automated programmes." },
+    { "url": "https://www.theguardian.com/football/ligue1football/rss", "name": "The Guardian: Ligue 1", "publisher": "The Guardian", "leagueCode": "FRA", "language": "en", "enabled": true, "note": "Personal use only; a shared app needs a Guardian licence." },
+    { "url": "https://dwh.lequipe.fr/api/edito/rss?path=/Football/Ligue-1/", "name": "L'Équipe: Ligue 1", "publisher": "L'Équipe", "leagueCode": "FRA", "language": "fr", "enabled": false, "note": "Off by default: L'Équipe's terms could not be read (its site blocked the check)." },
+    { "url": "https://www.getfootballnewsfrance.com/feed/", "name": "Get French Football News", "publisher": "Get French Football News", "leagueCode": "FRA", "language": "en", "enabled": false, "note": "Off by default: no terms of use published; all rights reserved." }
+  ],
+  "gossip": [
+    { "url": "https://www.theguardian.com/football/transfer-window/rss", "name": "The Guardian: Transfer window", "publisher": "The Guardian", "language": "en", "enabled": true, "note": "Personal use only; a shared app needs a Guardian licence." },
+    { "url": "https://www.skysports.com/rss/12691", "name": "Sky Sports: Transfer Centre", "publisher": "Sky Sports", "language": "en", "enabled": false, "note": "Off by default: Sky's terms (clause 2.8) bar automated access without written authorisation." }
+  ],
+  "aiExcludedPublishers": ["Football Italia"],
+  "dropped": [
+    { "url": "https://e00-marca.cdnedge.bluemix.net/rss/futbol/primera-division.xml", "reason": "Host no longer resolves. Replaced by www.marca.com/rss/futbol/primera-division.xml." },
+    { "url": "https://as.com/rss/futbol/primera.xml", "reason": "Responds but stale: newest item is from June 2022." },
+    { "url": "https://en.as.com/rss/tags/ultimas_noticias.xml", "reason": "Valid RSS with no items. No working English AS feed found." },
+    { "url": "https://www.gazzetta.it/rss/serie-a.xml", "reason": "Responds but stale: newest item is from November 2023. Replaced by the dynamic-feed address." },
+    { "url": "https://rss.kicker.de/news/bundesliga", "reason": "Host no longer resolves. newsfeed.kicker.de works but ships off by default." },
+    { "url": "https://www.lequipe.fr/rss/actu_rss_Football.xml", "reason": "HTTP 404. The dwh.lequipe.fr address works but ships off by default." },
+    { "url": "https://www.theguardian.com/football/series/rumourmill/rss", "reason": "Responds but stale: newest item is from 2 September 2026. The transfer-window tag is used instead." },
+    { "url": "https://www.skysports.com/rss/12040", "reason": "Works but is Sky's all-sports news feed, not football." },
+    { "url": "https://feeds.bbci.co.uk/sport/football/teams/bournemouth/rss.xml", "reason": "HTTP 404. The slug afc-bournemouth works and is used." },
+    { "url": "https://www.theguardian.com/football/brighton/rss", "reason": "HTTP 404. No working Guardian tag found for Brighton, so it has no Guardian club feed." },
+    { "url": "https://www.theguardian.com/football/rbleipzig/rss", "reason": "HTTP 404. No working Guardian tag found for RB Leipzig." }
+  ]
+}

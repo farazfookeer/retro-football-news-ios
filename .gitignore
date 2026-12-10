@@ -1,0 +1,17 @@
+# Xcode
+*.xcodeproj
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+# Local signing and bundle settings (copy Config.example.xcconfig)
+Config.xcconfig
+# Generated plists and entitlements (XcodeGen writes these)
+Manager0001/Info.plist
+Manager0001/Widget/Info.plist
+Manager0001/Manager0001.entitlements
+Manager0001/Widget/Manager0001Widget.entitlements
+# Design reference screenshots of the original game must never be committed or shipped
+Reference/*
+!Reference/README.md
