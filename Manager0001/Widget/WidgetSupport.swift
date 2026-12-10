@@ -37,14 +37,9 @@ struct WidgetFrame<Content: View>: View {
     var snapshot: WidgetSnapshot
     @ViewBuilder var content: () -> Content
 
-    private var stripColours: [Color] {
-        let base = RGB(hex: snapshot.primaryHex) ?? RGB(r: 0.11, g: 0.18, b: 0.47)
-        return [Color(hexString: base.hexString), Color(hexString: base.darkened(by: 0.3).hexString)]
-    }
-
-    private var stripInk: Color {
-        Contrast.headerText(primaryHex: snapshot.primaryHex) == .white ? .white : .black
-    }
+    private var palette: HeaderPalette { Contrast.headerPalette(primaryHex: snapshot.primaryHex) }
+    private var stripColours: [Color] { palette.colours }
+    private var stripInk: Color { palette.ink }
 
     var body: some View {
         VStack(spacing: 0) {

@@ -22,6 +22,17 @@ extension Color {
     }
 }
 
+extension Color {
+    init(rgb: RGB) {
+        self.init(.sRGB, red: rgb.r, green: rgb.g, blue: rgb.b, opacity: 1)
+    }
+}
+
+extension HeaderPalette {
+    var colours: [Color] { [Color(rgb: top), Color(rgb: bottom)] }
+    var ink: Color { text == .white ? .white : .black }
+}
+
 /// Base palette for the game-style UI. Always dark.
 enum CM {
     static let bgTop = Color(hex: 0x1A2A6C)

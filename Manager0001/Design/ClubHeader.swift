@@ -11,18 +11,10 @@ struct ClubHeader: View {
     var isNew: Bool = false
     var compact: Bool = false
 
-    private var textColour: Color {
-        Contrast.headerText(primaryHex: primaryHex) == .white ? .white : .black
-    }
-
+    private var palette: HeaderPalette { Contrast.headerPalette(primaryHex: primaryHex) }
+    private var textColour: Color { palette.ink }
     private var gradient: LinearGradient {
-        let base = RGB(hex: primaryHex) ?? RGB(r: 0.11, g: 0.18, b: 0.47)
-        let dark = base.darkened(by: 0.3)
-        return LinearGradient(
-            colors: [Color(hexString: base.hexString), Color(hexString: dark.hexString)],
-            startPoint: .top,
-            endPoint: .bottom
-        )
+        LinearGradient(colors: palette.colours, startPoint: .top, endPoint: .bottom)
     }
 
     var body: some View {

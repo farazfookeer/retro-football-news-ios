@@ -7,7 +7,7 @@ struct BriefingService {
     var engine: AIEngine
     var excludedPublishers: Set<String> = []
 
-    static func input(for teamSlug: String, items: [NewsDraft], since: Date, excluded: Set<String> = []) -> [ScoutInput] {
+    nonisolated static func input(for teamSlug: String, items: [NewsDraft], since: Date, excluded: Set<String> = []) -> [ScoutInput] {
         let relevant = items.filter {
             $0.teamSlugs.contains(teamSlug) && $0.published >= since && !excluded.contains($0.source)
         }

@@ -106,16 +106,16 @@ struct DigestOutcome {
 /// Builds the AI Scout Report: 3 to 6 short gossip items per followed club, grounded in fetched items.
 @MainActor
 struct ScoutReportService {
-    static let inputWindow: TimeInterval = 72 * 3600
-    static let maxItems = 12
-    static let summaryLimit = 160
+    nonisolated static let inputWindow: TimeInterval = 72 * 3600
+    nonisolated static let maxItems = 12
+    nonisolated static let summaryLimit = 160
 
     var engine: AIEngine
     /// Publishers whose terms do not allow their content in AI summaries.
     var excludedPublishers: Set<String> = []
 
     /// Gossip and news for one club from the last 72 hours, gossip first, newest first, at most 12.
-    static func input(for teamSlug: String, items: [NewsDraft], now: Date, excluded: Set<String> = []) -> [ScoutInput] {
+    nonisolated static func input(for teamSlug: String, items: [NewsDraft], now: Date, excluded: Set<String> = []) -> [ScoutInput] {
         let cutoff = now.addingTimeInterval(-inputWindow)
         let relevant = items.filter {
             $0.teamSlugs.contains(teamSlug) && $0.published >= cutoff && $0.kind != NewsKind.league && !excluded.contains($0.source)
@@ -153,7 +153,7 @@ struct ScoutReportService {
     }
 
     /// "All clubs" is the per-club reports merged: strongest first, at most six, no repeats.
-    static func merge(_ reports: [[ScoutItem]]) -> [ScoutItem] {
+    nonisolated static func merge(_ reports: [[ScoutItem]]) -> [ScoutItem] {
         var seen: Set<String> = []
         var all: [ScoutItem] = []
         let longest = reports.map { $0.count }.max() ?? 0

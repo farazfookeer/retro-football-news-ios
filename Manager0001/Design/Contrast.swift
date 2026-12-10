@@ -75,9 +75,31 @@ enum Contrast {
         return readableText(on: [rgb])
     }
 
-    /// Text colour for a club header, which runs from the primary colour to a 30% darker primary.
-    static func headerText(primaryHex: String) -> RGB {
-        guard let rgb = RGB(hex: primaryHex) else { return .white }
-        return readableText(on: [rgb, rgb.darkened(by: 0.3)])
+    /// Colours for a club header band: the primary colour running to a 30% darker primary, with
+    /// white or black text, whichever passes 4.5:1 on both ends. A few mid-tone colours pass with
+    /// neither, so those are darkened a little at a time until white text passes.
+    static func headerPalette(primaryHex: String) -> HeaderPalette {
+        var top = RGB(hex: primaryHex) ?? RGB(r: 0.11, g: 0.18, b: 0.47)
+        for _ in 0..<12 {
+            let bottom = top.darkened(by: 0.3)
+            if min(ratio(.white, top), ratio(.white, bottom)) >= 4.5 {
+                return HeaderPalette(top: top, bottom: bottom, text: .white)
+            }
+            if min(ratio(.black, top), ratio(.black, bottom)) >= 4.5 {
+                return HeaderPalette(top: top, bottom: bottom, text: .black)
+            }
+            top = top.darkened(by: 0.06)
+        }
+        return HeaderPalette(top: top, bottom: top.darkened(by: 0.3), text: .white)
     }
+
+    static func headerText(primaryHex: String) -> RGB {
+        headerPalette(primaryHex: primaryHex).text
+    }
+}
+
+struct HeaderPalette: Equatable {
+    var top: RGB
+    var bottom: RGB
+    var text: RGB
 }

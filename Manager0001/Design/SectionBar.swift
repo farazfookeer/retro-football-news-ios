@@ -8,16 +8,13 @@ struct SectionBar: View {
     var primaryHex: String? = nil
 
     private var colours: [Color] {
-        if let primaryHex, let rgb = RGB(hex: primaryHex) {
-            let dark = rgb.darkened(by: 0.3)
-            return [Color(hexString: rgb.hexString), Color(hexString: dark.hexString)]
-        }
+        if let primaryHex { return Contrast.headerPalette(primaryHex: primaryHex).colours }
         return [CM.barTop, CM.barBottom]
     }
 
     private var textColour: Color {
         guard let primaryHex else { return CM.ink }
-        return Contrast.headerText(primaryHex: primaryHex) == .white ? .white : .black
+        return Contrast.headerPalette(primaryHex: primaryHex).ink
     }
 
     var body: some View {

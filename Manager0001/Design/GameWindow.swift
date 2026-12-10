@@ -29,15 +29,13 @@ struct TitleStrip: View {
     var primaryHex: String? = nil
 
     private var colours: [Color] {
-        if let primaryHex, let rgb = RGB(hex: primaryHex) {
-            return [Color(hexString: rgb.hexString), Color(hexString: rgb.darkened(by: 0.3).hexString)]
-        }
+        if let primaryHex { return Contrast.headerPalette(primaryHex: primaryHex).colours }
         return [Color(hex: 0x0A246A), Color(hex: 0x3A6EA5)]
     }
 
     private var ink: Color {
         guard let primaryHex else { return .white }
-        return Contrast.headerText(primaryHex: primaryHex) == .white ? .white : .black
+        return Contrast.headerPalette(primaryHex: primaryHex).ink
     }
 
     var body: some View {
