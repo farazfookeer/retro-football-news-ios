@@ -229,6 +229,22 @@ import Testing
         #expect(world.settings.matchFileStatus["Premier League"] == "Up to date")
     }
 
+    @Test func storiesAboutAClubsOtherSportsAreLeftOutAndCleanedUp() async {
+        let world = makeWorld()
+        // A basketball story saved before the filter existed.
+        world.context.insert(NewsItem(draft: Fixtures.draft("Liverpool basketball side reach EuroLeague final", link: "https://old.example/basket", source: "Test", now: now), fetched: now))
+        try? world.context.save()
+        world.http.respond(to: "teams/liverpool/rss.xml", body: rss([
+            ("Liverpool beaten 2-0 at home by Chelsea", "https://bbc.example/chelsea", "Two second-half goals.", 30),
+            ("Liverpool Basketball win EuroLeague opener", "https://bbc.example/basket", "A different sport.", 2)
+        ]))
+        await pipeline(world, engine: false).run()
+
+        let titles = news(world).map { $0.title }
+        #expect(titles.contains("Liverpool beaten 2-0 at home by Chelsea"))
+        #expect(!titles.contains { $0.lowercased().contains("basketball") })
+    }
+
     // MARK: Fixture feed first, open files as the fallback
 
     private func feedRow(round: Int, _ date: String, _ home: String, _ away: String, _ score: (Int, Int)? = nil) -> String {

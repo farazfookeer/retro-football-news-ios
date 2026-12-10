@@ -429,7 +429,9 @@ final class RefreshPipeline {
             rowsByLink[row.link] = nil
         }
         let existing = rowsByLink.values.map { $0.draft }
-        let deduped = Deduper.dedupe(existing + fresh)
+        // Stories about a club's basketball, handball or futsal side are left out, new or stored.
+        let football = (existing + fresh).filter { !OtherSportFilter.isOtherSport(title: $0.title, language: $0.language) }
+        let deduped = Deduper.dedupe(football)
         // Cap the news search items per club so two 100-item search feeds cannot flood the inbox.
         let capped = NewsCap.linksToDrop(
             items: deduped, followed: Array(followedSlugs), cap: deps.catalogue.searchItemCapPerClub ?? NewsCap.defaultCap
