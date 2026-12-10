@@ -36,7 +36,7 @@ for key, entry in sorted(catalogue["strings"].items()):
         english = entry.get("localizations", {}).get("en", {}).get("stringUnit", {}).get("value", key)
         if placeholders(value) != placeholders(english):
             problems.append("%s: placeholders differ for %r -> %r" % (language, key, value))
-        if "—" in value:
+        if chr(0x2014) in value:
             problems.append("%s: em-dash in %r" % (language, value))
 for line in problems:
     print(line)
