@@ -38,18 +38,18 @@ struct LocalNotifier: Notifying {
 
     func editionReady(label: String, newStories: Int) {
         guard settings.notifyEdition, newStories > 0 else { return }
-        let stories = newStories == 1 ? "1 new story" : "\(newStories) new stories"
-        post(id: "edition", title: "Edition ready", body: "\(label): \(stories) for your clubs")
+        let body = newStories == 1 ? L("\(label): 1 new story for your clubs") : L("\(label): \(newStories) new stories for your clubs")
+        post(id: "edition", title: L("Edition ready"), body: body)
     }
 
     func resultIn(_ text: String) {
         guard settings.notifyResult else { return }
-        post(id: "result-\(text)", title: "Result in", body: text)
+        post(id: "result-\(text)", title: L("Result in"), body: text)
     }
 
     func bigRumour(club: String, headline: String) {
         guard settings.notifyBigRumour else { return }
-        post(id: "rumour-\(headline)", title: "Big rumour: \(club)", body: headline)
+        post(id: "rumour-\(headline)", title: L("Big rumour: \(club)"), body: headline)
     }
 
     /// Three hours before each followed club's kick-off. Old matchday reminders are cleared first.
@@ -62,7 +62,9 @@ struct LocalNotifier: Notifying {
             for fixture in fixtures.prefix(20) {
                 let when = fixture.kickOff.addingTimeInterval(-3 * 3600)
                 guard when > Date() else { continue }
-                post(id: "matchday-\(fixture.id)", title: "Matchday", body: "\(fixture.title), kick-off \(Wording.time(fixture.kickOff))", at: when)
+                let title = fixture.title
+                let time = Wording.time(fixture.kickOff)
+                post(id: "matchday-\(fixture.id)", title: L("Matchday"), body: L("\(title), kick-off \(time)"), at: when)
             }
         }
     }

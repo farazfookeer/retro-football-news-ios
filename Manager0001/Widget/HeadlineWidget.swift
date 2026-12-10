@@ -28,7 +28,7 @@ struct HeadlineWidgetView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     if let headline = snapshot.headline {
                         if headline.isGossip {
-                            Text("RUMOUR")
+                            Text(L("RUMOUR"))
                                 .font(.custom("Verdana-Bold", size: 9))
                                 .foregroundStyle(.black)
                                 .padding(.horizontal, 3)
@@ -40,12 +40,12 @@ struct HeadlineWidgetView: View {
                             .lineLimit(family == .systemMedium ? 3 : 4)
                             .minimumScaleFactor(0.8)
                         Spacer(minLength: 0)
-                        Text("From: \(headline.source)")
+                        Text(L("From: \(headline.source)"))
                             .font(.custom("Verdana", size: 10))
                             .foregroundStyle(CM.dim)
                             .lineLimit(1)
                     } else {
-                        Text("No messages.")
+                        Text(L("No messages."))
                             .font(.custom("Verdana", size: 12))
                             .foregroundStyle(CM.ink)
                     }

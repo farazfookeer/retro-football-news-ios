@@ -16,74 +16,84 @@ struct AISettingsView: View {
         @Bindable var settings = settings
         let mode = settings.aiMode
         VStack(spacing: 0) {
-            SectionBar(title: "AI Settings", meta: app.availability == .available ? "On-device AI ready" : "Bring your own key")
+            SectionBar(title: L("AI Settings"), meta: app.availability == .available ? L("On-device AI ready") : L("Bring your own key"))
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
-                    SettingsGroup(title: "On-device AI") {
+                    SettingsGroup(title: L("On-device AI")) {
                         Text(app.availability.message).font(CMFont.bodyBold).foregroundStyle(app.availability == .available ? CM.good : CM.ink)
                         SettingsNote(text: Prompts.privacyNote)
                     }
-                    SettingsGroup(title: "Which AI to use") {
+                    SettingsGroup(title: L("Which AI to use")) {
+                        let modeName = mode.displayName
                         PopupMenuButton(
-                            label: "Use: \(mode.displayName)",
-                            items: [PopupItem(id: "auto", title: "Auto", isSelected: mode == .auto), PopupItem(id: "onDevice", title: "On-device only", isSelected: mode == .onDeviceOnly)]
+                            label: L("Use: \(modeName)"),
+                            items: [PopupItem(id: "auto", title: L("Auto"), isSelected: mode == .auto), PopupItem(id: "onDevice", title: L("On-device only"), isSelected: mode == .onDeviceOnly)]
                                 + AIProviderKind.cloud.map { PopupItem(id: $0.rawValue, title: $0.settingsName, isSelected: mode == .cloud($0)) },
                             expands: true
                         ) { settings.aiModeStorage = $0 }
-                        SettingsNote(text: "Auto uses on-device AI when it is available, otherwise your own key, otherwise the AI areas stay locked.")
+                        SettingsNote(text: L("Auto uses on-device AI when it is available, otherwise your own key, otherwise the AI areas stay locked."))
+                        let cloudChoiceName = (AIProviderKind(rawValue: settings.preferredCloudStorage) ?? .anthropic).settingsName
                         PopupMenuButton(
-                            label: "Auto's cloud choice: \((AIProviderKind(rawValue: settings.preferredCloudStorage) ?? .anthropic).settingsName)",
+                            label: L("Auto's cloud choice: \(cloudChoiceName)"),
                             items: AIProviderKind.cloud.map { PopupItem(id: $0.rawValue, title: $0.settingsName, isSelected: settings.preferredCloudStorage == $0.rawValue) },
                             expands: true
                         ) { settings.preferredCloudStorage = $0 }
                     }
-                    SettingsGroup(title: "Your own key") {
+                    SettingsGroup(title: L("Your own key")) {
+                        let providerName = provider.settingsName
+                        let defaultModel = provider.defaultModel
                         PopupMenuButton(
-                            label: "Provider: \(provider.settingsName)",
+                            label: L("Provider: \(providerName)"),
                             items: AIProviderKind.cloud.map { PopupItem(id: $0.rawValue, title: $0.settingsName, isSelected: provider == $0) },
                             expands: true
                         ) { id in
                             provider = AIProviderKind(rawValue: id) ?? .anthropic
                             loadDrafts()
                         }
-                        label("Model")
-                        SunkenField(placeholder: provider.defaultModel.isEmpty ? "Model name" : provider.defaultModel, text: $modelDraft)
-                        SettingsNote(text: provider.defaultModel.isEmpty ? "Enter the model name your endpoint expects." : "Leave empty to use the default, \(provider.defaultModel).")
+                        label(L("Model"))
+                        SunkenField(placeholder: defaultModel.isEmpty ? L("Model name") : defaultModel, text: $modelDraft)
+                        SettingsNote(text: defaultModel.isEmpty ? L("Enter the model name your endpoint expects.") : L("Leave empty to use the default, \(defaultModel)."))
                         if provider == .openAICompatible {
-                            label("Base URL")
+                            label(L("Base URL"))
                             SunkenField(placeholder: "https://host/v1", text: $settings.compatibleBaseURL, keyboard: .URL)
                         }
-                        label("API key")
+                        label(L("API key"))
                         Text(storedKeyText)
                             .font(CMFont.meta)
                             .monospaced()
                             .foregroundStyle(CM.dim)
                             .id(keyVersion)
-                        SunkenField(placeholder: "Paste a key to replace it", text: $keyDraft, secure: true)
+                        SunkenField(placeholder: L("Paste a key to replace it"), text: $keyDraft, secure: true)
                         HStack(spacing: 4) {
-                            BevelButton(title: "Save", tint: .green) { save() }
-                            BevelButton(title: testing ? "Testing..." : "Test connection") { test() }
-                            BevelButton(title: "Remove key") { remove() }
+                            BevelButton(title: L("Save"), tint: .green) { save() }
+                            BevelButton(title: testing ? L("Testing...") : L("Test connection")) { test() }
+                            BevelButton(title: L("Remove key")) { remove() }
                         }
-                        SettingsNote(text: "The key is stored in the iPhone's Keychain only. It is never logged and is only ever sent to the provider you choose.")
+                        SettingsNote(text: L("The key is stored in the iPhone's Keychain only. It is never logged and is only ever sent to the provider you choose."))
                     }
-                    SettingsGroup(title: "Usage and daily cap") {
-                        Text("This month: \(app.engine.meter.requestsThisMonth) cloud requests, about \(app.engine.meter.tokensThisMonth) tokens.")
+                    SettingsGroup(title: L("Usage and daily cap")) {
+                        let requests = app.engine.meter.requestsThisMonth
+                        let tokens = app.engine.meter.tokensThisMonth
+                        let callsToday = app.engine.meter.callsToday
+                        let dailyCap = settings.dailyCap
+                        Text(requests == 1
+                             ? L("This month: 1 cloud request, about \(tokens) tokens.")
+                             : L("This month: \(requests) cloud requests, about \(tokens) tokens."))
                             .font(CMFont.meta)
                             .foregroundStyle(CM.ink)
                             .id(keyVersion)
-                        Text("Today: \(app.engine.meter.callsToday) of \(settings.dailyCap) cloud calls.")
+                        Text(L("Today: \(callsToday) of \(dailyCap) cloud calls."))
                             .font(CMFont.meta)
                             .foregroundStyle(CM.ink)
                             .id(keyVersion + 1)
                         HStack(spacing: 4) {
-                            Text("Daily cap").font(CMFont.meta).foregroundStyle(CM.ink)
+                            Text(L("Daily cap")).font(CMFont.meta).foregroundStyle(CM.ink)
                             Spacer(minLength: 2)
                             BevelButton(title: "-") { settings.dailyCap = max(0, settings.dailyCap - 10) }
                             Text("\(settings.dailyCap)").font(CMFont.bodyBold).monospacedDigit().foregroundStyle(CM.select).frame(minWidth: 44)
                             BevelButton(title: "+") { settings.dailyCap = min(500, settings.dailyCap + 10) }
                         }
-                        SettingsNote(text: "On-device runs are free and never count towards the cap.")
+                        SettingsNote(text: L("On-device runs are free and never count towards the cap."))
                     }
                 }
             }
@@ -101,8 +111,9 @@ struct AISettingsView: View {
     }
 
     private var storedKeyText: String {
-        guard let key = app.engine.secrets.secret(for: provider.keychainAccount), !key.isEmpty else { return "No key stored" }
-        return "Stored key: \(Keychain.masked(key))"
+        guard let key = app.engine.secrets.secret(for: provider.keychainAccount), !key.isEmpty else { return L("No key stored") }
+        let masked = Keychain.masked(key)
+        return L("Stored key: \(masked)")
     }
 
     private func loadDrafts() {
@@ -132,8 +143,8 @@ struct AISettingsView: View {
             testing = false
             keyVersion += 2
             switch result {
-            case .success(let message): overlays.alert(title: "Test connection", text: message)
-            case .failure(let error): overlays.alert(title: "Test connection", text: error.plainMessage)
+            case .success(let message): overlays.alert(title: L("Test connection"), text: message)
+            case .failure(let error): overlays.alert(title: L("Test connection"), text: error.plainMessage)
             }
         }
     }

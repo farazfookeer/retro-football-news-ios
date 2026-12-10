@@ -394,6 +394,39 @@ import Testing
         #expect(world.http.calls(containing: "off.example").isEmpty)
     }
 
+    @Test func googleNewsIsCappedAtFiftyItemsPerClub() async {
+        let world = makeWorld()
+        #expect(FeedCatalogue.load().searchItemCapPerClub == 50)
+        // The club's two search feeds (news and gossip) return 80 different stories each.
+        var stories: [(title: String, link: String, description: String, hoursAgo: Double)] = []
+        for index in 0..<80 {
+            stories.append(("Liverpool a\(index) b\(index) c\(index) - Paper \(index)", "https://news.google.com/rss/articles/n\(index)", "", Double(index) / 2))
+        }
+        world.http.respond(to: "news.google.com/rss/search?q=%22Liverpool", body: rss(stories))
+        let report = await pipeline(world, engine: false).run()
+        let stored = news(world)
+        let search = stored.filter { NewsCap.isSearchItem($0.link) && $0.teamSlugs.contains("liverpool") }
+        #expect(search.count == 50)
+        // The newest fifty are the ones kept.
+        #expect(search.contains { $0.link == "https://news.google.com/rss/articles/n0" })
+        #expect(search.contains { $0.link == "https://news.google.com/rss/articles/n49" })
+        #expect(!search.contains { $0.link == "https://news.google.com/rss/articles/n50" })
+        // The publishers' own feeds are untouched, and only stored stories count as new.
+        #expect(stored.contains { $0.link == "https://bbc.example/frimpong" })
+        #expect(report.newStories == 52)
+
+        // The cap still holds after a second refresh brings newer stories.
+        var newer: [(title: String, link: String, description: String, hoursAgo: Double)] = []
+        for index in 0..<20 {
+            newer.append(("Liverpool x\(index) y\(index) z\(index) - Paper \(index)", "https://news.google.com/rss/articles/m\(index)", "", Double(index) / 4))
+        }
+        world.http.respond(to: "news.google.com/rss/search?q=%22Liverpool", body: rss(newer))
+        await pipeline(world, engine: false, at: now.addingTimeInterval(3600)).run()
+        let after = news(world).filter { NewsCap.isSearchItem($0.link) && $0.teamSlugs.contains("liverpool") }
+        #expect(after.count == 50)
+        #expect(after.filter { $0.link.contains("/m") }.count == 20)
+    }
+
     @Test func sampleDataLoadsThreeLeaguesSixClubsAndAboutThirtyStories() throws {
         let sample = try #require(SampleData.load())
         #expect(sample.leagues == ["ENG", "ESP", "ITA"])

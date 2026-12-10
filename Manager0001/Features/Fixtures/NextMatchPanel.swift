@@ -8,10 +8,11 @@ struct NextMatchPanel: View {
 
     var body: some View {
         let next = app.nextMatch(for: team.slug)
+        let clubName = team.displayName(classic: settings.classicNames)
         HStack(spacing: 8) {
             ClubBadge(code: team.code, founded: team.founded, primaryHex: team.primaryHex, secondaryHex: team.secondaryHex, size: 34)
             VStack(alignment: .leading, spacing: 1) {
-                Text("Next match: \(team.displayName(classic: settings.classicNames))")
+                Text(L("Next match: \(clubName)"))
                     .font(CMFont.smallBold)
                     .foregroundStyle(CM.dim)
                     .lineLimit(1)
@@ -19,18 +20,21 @@ struct NextMatchPanel: View {
                     let isHome = next.homeSlug == team.slug
                     let opponent = app.displayName(isHome ? next.awaySlug : next.homeSlug, fallback: isHome ? next.awayName : next.homeName)
                     let competition = Competition(rawValue: next.competition) ?? .other
-                    Text("\(opponent) (\(isHome ? "H" : "A"))")
+                    let utcDay = Wording.weekdayDayUTC(next.date)
+                    let when = next.hasTime ? Wording.weekdayDay(next.date) + " " + Wording.time(next.date) : L("\(utcDay), time TBC")
+                    let competitionName = competition == .league ? LeagueInfo.name(for: team.leagueCode) : competition.displayName
+                    Text(isHome ? L("\(opponent) (H)") : L("\(opponent) (A)"))
                         .font(CMFont.metaBold)
                         .foregroundStyle(CM.ink)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
-                    Text("\(next.hasTime ? Wording.weekdayDay(next.date) + " " + Wording.time(next.date) : Wording.weekdayDayUTC(next.date) + ", time TBC") | \(competition == .league ? LeagueInfo.name(for: team.leagueCode) : competition.displayName)")
+                    Text(verbatim: "\(when) | \(competitionName)")
                         .font(CMFont.small)
                         .foregroundStyle(CM.dim)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 } else {
-                    Text("No fixture found.")
+                    Text(L("No fixture found."))
                         .font(CMFont.meta)
                         .foregroundStyle(CM.ink)
                 }

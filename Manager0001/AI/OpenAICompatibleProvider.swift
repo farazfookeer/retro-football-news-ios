@@ -33,10 +33,10 @@ struct OpenAICompatibleProvider: AIProvider {
 
     func complete(system: String, user: String, maxTokens: Int, json: Bool) async throws -> String {
         guard let url = Self.endpoint(baseURL: baseURL) else {
-            throw AIError.notConfigured("Enter the base URL of your OpenAI-compatible endpoint in Settings.")
+            throw AIError.notConfigured(L("Enter the base URL of your OpenAI-compatible endpoint in Settings."))
         }
         guard !model.isEmpty else {
-            throw AIError.notConfigured("Enter a model name for your OpenAI-compatible endpoint in Settings.")
+            throw AIError.notConfigured(L("Enter a model name for your OpenAI-compatible endpoint in Settings."))
         }
         var headers: [String: String] = [:]
         if !apiKey.isEmpty { headers["Authorization"] = "Bearer \(apiKey)" }
@@ -45,13 +45,13 @@ struct OpenAICompatibleProvider: AIProvider {
             url: url,
             headers: headers,
             payload: payload(system: system, user: user, maxTokens: maxTokens, json: json),
-            provider: "Your endpoint"
+            provider: L("Your endpoint")
         )
         let choices = (response["choices"] as? [[String: Any]]) ?? []
         let message = choices.first?["message"] as? [String: Any]
         let text = (message?["content"] as? String) ?? ""
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            throw AIError.badResponse("Your endpoint sent an empty answer. Try again.")
+            throw AIError.badResponse(CloudHTTP.emptyAnswer(L("Your endpoint")))
         }
         return text
     }

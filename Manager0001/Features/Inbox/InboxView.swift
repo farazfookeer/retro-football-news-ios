@@ -17,19 +17,25 @@ struct InboxView: View {
     private var statusLine: String {
         let unread = items.filter { !$0.isRead }.count
         let current = NewsFilterButton.effective(filter, activeClub: settings.activeClub)
-        let subject: String
+        // One complete sentence per case so each can be translated whole.
         switch current {
-        case .all: subject = "Your clubs have"
-        case .team(let slug): subject = "\(app.displayName(slug)) have"
-        case .league(let code): subject = "Your \(LeagueInfo.name(for: code)) clubs have"
+        case .all:
+            if unread == 0 { return L("Your clubs have no new messages.") }
+            return unread == 1 ? L("Your clubs have 1 new message.") : L("Your clubs have \(unread) new messages.")
+        case .team(let slug):
+            let name = app.displayName(slug)
+            if unread == 0 { return L("\(name) have no new messages.") }
+            return unread == 1 ? L("\(name) have 1 new message.") : L("\(name) have \(unread) new messages.")
+        case .league(let code):
+            let league = LeagueInfo.name(for: code)
+            if unread == 0 { return L("Your \(league) clubs have no new messages.") }
+            return unread == 1 ? L("Your \(league) clubs have 1 new message.") : L("Your \(league) clubs have \(unread) new messages.")
         }
-        if unread == 0 { return "\(subject) no new messages." }
-        return "\(subject) \(unread) new \(unread == 1 ? "message" : "messages")."
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            SectionBar(title: "News Inbox", meta: app.editionMeta)
+            SectionBar(title: L("News Inbox"), meta: app.editionMeta)
             HStack(spacing: 6) {
                 NewsFilterButton(filter: $filter)
                 Text(statusLine)
@@ -51,8 +57,8 @@ struct InboxView: View {
     }
 
     private var emptyText: String {
-        if app.followed.isEmpty { return "No clubs selected. Use the club button above to select league and club." }
-        return "No messages. Press and hold Continue to load the latest edition."
+        if app.followed.isEmpty { return L("No clubs selected. Use the club button above to select league and club.") }
+        return L("No messages. Press and hold Continue to load the latest edition.")
     }
 }
 

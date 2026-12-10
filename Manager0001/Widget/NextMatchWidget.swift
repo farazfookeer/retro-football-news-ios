@@ -19,7 +19,7 @@ struct NextMatchWidgetView: View {
 
     var body: some View {
         let snapshot = entry.snapshot
-        WidgetFrame(title: "Next Match", snapshot: snapshot) {
+        WidgetFrame(title: L("Next Match"), snapshot: snapshot) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(snapshot.clubName)
                     .font(.custom("Verdana-Bold", size: 14))
@@ -27,7 +27,7 @@ struct NextMatchWidgetView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 if let next = snapshot.nextMatch {
-                    Text("v \(next.opponent) (\(next.isHome ? "H" : "A"))")
+                    Text(next.isHome ? L("v \(next.opponent) (H)") : L("v \(next.opponent) (A)"))
                         .font(.custom("Verdana-Bold", size: 13))
                         .foregroundStyle(CM.select)
                         .lineLimit(2)
@@ -42,7 +42,7 @@ struct NextMatchWidgetView: View {
                         .padding(.horizontal, 3)
                         .overlay(Rectangle().stroke(CM.dim, lineWidth: 1))
                 } else {
-                    Text("No fixture found.")
+                    Text(L("No fixture found."))
                         .font(.custom("Verdana", size: 12))
                         .foregroundStyle(CM.ink)
                 }

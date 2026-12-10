@@ -46,7 +46,7 @@ struct LeagueTablesView: View {
         let code = app.tablesLeague
         let zones = TableZones.zones(for: code)
         let followed = Set(settings.favourites)
-        let title = code == LeagueTables.championsLeagueKey ? "Champions League league phase" : LeagueInfo.name(for: code)
+        let title = code == LeagueTables.championsLeagueKey ? L("Champions League league phase") : LeagueInfo.name(for: code)
         GeometryReader { geo in
             let showsGoals = TableColumns.showsGoals(width: geo.size.width)
             VStack(spacing: 0) {
@@ -58,7 +58,7 @@ struct LeagueTablesView: View {
                             sort = .position
                             ascending = true
                         }
-                        .accessibilityLabel(tab.code == LeagueTables.championsLeagueKey ? "Champions League" : LeagueInfo.name(for: tab.code))
+                        .accessibilityLabel(tab.code == LeagueTables.championsLeagueKey ? L("Champions League") : LeagueInfo.name(for: tab.code))
                     }
                 }
                 .padding(3)
@@ -67,7 +67,7 @@ struct LeagueTablesView: View {
                 ScrollView {
                     LazyVStack(spacing: 0) {
                         if rows.isEmpty {
-                            EmptyStateLine(text: "No table yet. Press and hold Continue to load match data.")
+                            EmptyStateLine(text: L("No table yet. Press and hold Continue to load match data."))
                         }
                         ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
                             let team = app.team(row.teamSlug)
@@ -111,18 +111,18 @@ struct LeagueTablesView: View {
 
     private func headerRow(showsGoals: Bool) -> some View {
         HStack(spacing: 0) {
-            header("No", .position).frame(width: TableColumns.pos + 8)
-            header("Club", .name, alignment: .leading)
-            header("P", .played).frame(width: TableColumns.num)
-            header("W", .won).frame(width: TableColumns.num)
-            header("D", .drawn).frame(width: TableColumns.num)
-            header("L", .lost).frame(width: TableColumns.num)
+            header(String(localized: "table.position", defaultValue: "No"), .position).frame(width: TableColumns.pos + 8)
+            header(L("Club"), .name, alignment: .leading)
+            header(L("P"), .played).frame(width: TableColumns.num)
+            header(L("W"), .won).frame(width: TableColumns.num)
+            header(L("D"), .drawn).frame(width: TableColumns.num)
+            header(L("L"), .lost).frame(width: TableColumns.num)
             if showsGoals {
-                header("F", .goalsFor).frame(width: TableColumns.num)
-                header("A", .goalsAgainst).frame(width: TableColumns.num)
+                header(String(localized: "table.for", defaultValue: "F"), .goalsFor).frame(width: TableColumns.num)
+                header(String(localized: "table.against", defaultValue: "A"), .goalsAgainst).frame(width: TableColumns.num)
             }
-            header("GD", .goalDifference).frame(width: TableColumns.gd)
-            header("Pts", .points).frame(width: TableColumns.pts + 4)
+            header(L("GD"), .goalDifference).frame(width: TableColumns.gd)
+            header(L("Pts"), .points).frame(width: TableColumns.pts + 4)
         }
         .background(CM.btnBottom)
     }
@@ -150,14 +150,17 @@ struct LeagueTablesView: View {
         let adjusted = (app.tables[app.tablesLeague] ?? []).filter { $0.adjustment != 0 }
         return VStack(alignment: .leading, spacing: 4) {
             ForEach(adjusted) { row in
-                Text("* \(app.displayName(row.teamSlug, fallback: row.teamName)): \(row.adjustment > 0 ? "+" : "")\(row.adjustment) points. \(row.adjustmentReason ?? "")")
+                let name = app.displayName(row.teamSlug, fallback: row.teamName)
+                let signed = row.adjustment > 0 ? "+\(row.adjustment)" : "\(row.adjustment)"
+                let reason = row.adjustmentReason ?? ""
+                Text(abs(row.adjustment) == 1 ? L("* \(name): \(signed) point. \(reason)") : L("* \(name): \(signed) points. \(reason)"))
                     .font(CMFont.small)
                     .foregroundStyle(CM.select)
             }
             Text(zones.note)
                 .font(CMFont.small)
                 .foregroundStyle(CM.dim)
-            Text("Table computed in the app from this season's results. Clubs level on points are split by this competition's own rules.")
+            Text(L("Table computed in the app from this season's results. Clubs level on points are split by this competition's own rules."))
                 .font(CMFont.small)
                 .foregroundStyle(CM.dim)
         }

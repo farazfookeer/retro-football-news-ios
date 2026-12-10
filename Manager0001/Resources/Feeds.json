@@ -75,6 +75,7 @@
     { "url": "https://www.theguardian.com/football/transfer-window/rss", "name": "The Guardian: Transfer window", "publisher": "The Guardian", "language": "en", "enabled": true, "note": "Personal use only; a shared app needs a Guardian licence." },
     { "url": "https://www.skysports.com/rss/12691", "name": "Sky Sports: Transfer Centre", "publisher": "Sky Sports", "language": "en", "enabled": false, "note": "Off by default: Sky's terms (clause 2.8) bar automated access without written authorisation." }
   ],
+  "searchItemCapPerClub": 50,
   "aiExcludedPublishers": ["Football Italia"],
   "dropped": [
     { "url": "https://e00-marca.cdnedge.bluemix.net/rss/futbol/primera-division.xml", "reason": "Host no longer resolves. Replaced by www.marca.com/rss/futbol/primera-division.xml." },

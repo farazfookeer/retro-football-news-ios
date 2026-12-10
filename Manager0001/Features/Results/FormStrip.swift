@@ -6,6 +6,13 @@ struct FormStrip: View {
     var swatchHex: String
     var form: [String]
 
+    /// One complete spoken sentence for each case, so each can be translated whole.
+    private var spoken: String {
+        if form.isEmpty { return L("\(name) form, newest first: no results yet") }
+        let letters = form.joined(separator: " ")
+        return L("\(name) form, newest first: \(letters)")
+    }
+
     var body: some View {
         HStack(spacing: 6) {
             Rectangle()
@@ -20,7 +27,7 @@ struct FormStrip: View {
                 .minimumScaleFactor(0.7)
             Spacer(minLength: 4)
             if form.isEmpty {
-                Text("No results yet").font(CMFont.small).foregroundStyle(CM.dim)
+                Text(L("No results yet")).font(CMFont.small).foregroundStyle(CM.dim)
             }
             HStack(spacing: 2) {
                 ForEach(Array(form.enumerated()), id: \.offset) { _, letter in
@@ -32,7 +39,7 @@ struct FormStrip: View {
         .frame(maxWidth: .infinity, minHeight: 30)
         .background(CM.deep)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(name) form, newest first: \(form.isEmpty ? "no results yet" : form.joined(separator: " "))")
+        .accessibilityLabel(spoken)
     }
 }
 

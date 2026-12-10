@@ -70,7 +70,7 @@ final class RefreshPipeline {
         var networkAttempts = 0
 
         // 1. Fixtures, results and the data behind the tables.
-        progress("Loading fixtures", 0.05)
+        progress(L("Loading fixtures"), 0.05)
         let matchOutcome = await refreshMatches(season: season, infos: infos, followed: followed, directory: directory, now: now)
         report.matchesStored = matchOutcome.stored
         report.missingCompetitions = matchOutcome.missing
@@ -80,7 +80,7 @@ final class RefreshPipeline {
         networkAttempts += matchOutcome.attempts
 
         // 2. News and gossip.
-        progress("Reading the papers", 0.4)
+        progress(L("Reading the papers"), 0.4)
         deps.catalogue.sync(context: context, followed: followed)
         let newsOutcome = await refreshNews(infos: infos, followedSlugs: followedSlugs, now: now)
         report.newStories = newsOutcome.newStories
@@ -105,14 +105,14 @@ final class RefreshPipeline {
             case .background: allowed = stale && deps.canRunBackgroundAI()
             }
             if allowed {
-                progress("Scout writing report", 0.75)
+                progress(L("Scout writing report"), 0.75)
                 report.scoutReports = await runScout(engine: engine, followed: followed, names: names, now: now)
                 report.aiRan = true
             }
         }
 
         // 4. Edition, widgets and notifications.
-        progress("Printing the edition", 0.95)
+        progress(L("Printing the edition"), 0.95)
         try? context.save()
         if !report.offline {
             report.editionLabel = Wording.editionLabel(for: now)
@@ -129,7 +129,7 @@ final class RefreshPipeline {
             for line in report.results { deps.notifier.resultIn(line) }
             scheduleMatchdayReminders(followedSlugs: followedSlugs, names: names, now: now)
         }
-        progress("Done", 1)
+        progress(L("Done"), 1)
         return report
     }
 
@@ -184,17 +184,17 @@ final class RefreshPipeline {
                 outcome.attempts += 1
                 switch result {
                 case .notModified:
-                    status[target.label] = "Up to date"
+                    status[target.label] = L("Up to date")
                 case .parsed(let parsed, let etag, let url):
                     gotRealData = true
                     openRecords.removeAll { $0.competition == target.competition.rawValue && $0.leagueCode == target.leagueCode }
                     openRecords += parsed.matches
                     if let etag { etags[url.absoluteString] = etag }
                     unmatched += parsed.unmatchedNames
-                    status[target.label] = "\(parsed.matches.count) matches loaded"
+                    status[target.label] = L("\(parsed.matches.count) matches loaded")
                 case .missing:
                     missing.append(target.competition.rawValue)
-                    status[target.label] = "No open data found"
+                    status[target.label] = L("No open data found")
                 case .failed(let message):
                     if message == FeedFetcher.offlineMessage { outcome.offlineFailures += 1 }
                     status[target.label] = message
@@ -216,19 +216,19 @@ final class RefreshPipeline {
             do {
                 let response = try await deps.http.get(url, etag: nil, lastModified: nil, timeout: 15)
                 guard (200..<300).contains(response.status), let text = String(data: response.data, encoding: .utf8) else {
-                    calendarStatus[team.slug] = "The calendar could not be loaded (\(response.status))."
+                    calendarStatus[team.slug] = L("The calendar could not be loaded (\(response.status)).")
                     continue
                 }
                 let records = ClubCalendarSource.records(icsText: text, owner: team, season: season, directory: directory)
                 calendarRecords.removeAll { $0.involves(team.slug) }
                 calendarRecords += records
-                calendarStatus[team.slug] = "\(records.count) fixtures loaded"
+                calendarStatus[team.slug] = records.count == 1 ? L("1 fixture loaded") : L("\(records.count) fixtures loaded")
                 gotRealData = gotRealData || !records.isEmpty
             } catch let error as URLError where error.code == .notConnectedToInternet || error.code == .networkConnectionLost {
                 outcome.offlineFailures += 1
                 calendarStatus[team.slug] = FeedFetcher.offlineMessage
             } catch {
-                calendarStatus[team.slug] = "The calendar could not be reached."
+                calendarStatus[team.slug] = L("The calendar could not be reached.")
             }
         }
 
@@ -392,7 +392,12 @@ final class RefreshPipeline {
             rowsByLink[row.link] = nil
         }
         let existing = rowsByLink.values.map { $0.draft }
-        let kept = Deduper.dedupe(existing + fresh)
+        let deduped = Deduper.dedupe(existing + fresh)
+        // Cap the news search items per club so two 100-item search feeds cannot flood the inbox.
+        let capped = NewsCap.linksToDrop(
+            items: deduped, followed: Array(followedSlugs), cap: deps.catalogue.searchItemCapPerClub ?? NewsCap.defaultCap
+        )
+        let kept = deduped.filter { !capped.contains($0.link) }
         var keptLinks: Set<String> = []
         for draft in kept {
             keptLinks.insert(draft.link)
@@ -405,7 +410,7 @@ final class RefreshPipeline {
                 if draft.teamSlugs.contains(where: followedSlugs.contains) { outcome.newStories += 1 }
             }
         }
-        // A stored item that turned out to duplicate an earlier one is folded into it.
+        // A stored item that duplicated an earlier one is folded into it; one pushed past the cap goes.
         for (link, row) in rowsByLink where !keptLinks.contains(link) {
             context.delete(row)
         }

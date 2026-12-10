@@ -12,10 +12,10 @@ enum AIAvailabilityState: Equatable {
 
     var message: String {
         switch self {
-        case .available: return "On-device AI ready"
-        case .deviceNotEligible: return "This iPhone doesn't support Apple Intelligence"
-        case .appleIntelligenceOff: return "Turn on Apple Intelligence in Settings to use on-device AI"
-        case .modelNotReady: return "Apple's model is still downloading. Try again later."
+        case .available: return L("On-device AI ready")
+        case .deviceNotEligible: return L("This iPhone doesn't support Apple Intelligence")
+        case .appleIntelligenceOff: return L("Turn on Apple Intelligence in Settings to use on-device AI")
+        case .modelNotReady: return L("Apple's model is still downloading. Try again later.")
         }
     }
 }

@@ -29,7 +29,7 @@ struct GeminiProvider: AIProvider {
 
     func complete(system: String, user: String, maxTokens: Int, json: Bool) async throws -> String {
         guard let url = Self.endpoint(model: model) else {
-            throw AIError.notConfigured("Enter a Gemini model name in Settings.")
+            throw AIError.notConfigured(L("Enter a Gemini model name in Settings."))
         }
         // The key travels in a header, never in the URL.
         let response = try await CloudHTTP.send(
@@ -47,7 +47,7 @@ struct GeminiProvider: AIProvider {
         let parts = (content?["parts"] as? [[String: Any]]) ?? []
         let text = parts.compactMap { $0["text"] as? String }.joined()
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            throw AIError.badResponse("Gemini sent an empty answer. Try again.")
+            throw AIError.badResponse(CloudHTTP.emptyAnswer("Gemini"))
         }
         return text
     }

@@ -89,7 +89,7 @@ struct ContinueButton: View {
     var longPress: () -> Void
 
     var body: some View {
-        Text("Continue")
+        Text(L("Continue"))
             .font(CMFont.button)
             .foregroundStyle(.white)
             .padding(.horizontal, 14)
@@ -106,11 +106,11 @@ struct ContinueButton: View {
                 longPress()
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Continue")
-            .accessibilityHint("Moves to the next screen. Press and hold to refresh.")
+            .accessibilityLabel(L("Continue"))
+            .accessibilityHint(L("Moves to the next screen. Press and hold to refresh."))
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { action() }
-            .accessibilityAction(named: "Refresh") { longPress() }
+            .accessibilityAction(named: L("Refresh")) { longPress() }
     }
 }
 

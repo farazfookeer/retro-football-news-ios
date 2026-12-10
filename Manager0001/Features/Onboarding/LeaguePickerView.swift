@@ -9,6 +9,9 @@ struct LeaguePickerView: View {
         VStack(spacing: 0) {
             ForEach(Array(LeagueInfo.all.enumerated()), id: \.element.code) { index, league in
                 let count = app.followed.filter { $0.leagueCode == league.code }.count
+                let leagueName = league.name
+                let country = league.country
+                let spoken = count > 0 ? L("\(leagueName), \(country), \(count) selected") : "\(leagueName), \(country)"
                 Button {
                     ClickSound.play()
                     onPick(league.code)
@@ -24,7 +27,7 @@ struct LeaguePickerView: View {
                         }
                         Spacer(minLength: 0)
                         if count > 0 {
-                            Text("\(count) selected").font(CMFont.small).foregroundStyle(CM.select)
+                            Text(L("\(count) selected")).font(CMFont.small).foregroundStyle(CM.select)
                         }
                         // Hand-drawn pointer, not a system symbol.
                         Path { p in
@@ -43,7 +46,7 @@ struct LeaguePickerView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(league.name), \(league.country)\(count > 0 ? ", \(count) selected" : "")")
+                .accessibilityLabel(spoken)
             }
         }
     }

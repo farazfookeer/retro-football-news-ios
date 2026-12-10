@@ -49,7 +49,7 @@ struct OpenAIProvider: AIProvider {
             }
         }
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            throw AIError.badResponse("OpenAI sent an empty answer. Try again.")
+            throw AIError.badResponse(CloudHTTP.emptyAnswer("OpenAI"))
         }
         return text
     }

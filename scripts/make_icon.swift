@@ -1,9 +1,17 @@
-// Draws the app icon: a generic navy bevel tile with a white "00/01" and a small football.
-// No crests, no logos. Run with: swift scripts/make_icon.swift <output.png>
+// Draws the app icon: a generic navy bevel tile with the current season in white (for example
+// "26/27") and a small football. No crests, no logos.
+// Run with: swift scripts/make_icon.swift <output.png> [season label]
+// Without a label the season is worked out from today's date (seasons run July to June).
 import AppKit
 
 let size = 1024
 let output = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "AppIcon-1024.png"
+let seasonLabel: String = {
+    if CommandLine.arguments.count > 2 { return CommandLine.arguments[2] }
+    let parts = Calendar(identifier: .gregorian).dateComponents([.year, .month], from: Date())
+    let start = (parts.month ?? 7) >= 7 ? (parts.year ?? 2026) : (parts.year ?? 2026) - 1
+    return String(format: "%02d/%02d", start % 100, (start + 1) % 100)
+}()
 guard let rep = NSBitmapImageRep(
     bitmapDataPlanes: nil, pixelsWide: size, pixelsHigh: size, bitsPerSample: 8, samplesPerPixel: 4,
     hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
@@ -34,10 +42,10 @@ ctx.move(to: CGPoint(x: s, y: 0)); ctx.addLine(to: CGPoint(x: 0, y: 0)); ctx.add
 ctx.addLine(to: CGPoint(x: s - b, y: b)); ctx.addLine(to: CGPoint(x: s - b, y: s - b)); ctx.addLine(to: CGPoint(x: s, y: s))
 ctx.closePath(); ctx.fillPath()
 
-// White "00/01" with a hard black drop shadow.
+// The season in white with a hard black drop shadow.
 let font = NSFont(name: "Verdana-Bold", size: 250) ?? NSFont.boldSystemFont(ofSize: 250)
-let shadowText = NSAttributedString(string: "00/01", attributes: [.font: font, .foregroundColor: NSColor.black])
-let mainText = NSAttributedString(string: "00/01", attributes: [.font: font, .foregroundColor: NSColor.white])
+let shadowText = NSAttributedString(string: seasonLabel, attributes: [.font: font, .foregroundColor: NSColor.black])
+let mainText = NSAttributedString(string: seasonLabel, attributes: [.font: font, .foregroundColor: NSColor.white])
 let textSize = mainText.size()
 let origin = CGPoint(x: (s - textSize.width) / 2, y: 520)
 shadowText.draw(at: CGPoint(x: origin.x + 12, y: origin.y - 12))

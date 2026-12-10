@@ -56,16 +56,16 @@ struct TableZones {
         switch code {
         case "ENG", "ESP", "ITA":
             return TableZones(championsLeague: 1...4, europe: 5...6, playOff: nil, relegation: 18...20,
-                              note: "Green: Champions League. Blue: Europa or Conference League (places can move with cup winners). Red: relegation.")
+                              note: L("Green: Champions League. Blue: Europa or Conference League (places can move with cup winners). Red: relegation."))
         case "GER":
             return TableZones(championsLeague: 1...4, europe: 5...6, playOff: 16...16, relegation: 17...18,
-                              note: "Green: Champions League. Blue: Europa or Conference League. Yellow: relegation play-off. Red: relegation.")
+                              note: L("Green: Champions League. Blue: Europa or Conference League. Yellow: relegation play-off. Red: relegation."))
         case "FRA":
             return TableZones(championsLeague: 1...4, europe: 5...6, playOff: 16...16, relegation: 17...18,
-                              note: "Green: Champions League (4th enters qualifying). Blue: Europa or Conference League. Yellow: relegation play-off. Red: relegation.")
+                              note: L("Green: Champions League (4th enters qualifying). Blue: Europa or Conference League. Yellow: relegation play-off. Red: relegation."))
         case "UCL":
             return TableZones(championsLeague: 1...8, europe: 9...24, playOff: nil, relegation: 25...36,
-                              note: "Green: top 8, straight to the round of 16. Blue: 9 to 24, knockout play-offs. Red: out.")
+                              note: L("Green: top 8, straight to the round of 16. Blue: 9 to 24, knockout play-offs. Red: out."))
         default:
             return TableZones(championsLeague: 1...1, europe: nil, playOff: nil, relegation: nil, note: "")
         }

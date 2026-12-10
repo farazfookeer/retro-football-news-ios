@@ -32,7 +32,7 @@ struct MessageRow: View {
                     if let tag {
                         TextTag(text: tag, fill: CM.select, ink: .black)
                     }
-                    if let language, language != "en" {
+                    if let language, language != AppLanguage.code {
                         Text(language.uppercased())
                             .font(.custom("Verdana-Bold", size: 9, relativeTo: .caption2))
                             .foregroundStyle(ink)
@@ -105,11 +105,12 @@ struct FixtureRow: View {
             }
             Spacer(minLength: 2)
             if let venue = model.venueTag {
-                Text(venue)
+                // "H" and "A" are the stored values; the letter shown follows the app's language.
+                Text(venue == "H" ? String(localized: "venue.home", defaultValue: "H") : String(localized: "venue.away", defaultValue: "A"))
                     .font(CMFont.smallBold)
                     .foregroundStyle(CM.dim)
                     .frame(width: 12)
-                    .accessibilityLabel(venue == "H" ? "Home" : "Away")
+                    .accessibilityLabel(venue == "H" ? L("Home") : L("Away"))
             }
             Text(model.scoreText ?? model.timeText)
                 .font(model.isPlayed ? CMFont.tableBold : CMFont.table)
@@ -227,7 +228,7 @@ struct TableRowView: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
-            "\(model.position). \(model.name). Played \(model.played), won \(model.won), drawn \(model.drawn), lost \(model.lost), goal difference \(model.goalDifference), \(model.points) points"
+            L("\(model.position). \(model.name). Played \(model.played), won \(model.won), drawn \(model.drawn), lost \(model.lost), goal difference \(model.goalDifference), \(model.points) points")
         )
         .accessibilityAddTraits(.isButton)
     }

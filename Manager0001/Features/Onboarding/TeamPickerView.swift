@@ -24,6 +24,8 @@ struct TeamPickerView: View {
 
     var body: some View {
         let searching = !search.trimmingCharacters(in: .whitespaces).isEmpty
+        let followedCount = app.followed.count
+        let maxFavourites = AppSettings.maxFavourites
         VStack(spacing: 0) {
             HStack(spacing: 3) {
                 ForEach(LeagueInfo.all) { league in
@@ -37,8 +39,8 @@ struct TeamPickerView: View {
             .padding(3)
             .background(CM.deep)
             HStack(spacing: 6) {
-                SunkenField(placeholder: "Search all clubs", text: $search)
-                Text("Favourites \(app.followed.count) of \(AppSettings.maxFavourites)")
+                SunkenField(placeholder: L("Search all clubs"), text: $search)
+                Text(L("Favourites \(followedCount) of \(maxFavourites)"))
                     .font(CMFont.smallBold)
                     .foregroundStyle(CM.select)
                     .fixedSize()
@@ -50,7 +52,7 @@ struct TeamPickerView: View {
                     if searching {
                         let groups = LeagueInfo.all.map { league in (league, clubs(in: league.code).filter(matches)) }.filter { !$0.1.isEmpty }
                         if groups.isEmpty {
-                            EmptyStateLine(text: "No club matches that search.")
+                            EmptyStateLine(text: L("No club matches that search."))
                         }
                         ForEach(groups, id: \.0.code) { league, teams in
                             heading(league.name)
@@ -81,8 +83,10 @@ struct TeamPickerView: View {
         ForEach(Array(teams.enumerated()), id: \.element.slug) { index, team in
             let position = app.position(of: team).map { Wording.ordinal($0) } ?? "-"
             let isNew = settings.classicNames && !team.inClassicDatabase
+            let name = team.displayName(classic: settings.classicNames)
+            let newTag = L("(NEW)")
             BevelCheckbox(
-                label: team.displayName(classic: settings.classicNames) + (isNew ? "  (NEW)" : ""),
+                label: isNew ? "\(name)  \(newTag)" : name,
                 isOn: settings.favourites.contains(team.slug),
                 swatchHex: team.primaryHex,
                 detail: position

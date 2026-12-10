@@ -48,9 +48,9 @@ struct WidgetSnapshot: Codable, Equatable {
             secondaryHex: "F6EB61",
             positionText: "3rd in Premier League",
             nextMatch: NextMatch(opponent: "Leeds", isHome: true, kickOff: Date().addingTimeInterval(86_400 * 2), hasTime: true, competition: "LGE"),
-            headline: Headline(title: "Open the app to load the latest edition.", source: "Manager 00/01", published: Date(), isGossip: false),
+            headline: Headline(title: L("Open the app to load the latest edition."), source: AppName.title(), published: Date(), isGossip: false),
             scoutLines: [
-                ScoutLine(headline: "Open the app to load the scout report.", confidence: nil)
+                ScoutLine(headline: L("Open the app to load the scout report."), confidence: nil)
             ],
             scoutIsAI: false,
             aiProviderLabel: nil

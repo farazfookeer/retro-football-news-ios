@@ -54,9 +54,13 @@ struct ClubBadge: View {
             ShieldShape().stroke(Color.black, lineWidth: max(1.5, size * 0.035))
             VStack(spacing: 0) {
                 if let founded {
-                    Text("EST. \(String(founded))")
+                    Text(L("EST. \(String(founded))"))
                         .font(.custom("Verdana-Bold", fixedSize: max(5, size * 0.115)))
                         .foregroundStyle(bandText)
+                        // Longer forms in other languages ("GEGR.", "DEPUIS") shrink to fit the band.
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                        .padding(.horizontal, size * 0.04)
                         .frame(height: size * 0.26)
                 } else {
                     Color.clear.frame(height: size * 0.26)
@@ -73,7 +77,7 @@ struct ClubBadge: View {
         }
         .frame(width: size * 0.9, height: size)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(code) badge")
+        .accessibilityLabel(L("\(code) badge"))
     }
 }
 

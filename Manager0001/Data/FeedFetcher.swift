@@ -47,29 +47,29 @@ struct FeedFetcher {
     var timeout: TimeInterval = 10
 
     func fetch(url: String, etag: String?, lastModified: String?) async -> FeedFetchOutcome {
-        guard let target = URL(string: url) else { return .failed("The feed address is not valid.") }
+        guard let target = URL(string: url) else { return .failed(L("The feed address is not valid.")) }
         do {
             let response = try await http.get(target, etag: etag, lastModified: lastModified, timeout: timeout)
             if response.status == 304 { return .notModified }
             guard (200..<300).contains(response.status) else {
-                return .failed("The server answered \(response.status).")
+                return .failed(L("The server answered \(response.status)."))
             }
             do {
                 let feed = try FeedParser.parse(response.data)
                 return .items(feed.items, etag: response.etag, lastModified: response.lastModified)
             } catch FeedParseError.notAFeed {
-                return .failed("This address did not return an RSS or Atom feed.")
+                return .failed(L("This address did not return an RSS or Atom feed."))
             } catch {
-                return .failed("The feed could not be read.")
+                return .failed(L("The feed could not be read."))
             }
         } catch let error as URLError where error.code == .notConnectedToInternet || error.code == .networkConnectionLost || error.code == .dataNotAllowed {
             return .failed(FeedFetcher.offlineMessage)
         } catch let error as URLError where error.code == .timedOut {
-            return .failed("The feed took too long to answer.")
+            return .failed(L("The feed took too long to answer."))
         } catch {
-            return .failed("The feed could not be reached.")
+            return .failed(L("The feed could not be reached."))
         }
     }
 
-    static let offlineMessage = "No connection."
+    static let offlineMessage = L("No connection.")
 }

@@ -135,21 +135,17 @@ final class AppSettings {
 
 /// Date and number wording used across the app.
 enum Wording {
+    /// "3rd" in English, and the local form in other languages ("3.º", "3º", "3.", "3e").
     static func ordinal(_ n: Int) -> String {
-        let tens = (n / 10) % 10
-        let ones = n % 10
-        if tens == 1 { return "\(n)th" }
-        switch ones {
-        case 1: return "\(n)st"
-        case 2: return "\(n)nd"
-        case 3: return "\(n)rd"
-        default: return "\(n)th"
-        }
+        let formatter = NumberFormatter()
+        formatter.locale = AppLanguage.locale
+        formatter.numberStyle = .ordinal
+        return formatter.string(from: NSNumber(value: n)) ?? "\(n)"
     }
 
     private static func formatter(_ format: String, zone: TimeZone = .current) -> DateFormatter {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "en_GB")
+        f.locale = AppLanguage.locale
         f.timeZone = zone
         f.dateFormat = format
         return f
@@ -170,17 +166,17 @@ enum Wording {
         let seconds = max(0, now.timeIntervalSince(date))
         if seconds < 3600 {
             let minutes = max(1, Int(seconds / 60))
-            return minutes == 1 ? "1 minute ago" : "\(minutes) minutes ago"
+            return minutes == 1 ? L("1 minute ago") : L("\(minutes) minutes ago")
         }
         if seconds < 86_400 {
             let hours = Int(seconds / 3600)
-            return hours == 1 ? "1 hour ago" : "\(hours) hours ago"
+            return hours == 1 ? L("1 hour ago") : L("\(hours) hours ago")
         }
         let days = Int(seconds / 86_400)
-        return days == 1 ? "1 day ago" : "\(days) days ago"
+        return days == 1 ? L("1 day ago") : L("\(days) days ago")
     }
 
     static func editionLabel(for date: Date) -> String {
-        Calendar.current.component(.hour, from: date) < 12 ? "Morning edition" : "Evening edition"
+        Calendar.current.component(.hour, from: date) < 12 ? L("Morning edition") : L("Evening edition")
     }
 }

@@ -16,9 +16,9 @@ struct LeagueNewsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            SectionBar(title: "League News", meta: app.editionMeta)
+            SectionBar(title: L("League News"), meta: app.editionMeta)
             if codes.isEmpty {
-                EmptyStateLine(text: "No leagues followed. Select a club to follow its league.")
+                EmptyStateLine(text: L("No leagues followed. Select a club to follow its league."))
                 Spacer()
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -30,7 +30,7 @@ struct LeagueNewsView: View {
                     .padding(3)
                 }
                 .background(CM.deep)
-                MessageList(items: items, emptyText: "No league news in this edition.") { EmptyView() }
+                MessageList(items: items, emptyText: L("No league news in this edition.")) { EmptyView() }
             }
         }
         .onChange(of: settings.activeClub) { _, _ in league = nil }

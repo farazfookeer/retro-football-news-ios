@@ -95,7 +95,7 @@ struct ShellView: View {
         GeometryReader { geo in
             let short = geo.size.height < 700
             GameWindow(
-                title: "Manager 00/01 - \(app.screen.title)",
+                title: "\(AppName.title()) - \(app.screen.title)",
                 dateText: Wording.gameDate(Date()),
                 primaryHex: app.headerTeam?.primaryHex
             ) {
@@ -105,7 +105,7 @@ struct ShellView: View {
                         canGoForward: app.canGoForward,
                         back: { app.back() },
                         forward: { app.forward() },
-                        quickTitle: "Options",
+                        quickTitle: L("Options"),
                         quickAction: { app.go(.settings) }
                     ) {
                         ClubSwitcher()
@@ -151,16 +151,16 @@ struct ShellView: View {
     }
 }
 
-/// "Club: Liverpool ▾": favourites, "All favourites" and the way back to the picker.
+/// "Club: Liverpool ▾": favourites, L("All favourites") and the way back to the picker.
 struct ClubSwitcher: View {
     @Environment(AppState.self) private var app
     @Environment(AppSettings.self) private var settings
 
     var body: some View {
         let followed = app.followed
-        let activeName = app.activeTeam.map { $0.displayName(classic: settings.classicNames) } ?? "All favourites"
+        let activeName = app.activeTeam.map { $0.displayName(classic: settings.classicNames) } ?? L("All favourites")
         var items: [PopupItem] = [
-            PopupItem(id: "heading", title: "Favourites \(followed.count) of \(AppSettings.maxFavourites)", isHeading: true)
+            PopupItem(id: "heading", title: L("Favourites \(followed.count) of \(AppSettings.maxFavourites)"), isHeading: true)
         ]
         for team in followed {
             items.append(
@@ -173,9 +173,9 @@ struct ClubSwitcher: View {
                 )
             )
         }
-        items.append(PopupItem(id: "all", title: "All favourites", isSelected: settings.activeClub == nil))
-        items.append(PopupItem(id: "pick", title: "Select league and club..."))
-        return PopupMenuButton(label: "Club: \(activeName)", items: items, expands: true) { id in
+        items.append(PopupItem(id: "all", title: L("All favourites"), isSelected: settings.activeClub == nil))
+        items.append(PopupItem(id: "pick", title: L("Select league and club...")))
+        return PopupMenuButton(label: L("Club: \(activeName)"), items: items, expands: true) { id in
             if id == "all" {
                 app.setActiveClub(nil)
             } else if id == "pick" {

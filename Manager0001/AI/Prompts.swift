@@ -2,10 +2,10 @@ import Foundation
 
 /// Every instruction the app gives to an AI model lives here.
 enum Prompts {
-    static let noAIMessage = "Turn on Apple Intelligence or add your own AI key in Settings to unlock the AI scout."
-    static let nothingSolid = "The scout found nothing solid today"
-    static let scoutFooter = "AI-written from the sources listed. Rumours, not confirmed news."
-    static let privacyNote = "On-device AI runs entirely on your iPhone. Cloud AI sends headlines and summaries to the provider you choose, using your own key."
+    static let noAIMessage = L("Turn on Apple Intelligence or add your own AI key in Settings to unlock the AI scout.")
+    static let nothingSolid = L("The scout found nothing solid today")
+    static let scoutFooter = L("AI-written from the sources listed. Rumours, not confirmed news.")
+    static let privacyNote = L("On-device AI runs entirely on your iPhone. Cloud AI sends headlines and summaries to the provider you choose, using your own key.")
 
     static func nameRule(_ mapping: [String: String]) -> String {
         guard !mapping.isEmpty else { return "" }
@@ -20,7 +20,7 @@ enum Prompts {
         Every item must cite at least one supplied item by its ref (for example "S3"), copied exactly, in sourceLinks. \
         Each supplied item states how many sources carry it. Add up the sources behind the refs you cite: \
         confidence is "Strong" for 3 or more independent sources, "Mixed" for 2 and "Thin" for 1. \
-        Write in British English. Do not use em-dashes.\(nameRule(mapping)) \
+        Write in \(AppLanguage.nameForAI). Do not use em-dashes.\(nameRule(mapping)) \
         Output structured data only: a JSON object {"items":[{"headline":"...","blurb":"...","confidence":"Strong|Mixed|Thin","sourceLinks":["S1"]}]}.
         """
     }
@@ -32,7 +32,7 @@ enum Prompts {
         Do not invent quotes, fees, players or clubs. Every item must cite at least one supplied item by its ref (for example "S3"), copied exactly, in sourceLinks. \
         Each supplied item states how many sources carry it. Add up the sources behind the refs you cite: \
         confidence is "Strong" for 3 or more independent sources, "Mixed" for 2 and "Thin" for 1. \
-        Write in British English. Do not use em-dashes.\(nameRule(mapping)) \
+        Write in \(AppLanguage.nameForAI). Do not use em-dashes.\(nameRule(mapping)) \
         Output structured data only: a JSON object {"items":[{"headline":"...","blurb":"","confidence":"Strong|Mixed|Thin","sourceLinks":["S1"]}]}.
         """
     }
@@ -57,7 +57,9 @@ enum Prompts {
 
     static func ref(_ index: Int) -> String { "S\(index + 1)" }
 
-    static let translateSystem = "Translate the football headline into British English. Reply with the translated headline only, on one line, with no quotation marks and no em-dashes."
+    static var translateSystem: String {
+        "Translate the football headline into \(AppLanguage.nameForAI). Reply with the translated headline only, on one line, with no quotation marks and no em-dashes."
+    }
 
     static func translateUser(title: String, language: String) -> String {
         "Language code: \(language)\nHeadline: \(title)"

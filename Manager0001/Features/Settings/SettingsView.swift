@@ -46,55 +46,58 @@ struct SettingsView: View {
 
     var body: some View {
         @Bindable var settings = settings
+        let followedCount = app.followed.count
+        let maxFavourites = AppSettings.maxFavourites
         VStack(spacing: 0) {
-            SectionBar(title: "Settings", meta: "Favourites \(app.followed.count) of \(AppSettings.maxFavourites)")
+            SectionBar(title: L("Settings"), meta: L("Favourites \(followedCount) of \(maxFavourites)"))
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
-                    SettingsGroup(title: "Manager") {
-                        SunkenField(placeholder: "Your name", text: $settings.managerName, autocapitalise: true)
+                    SettingsGroup(title: L("Manager")) {
+                        SunkenField(placeholder: L("Your name"), text: $settings.managerName, autocapitalise: true)
                     }
                     clubsGroup
-                    SettingsGroup(title: "Names and colours") {
-                        BevelCheckbox(label: "Classic 2001/02 names", isOn: settings.classicNames) { settings.classicNames.toggle() }
-                        SettingsNote(text: "Only the names are classic. Every club is always shown in the league it plays in today. Clubs that were not in the 2001/02 database keep their modern name with a NEW tag.")
-                        BevelButton(title: "Team colours and classic names...") { app.go(.teamColours) }
+                    SettingsGroup(title: L("Names and colours")) {
+                        BevelCheckbox(label: L("Classic 2001/02 names"), isOn: settings.classicNames) { settings.classicNames.toggle() }
+                        SettingsNote(text: L("Only the names are classic. Every club is always shown in the league it plays in today. Clubs that were not in the 2001/02 database keep their modern name with a NEW tag."))
+                        BevelButton(title: L("Team colours and classic names...")) { app.go(.teamColours) }
                     }
-                    SettingsGroup(title: "Refresh times") {
-                        timeRow("Morning edition", minutes: $settings.morningMinutes)
-                        timeRow("Evening edition", minutes: $settings.eveningMinutes)
-                        SettingsNote(text: "iOS decides exactly when a background refresh runs, so these are treated as no earlier than. Press and hold Continue to refresh at any time.")
+                    SettingsGroup(title: L("Refresh times")) {
+                        timeRow(L("Morning edition"), minutes: $settings.morningMinutes)
+                        timeRow(L("Evening edition"), minutes: $settings.eveningMinutes)
+                        SettingsNote(text: L("iOS decides exactly when a background refresh runs, so these are treated as no earlier than. Press and hold Continue to refresh at any time."))
                     }
-                    SettingsGroup(title: "Notifications") {
-                        notifyBox("Edition ready", isOn: settings.notifyEdition) { settings.notifyEdition.toggle() }
-                        notifyBox("Matchday, 3 hours before kick-off", isOn: settings.notifyMatchday) { settings.notifyMatchday.toggle() }
-                        notifyBox("Result in", isOn: settings.notifyResult) { settings.notifyResult.toggle() }
-                        notifyBox("Big rumour about your primary club", isOn: settings.notifyBigRumour) { settings.notifyBigRumour.toggle() }
+                    SettingsGroup(title: L("Notifications")) {
+                        notifyBox(L("Edition ready"), isOn: settings.notifyEdition) { settings.notifyEdition.toggle() }
+                        notifyBox(L("Matchday, 3 hours before kick-off"), isOn: settings.notifyMatchday) { settings.notifyMatchday.toggle() }
+                        notifyBox(L("Result in"), isOn: settings.notifyResult) { settings.notifyResult.toggle() }
+                        notifyBox(L("Big rumour about your primary club"), isOn: settings.notifyBigRumour) { settings.notifyBigRumour.toggle() }
                     }
-                    SettingsGroup(title: "AI scout") {
+                    SettingsGroup(title: L("AI scout")) {
                         Text(app.availability.message).font(CMFont.meta).foregroundStyle(CM.ink)
-                        BevelCheckbox(label: "Assistant Manager's morning briefing", isOn: settings.briefingEnabled) { settings.briefingEnabled.toggle() }
-                        BevelButton(title: "AI provider and key...") { app.go(.aiSettings) }
+                        BevelCheckbox(label: L("Assistant Manager's morning briefing"), isOn: settings.briefingEnabled) { settings.briefingEnabled.toggle() }
+                        BevelButton(title: L("AI provider and key...")) { app.go(.aiSettings) }
                     }
                     calendarsGroup
                     adjustmentsGroup
-                    SettingsGroup(title: "Optional touches") {
-                        BevelCheckbox(label: "CRT scanline overlay", isOn: settings.scanlines) { settings.scanlines.toggle() }
-                        BevelCheckbox(label: "Mouse-click sound on buttons", isOn: settings.clickSound) { settings.clickSound.toggle() }
+                    SettingsGroup(title: L("Optional touches")) {
+                        BevelCheckbox(label: L("CRT scanline overlay"), isOn: settings.scanlines) { settings.scanlines.toggle() }
+                        BevelCheckbox(label: L("Mouse-click sound on buttons"), isOn: settings.clickSound) { settings.clickSound.toggle() }
                     }
-                    SettingsGroup(title: "App") {
+                    SettingsGroup(title: L("App")) {
                         #if DEBUG
                         BevelButton(title: "Design gallery...") { app.go(.gallery) }
                         #endif
-                        BevelButton(title: "Reset app data...") {
+                        BevelButton(title: L("Reset app data...")) {
                             overlays.confirm(
-                                title: "Reset app data",
-                                text: "This removes your clubs, stored news, match data, settings and AI keys from this iPhone. It cannot be undone.",
-                                okTitle: "Reset"
+                                title: L("Reset app data"),
+                                text: L("This removes your clubs, stored news, match data, settings and AI keys from this iPhone. It cannot be undone."),
+                                okTitle: L("Reset")
                             ) {
                                 app.resetAppData()
                             }
                         }
-                        SettingsNote(text: "Manager 00/01 is a working title. News comes from public feeds and opens at the publisher. Match data comes from openfootball (public domain). No club crests or league logos are used.")
+                        let name = AppName.title()
+                        SettingsNote(text: L("\(name) is a working title that follows the current season. News comes from public feeds and opens at the publisher. Match data comes from openfootball (public domain). No club crests or league logos are used."))
                     }
                 }
             }
@@ -104,11 +107,12 @@ struct SettingsView: View {
     }
 
     private var clubsGroup: some View {
-        SettingsGroup(title: "Clubs monitored") {
+        SettingsGroup(title: L("Clubs monitored")) {
             if app.followed.isEmpty {
-                SettingsNote(text: "No clubs selected.")
+                SettingsNote(text: L("No clubs selected."))
             }
             ForEach(Array(app.followed.enumerated()), id: \.element.slug) { index, team in
+                let shortName = team.shortName
                 HStack(spacing: 4) {
                     Rectangle()
                         .fill(Color(hexString: team.primaryHex))
@@ -120,29 +124,29 @@ struct SettingsView: View {
                             .foregroundStyle(CM.ink)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
-                        Text(index == 0 ? "Primary club" : app.positionText(for: team))
+                        Text(index == 0 ? L("Primary club") : app.positionText(for: team))
                             .font(CMFont.small)
                             .foregroundStyle(index == 0 ? CM.select : CM.dim)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
                     }
                     Spacer(minLength: 2)
-                    smallButton("▲", label: "Move \(team.shortName) up") { app.moveFavourite(team.slug, by: -1) }
+                    smallButton("▲", label: L("Move \(shortName) up")) { app.moveFavourite(team.slug, by: -1) }
                         .disabled(index == 0)
-                    smallButton("▼", label: "Move \(team.shortName) down") { app.moveFavourite(team.slug, by: 1) }
+                    smallButton("▼", label: L("Move \(shortName) down")) { app.moveFavourite(team.slug, by: 1) }
                         .disabled(index == app.followed.count - 1)
-                    smallButton("Remove", label: "Stop monitoring \(team.shortName)") { app.toggleFollow(team.slug) }
+                    smallButton(L("Remove"), label: L("Stop monitoring \(shortName)")) { app.toggleFollow(team.slug) }
                 }
                 .frame(minHeight: 44)
             }
-            BevelButton(title: "Select league and club...") { app.go(.picker) }
-            SettingsNote(text: "The first club is your primary club: it sets the default header colours and the widgets.")
+            BevelButton(title: L("Select league and club...")) { app.go(.picker) }
+            SettingsNote(text: L("The first club is your primary club: it sets the default header colours and the widgets."))
         }
     }
 
     private var calendarsGroup: some View {
-        SettingsGroup(title: "Club fixture calendars") {
-            SettingsNote(text: "Paste a club's official calendar address (.ics or webcal) to add its cup and European fixtures. Calendars give fixtures reliably; scores appear only if the club adds them.")
+        SettingsGroup(title: L("Club fixture calendars")) {
+            SettingsNote(text: L("Paste a club's official calendar address (.ics or webcal) to add its cup and European fixtures. Calendars give fixtures reliably; scores appear only if the club adds them."))
             ForEach(app.followed, id: \.slug) { team in
                 Text(team.displayName(classic: settings.classicNames)).font(CMFont.metaBold).foregroundStyle(CM.ink)
                 SunkenField(
@@ -157,13 +161,13 @@ struct SettingsView: View {
                     keyboard: .URL
                 )
             }
-            if app.followed.isEmpty { SettingsNote(text: "Select a club first.") }
+            if app.followed.isEmpty { SettingsNote(text: L("Select a club first.")) }
         }
     }
 
     private var adjustmentsGroup: some View {
-        SettingsGroup(title: "Points adjustments") {
-            SettingsNote(text: "Official deductions or awards for this season. A club with one shows an asterisk and the reason under its table.")
+        SettingsGroup(title: L("Points adjustments")) {
+            SettingsNote(text: L("Official deductions or awards for this season. A club with one shows an asterisk and the reason under its table."))
             let list = settings.adjustments.filter { $0.season == app.season }
             ForEach(list) { adjustment in
                 HStack {
@@ -172,34 +176,36 @@ struct SettingsView: View {
                         .foregroundStyle(CM.ink)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 2)
-                    smallButton("Remove", label: "Remove adjustment") {
+                    smallButton(L("Remove"), label: L("Remove adjustment")) {
                         settings.adjustments = settings.adjustments.filter { $0 != adjustment }
                         app.reload()
                     }
                 }
             }
             PopupMenuButton(
-                label: adjustmentTeam.map { app.displayName($0) } ?? "Choose club",
+                label: adjustmentTeam.map { app.displayName($0) } ?? L("Choose club"),
                 items: app.teams.filter { $0.leagueCode == app.tablesLeague }.map { PopupItem(id: $0.slug, title: $0.displayName(classic: settings.classicNames), isSelected: adjustmentTeam == $0.slug) },
                 expands: true
             ) { adjustmentTeam = $0 }
-            SettingsNote(text: "Clubs listed are from \(LeagueInfo.name(for: app.tablesLeague)), the league last opened on the Tables screen.")
+            let leagueName = LeagueInfo.name(for: app.tablesLeague)
+            SettingsNote(text: L("Clubs listed are from \(leagueName), the league last opened on the Tables screen."))
+            let signed = adjustmentPoints > 0 ? "+\(adjustmentPoints)" : "\(adjustmentPoints)"
             HStack(spacing: 4) {
-                smallButton("-", label: "Fewer points") { adjustmentPoints -= 1 }
-                Text("\(adjustmentPoints > 0 ? "+" : "")\(adjustmentPoints) points")
+                smallButton("-", label: L("Fewer points")) { adjustmentPoints -= 1 }
+                Text(L("\(signed) points"))
                     .font(CMFont.metaBold)
                     .foregroundStyle(CM.ink)
                     .frame(minWidth: 90)
-                smallButton("+", label: "More points") { adjustmentPoints += 1 }
+                smallButton("+", label: L("More points")) { adjustmentPoints += 1 }
             }
-            SunkenField(placeholder: "Reason", text: $adjustmentReason, autocapitalise: true)
-            BevelButton(title: "Add adjustment") {
+            SunkenField(placeholder: L("Reason"), text: $adjustmentReason, autocapitalise: true)
+            BevelButton(title: L("Add adjustment")) {
                 guard let slug = adjustmentTeam, let team = app.team(slug), adjustmentPoints != 0 else {
-                    overlays.alert(title: "Points adjustments", text: "Choose a club and a number of points other than zero.")
+                    overlays.alert(title: L("Points adjustments"), text: L("Choose a club and a number of points other than zero."))
                     return
                 }
                 var all = settings.adjustments
-                all.append(PointsAdjustment(league: team.leagueCode, season: app.season, teamSlug: slug, points: adjustmentPoints, reason: adjustmentReason.isEmpty ? "Official adjustment" : adjustmentReason))
+                all.append(PointsAdjustment(league: team.leagueCode, season: app.season, teamSlug: slug, points: adjustmentPoints, reason: adjustmentReason.isEmpty ? L("Official adjustment") : adjustmentReason))
                 settings.adjustments = all
                 adjustmentReason = ""
                 app.reload()
@@ -222,13 +228,13 @@ struct SettingsView: View {
         HStack(spacing: 4) {
             Text(label).font(CMFont.meta).foregroundStyle(CM.ink)
             Spacer(minLength: 2)
-            smallButton("-", label: "\(label) earlier") { minutes.wrappedValue = (minutes.wrappedValue - 15 + 1440) % 1440 }
+            smallButton("-", label: L("\(label) earlier")) { minutes.wrappedValue = (minutes.wrappedValue - 15 + 1440) % 1440 }
             Text(AppSettings.timeText(minutes: minutes.wrappedValue))
                 .font(CMFont.bodyBold)
                 .monospacedDigit()
                 .foregroundStyle(CM.select)
                 .frame(minWidth: 58)
-            smallButton("+", label: "\(label) later") { minutes.wrappedValue = (minutes.wrappedValue + 15) % 1440 }
+            smallButton("+", label: L("\(label) later")) { minutes.wrappedValue = (minutes.wrappedValue + 15) % 1440 }
         }
     }
 
@@ -240,7 +246,7 @@ struct SettingsView: View {
                 Task {
                     let granted = await LocalNotifier.requestPermission()
                     if !granted {
-                        overlays.alert(title: "Notifications", text: "Notifications are turned off for this app. Allow them in the iPhone's Settings to receive this.")
+                        overlays.alert(title: L("Notifications"), text: L("Notifications are turned off for this app. Allow them in the iPhone's Settings to receive this."))
                     }
                 }
             }

@@ -64,7 +64,7 @@ struct AnthropicProvider: AIProvider {
         // A thinking block can come first, so every text block is collected rather than reading content[0].
         let text = blocks.filter { ($0["type"] as? String) == "text" }.compactMap { $0["text"] as? String }.joined()
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            throw AIError.badResponse("Anthropic sent an empty answer. Try again.")
+            throw AIError.badResponse(CloudHTTP.emptyAnswer("Anthropic"))
         }
         return text
     }

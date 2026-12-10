@@ -10,7 +10,7 @@ struct BriefingPanel: View {
         let digest = app.latestDigest(kind: DigestKind.briefing, teamSlug: club?.slug)
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
-                Text("Assistant Manager's briefing")
+                Text(L("Assistant Manager's briefing"))
                     .font(CMFont.metaBold)
                     .foregroundStyle(CM.ai)
                 if let digest, !digest.provider.isEmpty {
@@ -26,7 +26,7 @@ struct BriefingPanel: View {
                         if let link = item.sourceLinks.first { app.open(link) }
                     } label: {
                         HStack(alignment: .top, spacing: 6) {
-                            Text("-").font(CMFont.meta).foregroundStyle(CM.dim)
+                            Text(verbatim: "-").font(CMFont.meta).foregroundStyle(CM.dim)
                             Text(item.headline)
                                 .font(CMFont.meta)
                                 .foregroundStyle(CM.ink)
@@ -38,13 +38,13 @@ struct BriefingPanel: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityHint("Opens the source")
+                    .accessibilityHint(L("Opens the source"))
                 }
-                Text("AI-written from the sources listed.")
+                Text(L("AI-written from the sources listed."))
                     .font(CMFont.small)
                     .foregroundStyle(CM.dim)
             } else {
-                Text("No briefing yet. It is written with the next edition.")
+                Text(L("No briefing yet. It is written with the next edition."))
                     .font(CMFont.meta)
                     .foregroundStyle(CM.dim)
             }

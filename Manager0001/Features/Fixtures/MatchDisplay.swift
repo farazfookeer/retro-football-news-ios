@@ -15,10 +15,11 @@ enum MatchDisplay {
         var notes: [String] = []
         if competition != .league { notes.append(match.roundLabel) }
         if let extras = match.extrasNote(homeName: home, awayName: away) { notes.append(extras) }
-        if match.source == MatchSource.clubCalendar { notes.append("club calendar") }
+        if match.source == MatchSource.clubCalendar { notes.append(L("club calendar")) }
         let dateText = match.hasTime ? Wording.weekdayDay(match.date) : Wording.weekdayDayUTC(match.date)
-        var timeText = match.hasTime ? Wording.time(match.date) : "TBC"
+        var timeText = match.hasTime ? Wording.time(match.date) : L("TBC")
         if !match.isPlayed, match.date < Date().addingTimeInterval(-3 * 3600) { timeText = "-" }
+        // "H" and "A" stay as raw values here: FixtureRow compares them to choose its spoken label.
         var venue: String?
         if let perspective, match.involves(perspective) {
             venue = match.homeSlug == perspective ? "H" : "A"
@@ -60,19 +61,19 @@ struct MatchFilterBar: View {
 
     var body: some View {
         let currentClub = Self.effectiveClub(club, activeClub: settings.activeClub)
-        var clubItems = [PopupItem(id: "all", title: "All clubs", isSelected: currentClub == nil)]
+        var clubItems = [PopupItem(id: "all", title: L("All clubs"), isSelected: currentClub == nil)]
         for team in app.followed {
             clubItems.append(PopupItem(id: team.slug, title: team.displayName(classic: settings.classicNames), isSelected: currentClub == team.slug, swatchHex: team.primaryHex))
         }
-        var competitionItems = [PopupItem(id: "all", title: "All competitions", isSelected: competition == nil)]
+        var competitionItems = [PopupItem(id: "all", title: L("All competitions"), isSelected: competition == nil)]
         for item in available {
             competitionItems.append(PopupItem(id: item.rawValue, title: item.displayName, isSelected: competition == item))
         }
         return HStack(spacing: 3) {
-            PopupMenuButton(label: currentClub.map { app.displayName($0) } ?? "All clubs", items: clubItems, expands: true) { id in
+            PopupMenuButton(label: currentClub.map { app.displayName($0) } ?? L("All clubs"), items: clubItems, expands: true) { id in
                 club = .some(id == "all" ? nil : id)
             }
-            PopupMenuButton(label: competition?.displayName ?? "All competitions", items: competitionItems, expands: true) { id in
+            PopupMenuButton(label: competition?.displayName ?? L("All competitions"), items: competitionItems, expands: true) { id in
                 competition = id == "all" ? nil : Competition(rawValue: id)
             }
         }
@@ -99,7 +100,8 @@ struct MissingDataNote: View {
 
     var body: some View {
         if !missing.isEmpty, !settings.sampleMode {
-            Text(missing.map { $0.displayName }.joined(separator: ", ") + ": no open data found. Add a club calendar in Options to fill the gaps.")
+            let names = missing.map { $0.displayName }.joined(separator: ", ")
+            Text(L("\(names): no open data found. Add a club calendar in Options to fill the gaps."))
                 .font(CMFont.small)
                 .foregroundStyle(.black)
                 .padding(.horizontal, 8)

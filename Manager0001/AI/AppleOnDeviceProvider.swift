@@ -14,7 +14,7 @@ struct GeneratedDigest {
 @available(iOS 26.0, *)
 @Generable(description: "One digest item")
 struct GeneratedDigestItem {
-    @Guide(description: "Short headline in British English")
+    @Guide(description: "Short headline")
     var headline: String
     @Guide(description: "One or two sentences using only facts found in the supplied items")
     var blurb: String
@@ -67,13 +67,13 @@ struct AppleOnDeviceProvider: AIProvider {
             case .guardrailViolation, .refusal:
                 return .refused
             case .contextSizeExceeded:
-                return .badResponse("There was too much text for the on-device model.")
+                return .badResponse(L("There was too much text for the on-device model."))
             case .unsupportedLanguageOrLocale:
-                return .unavailable("On-device AI does not support this language yet.")
+                return .unavailable(L("On-device AI does not support this language yet."))
             case .rateLimited:
-                return .rateLimited("On-device AI")
+                return .rateLimited(L("On-device AI"))
             default:
-                return .badResponse("On-device AI could not finish. Try again.")
+                return .badResponse(L("On-device AI could not finish. Try again."))
             }
         }
         if let generation = error as? LanguageModelSession.GenerationError {
@@ -81,20 +81,20 @@ struct AppleOnDeviceProvider: AIProvider {
             case .guardrailViolation, .refusal:
                 return .refused
             case .exceededContextWindowSize:
-                return .badResponse("There was too much text for the on-device model.")
+                return .badResponse(L("There was too much text for the on-device model."))
             case .unsupportedLanguageOrLocale:
-                return .unavailable("On-device AI does not support this language yet.")
+                return .unavailable(L("On-device AI does not support this language yet."))
             case .assetsUnavailable:
                 return .unavailable(AIAvailabilityState.modelNotReady.message)
             case .rateLimited:
-                return .rateLimited("On-device AI")
+                return .rateLimited(L("On-device AI"))
             default:
-                return .badResponse("On-device AI could not finish. Try again.")
+                return .badResponse(L("On-device AI could not finish. Try again."))
             }
         }
         // Anything else comes from the system's model manager, for example when the model's files
         // are not installed (as in a simulator that reports the model as available).
-        return .unavailable("Apple's on-device model could not be used just now. Try again later.")
+        return .unavailable(L("Apple's on-device model could not be used just now. Try again later."))
     }
 }
 #endif

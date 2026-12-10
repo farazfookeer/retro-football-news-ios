@@ -12,32 +12,32 @@ enum Screen: Hashable {
 
     var title: String {
         switch self {
-        case .inbox: return "News Inbox"
-        case .gossip: return "Transfer Gossip"
-        case .leagueNews: return "League News"
-        case .fixtures: return "Fixtures"
-        case .results: return "Results"
-        case .tables: return "League Tables"
-        case .sources: return "Sources"
-        case .settings: return "Settings"
-        case .aiSettings: return "AI Settings"
-        case .teamColours: return "Team Colours"
-        case .picker: return "Select Clubs to Monitor"
-        case .addFeed: return "Add Feed"
-        case .gallery: return "Design Gallery"
-        case .message: return "Message"
+        case .inbox: return L("News Inbox")
+        case .gossip: return L("Transfer Gossip")
+        case .leagueNews: return L("League News")
+        case .fixtures: return L("Fixtures")
+        case .results: return L("Results")
+        case .tables: return L("League Tables")
+        case .sources: return L("Sources")
+        case .settings: return L("Settings")
+        case .aiSettings: return L("AI Settings")
+        case .teamColours: return L("Team Colours")
+        case .picker: return L("Select Clubs to Monitor")
+        case .addFeed: return L("Add Feed")
+        case .gallery: return L("Design Gallery")
+        case .message: return L("Message")
         }
     }
 
     var stripTitle: String {
         switch self {
-        case .inbox: return "Inbox"
-        case .gossip: return "Gossip"
-        case .leagueNews: return "League News"
-        case .fixtures: return "Fixtures"
-        case .results: return "Results"
-        case .tables: return "Tables"
-        case .sources: return "Sources"
+        case .inbox: return L("Inbox")
+        case .gossip: return L("Gossip")
+        case .leagueNews: return L("League News")
+        case .fixtures: return L("Fixtures")
+        case .results: return L("Results")
+        case .tables: return L("Tables")
+        case .sources: return L("Sources")
         default: return title
         }
     }
@@ -223,11 +223,13 @@ final class AppState {
 
     func managerLine(for team: Team) -> String {
         let manager = settings.managerName.trimmingCharacters(in: .whitespaces)
-        var parts = ["Manager: \(manager.isEmpty ? "You" : manager)", positionText(for: team)]
+        let managerName = manager.isEmpty ? L("You") : manager
+        var parts = [L("Manager: \(managerName)"), positionText(for: team)]
         if let next = nextMatch(for: team.slug) {
             let opponent = next.homeSlug == team.slug ? next.awaySlug : next.homeSlug
             let fallback = next.homeSlug == team.slug ? next.awayName : next.homeName
-            parts.append("Next: \(displayName(opponent, fallback: fallback))")
+            let opponentName = displayName(opponent, fallback: fallback)
+            parts.append(L("Next: \(opponentName)"))
         }
         return parts.joined(separator: " | ")
     }
@@ -256,7 +258,7 @@ final class AppState {
             if settings.activeClub == slug { settings.activeClub = nil }
         } else {
             guard favourites.count < AppSettings.maxFavourites else {
-                overlays.alert(title: "Manager 00/01", text: "You can monitor up to 5 clubs. Untick one before adding another.")
+                overlays.alert(title: AppName.title(), text: L("You can monitor up to 5 clubs. Untick one before adding another."))
                 return
             }
             favourites.append(slug)
@@ -359,7 +361,7 @@ final class AppState {
     func refresh(trigger: RefreshTrigger = .manual) {
         guard !isRefreshing else { return }
         isRefreshing = true
-        overlays.processing = ProcessingState(step: "Loading fixtures", progress: 0)
+        overlays.processing = ProcessingState(step: L("Loading fixtures"), progress: 0)
         Task {
             await runPipeline(trigger: trigger, showProgress: true)
             overlays.processing = nil
@@ -417,17 +419,21 @@ final class AppState {
     }
 
     var editionMeta: String {
-        if settings.sampleMode { return "Sample data" }
-        guard let date = settings.lastEditionDate else { return "No edition yet" }
-        let label = settings.lastEditionLabel.isEmpty ? "Edition" : settings.lastEditionLabel
-        let day = Calendar.current.isDateInToday(date) ? "" : " \(Wording.shortDay(date))"
-        return "\(label), updated\(day) \(Wording.time(date))"
+        if settings.sampleMode { return L("Sample data") }
+        guard let date = settings.lastEditionDate else { return L("No edition yet") }
+        // Worked out from the time, not the stored label, so it follows the app's language.
+        let label = Wording.editionLabel(for: date)
+        let time = Wording.time(date)
+        if Calendar.current.isDateInToday(date) { return L("\(label), updated \(time)") }
+        let day = Wording.shortDay(date)
+        return L("\(label), updated \(day) \(time)")
     }
 
     var matchDataMeta: String {
-        if settings.sampleMode { return "Sample match data" }
-        guard let date = settings.matchDataAsOf else { return "No match data yet" }
-        return "Match data as of \(Wording.dayMonthYear(date))"
+        if settings.sampleMode { return L("Sample match data") }
+        guard let date = settings.matchDataAsOf else { return L("No match data yet") }
+        let day = Wording.dayMonthYear(date)
+        return L("Match data as of \(day)")
     }
 
     // MARK: Feeds
@@ -448,9 +454,9 @@ final class AppState {
     func addUserFeed(url text: String, name: String, scope: String, teamSlug: String?, leagueCode: String?, language: String) async -> String? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let url = URL(string: trimmed), let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http" else {
-            return "Enter a full feed address starting with https://"
+            return L("Enter a full feed address starting with https://")
         }
-        if feeds.contains(where: { $0.url == trimmed }) { return "That feed is already on the list." }
+        if feeds.contains(where: { $0.url == trimmed }) { return L("That feed is already on the list.") }
         let outcome = await FeedFetcher(http: http).fetch(url: trimmed, etag: nil, lastModified: nil)
         switch outcome {
         case .failed(let message):
@@ -460,9 +466,9 @@ final class AppState {
             if case .items(let items, _, _) = outcome { count = items.count }
             let label = name.trimmingCharacters(in: .whitespaces)
             let feed = Feed(
-                url: trimmed, name: label.isEmpty ? (url.host ?? "My feed") : label, scope: scope, teamSlug: teamSlug,
+                url: trimmed, name: label.isEmpty ? (url.host ?? L("My feed")) : label, scope: scope, teamSlug: teamSlug,
                 leagueCode: leagueCode ?? team(teamSlug)?.leagueCode, language: language, isEnabled: true, isUserAdded: true,
-                publisher: label.isEmpty ? (url.host ?? "My feed") : label
+                publisher: label.isEmpty ? (url.host ?? L("My feed")) : label
             )
             feed.lastItemCount = count
             context.insert(feed)
@@ -496,7 +502,7 @@ final class AppState {
             item.translatedTitle = run.value
             try? context.save()
         case .failure(let error):
-            overlays.alert(title: "Translate", text: error.plainMessage)
+            overlays.alert(title: L("Translate"), text: error.plainMessage)
         }
     }
 

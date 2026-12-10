@@ -5,7 +5,7 @@ struct AIBadge: View {
     var provider: String
 
     var body: some View {
-        Text("AI · \(provider)")
+        Text(verbatim: "AI · \(provider)")
             .font(.custom("Verdana-Bold", size: 10, relativeTo: .caption2))
             .foregroundStyle(.black)
             .padding(.horizontal, 5)
@@ -13,7 +13,7 @@ struct AIBadge: View {
             .background(CM.ai)
             .overlay(Rectangle().stroke(Color.black, lineWidth: 1))
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Written by AI, \(provider)")
+            .accessibilityLabel(L("Written by AI, \(provider)"))
     }
 }
 
@@ -28,7 +28,7 @@ struct LanguageTag: View {
             .padding(.horizontal, 3)
             .padding(.vertical, 1)
             .overlay(Rectangle().stroke(CM.dim, lineWidth: 1))
-            .accessibilityLabel("Language \(code)")
+            .accessibilityLabel(L("Language \(code)"))
     }
 }
 

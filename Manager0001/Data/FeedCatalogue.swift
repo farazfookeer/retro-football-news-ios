@@ -37,6 +37,8 @@ struct FeedCatalogue: Decodable {
     var league: [Entry]
     var gossip: [Entry]
     var aiExcludedPublishers: [String]
+    /// At most this many stored news search items per followed club (newest kept).
+    var searchItemCapPerClub: Int?
     var dropped: [Dropped]
 
     static func load(bundle: Bundle = .main) -> FeedCatalogue {
@@ -44,7 +46,7 @@ struct FeedCatalogue: Decodable {
               let data = try? Data(contentsOf: url),
               let catalogue = try? JSONDecoder().decode(FeedCatalogue.self, from: data)
         else {
-            return FeedCatalogue(verified: "", teamTemplates: [], gossipTerms: [:], league: [], gossip: [], aiExcludedPublishers: [], dropped: [])
+            return FeedCatalogue(verified: "", teamTemplates: [], gossipTerms: [:], league: [], gossip: [], aiExcludedPublishers: [], searchItemCapPerClub: nil, dropped: [])
         }
         return catalogue
     }

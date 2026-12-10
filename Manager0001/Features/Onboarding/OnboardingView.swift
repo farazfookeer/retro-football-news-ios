@@ -13,23 +13,26 @@ struct OnboardingView: View {
 
     private var stepTitle: String {
         switch step {
-        case .league: return "Select Clubs to Monitor"
-        case .clubs: return "Select Clubs to Monitor"
-        case .primary: return "Primary Club"
-        case .ai: return "AI Scout"
+        case .league: return L("Select Clubs to Monitor")
+        case .clubs: return L("Select Clubs to Monitor")
+        case .primary: return L("Primary Club")
+        case .ai: return L("AI Scout")
         }
     }
 
     var body: some View {
         @Bindable var settings = settings
-        GameWindow(title: "Manager 00/01 - \(stepTitle)", dateText: Wording.gameDate(Date()), primaryHex: app.primaryTeam?.primaryHex) {
+        let number = step.rawValue + 1
+        let followedCount = app.followed.count
+        let maxFavourites = AppSettings.maxFavourites
+        GameWindow(title: "\(AppName.title()) - \(stepTitle)", dateText: Wording.gameDate(Date()), primaryHex: app.primaryTeam?.primaryHex) {
             HStack(spacing: 3) {
-                BevelButton(title: "Back") { goBack() }.disabled(step == .league)
-                Text("Step \(step.rawValue + 1) of 4")
+                BevelButton(title: L("Back")) { goBack() }.disabled(step == .league)
+                Text(L("Step \(number) of 4"))
                     .font(CMFont.metaBold)
                     .foregroundStyle(CM.select)
                     .frame(maxWidth: .infinity)
-                BevelButton(title: step == .ai ? "Finish" : "Next", tint: .green) { goNext() }
+                BevelButton(title: step == .ai ? L("Finish") : L("Next"), tint: .green) { goNext() }
                     .disabled(step == .league)
             }
             .padding(3)
@@ -38,20 +41,20 @@ struct OnboardingView: View {
             VStack(spacing: 0) {
                 switch step {
                 case .league:
-                    SectionBar(title: "Step 1: choose a league", meta: "Premier League, La Liga, Serie A, Bundesliga, Ligue 1")
+                    SectionBar(title: L("Step 1: choose a league"), meta: L("Premier League, La Liga, Serie A, Bundesliga, Ligue 1"))
                     ScrollView {
                         VStack(alignment: .leading, spacing: 0) {
-                            intro("Welcome. Pick up to 5 clubs from Europe's top five leagues. News, gossip, fixtures, results and tables follow the clubs you choose.")
+                            intro(L("Welcome. Pick up to 5 clubs from Europe's top five leagues. News, gossip, fixtures, results and tables follow the clubs you choose."))
                             LeaguePickerView { code in
                                 leagueCode = code
                                 step = .clubs
                             }
                             HStack(spacing: 6) {
-                                BevelButton(title: "Skip, use sample data") {
+                                BevelButton(title: L("Skip, use sample data")) {
                                     app.skipWithSampleData()
                                 }
                                 if !app.followed.isEmpty {
-                                    BevelButton(title: "Next", tint: .green) { step = .primary }
+                                    BevelButton(title: L("Next"), tint: .green) { step = .primary }
                                 }
                             }
                             .padding(8)
@@ -59,13 +62,13 @@ struct OnboardingView: View {
                     }
                     .background(CM.panel)
                 case .clubs:
-                    SectionBar(title: "Step 2: tick your clubs", meta: app.matchDataMeta)
+                    SectionBar(title: L("Step 2: tick your clubs"), meta: app.matchDataMeta)
                     TeamPickerView(leagueCode: $leagueCode)
                 case .primary:
-                    SectionBar(title: "Step 3: your primary club", meta: "Sets the header colours and widgets")
+                    SectionBar(title: L("Step 3: your primary club"), meta: L("Sets the header colours and widgets"))
                     ScrollView {
                         VStack(alignment: .leading, spacing: 0) {
-                            intro("Choose your primary club and enter your name for the manager line.")
+                            intro(L("Choose your primary club and enter your name for the manager line."))
                             ForEach(Array(app.followed.enumerated()), id: \.element.slug) { index, team in
                                 Button {
                                     ClickSound.play()
@@ -77,7 +80,7 @@ struct OnboardingView: View {
                                             .font(CMFont.bodyBold)
                                             .foregroundStyle(index == 0 ? .black : CM.ink)
                                         Spacer(minLength: 0)
-                                        Text(index == 0 ? "Primary" : app.positionText(for: team))
+                                        Text(index == 0 ? L("Primary") : app.positionText(for: team))
                                             .font(CMFont.small)
                                             .foregroundStyle(index == 0 ? .black : CM.dim)
                                     }
@@ -90,21 +93,21 @@ struct OnboardingView: View {
                                 .accessibilityAddTraits(index == 0 ? .isSelected : [])
                             }
                             VStack(alignment: .leading, spacing: 6) {
-                                Text("Manager name").font(CMFont.metaBold).foregroundStyle(CM.ink)
-                                SunkenField(placeholder: "Your name", text: $settings.managerName, autocapitalise: true)
+                                Text(L("Manager name")).font(CMFont.metaBold).foregroundStyle(CM.ink)
+                                SunkenField(placeholder: L("Your name"), text: $settings.managerName, autocapitalise: true)
                             }
                             .padding(8)
                         }
                     }
                     .background(CM.panel)
                 case .ai:
-                    SectionBar(title: "Step 4: AI scout (optional)", meta: app.availability == .available ? "On-device AI ready" : "Optional")
+                    SectionBar(title: L("Step 4: AI scout (optional)"), meta: app.availability == .available ? L("On-device AI ready") : L("Optional"))
                     ScrollView {
                         VStack(alignment: .leading, spacing: 10) {
                             Text(app.availability.message)
                                 .font(CMFont.bodyBold)
                                 .foregroundStyle(app.availability == .available ? CM.good : CM.ink)
-                            Text("The AI scout writes a short gossip report from the stories the app has fetched. It is always labelled as AI-written and links back to its sources.")
+                            Text(L("The AI scout writes a short gossip report from the stories the app has fetched. It is always labelled as AI-written and links back to its sources."))
                                 .font(CMFont.body)
                                 .foregroundStyle(CM.ink)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -113,16 +116,16 @@ struct OnboardingView: View {
                                 .foregroundStyle(CM.dim)
                                 .fixedSize(horizontal: false, vertical: true)
                             if app.availability != .available {
-                                Text("Without on-device AI you can add your own key for Anthropic, OpenAI, Gemini or an OpenAI-compatible endpoint. Everything else works without it.")
+                                Text(L("Without on-device AI you can add your own key for Anthropic, OpenAI, Gemini or an OpenAI-compatible endpoint. Everything else works without it."))
                                     .font(CMFont.meta)
                                     .foregroundStyle(CM.dim)
                                     .fixedSize(horizontal: false, vertical: true)
-                                BevelButton(title: "Finish and add my own key...") {
+                                BevelButton(title: L("Finish and add my own key...")) {
                                     app.finishOnboarding()
                                     app.go(.aiSettings)
                                 }
                             }
-                            BevelButton(title: "Finish", tint: .green) { app.finishOnboarding() }
+                            BevelButton(title: L("Finish"), tint: .green) { app.finishOnboarding() }
                         }
                         .padding(10)
                     }
@@ -132,7 +135,7 @@ struct OnboardingView: View {
         } footer: {
             StatusBar(
                 dateText: Wording.gameDate(Date()),
-                editionText: "Favourites \(app.followed.count) of \(AppSettings.maxFavourites)",
+                editionText: L("Favourites \(followedCount) of \(maxFavourites)"),
                 onContinue: { goNext() },
                 onRefresh: { app.refresh() }
             )
@@ -163,7 +166,7 @@ struct OnboardingView: View {
             step = .clubs
         case .clubs:
             guard !app.followed.isEmpty else {
-                overlays.alert(title: "Manager 00/01", text: "Tick at least one club to monitor, or go back and use the sample data.")
+                overlays.alert(title: AppName.title(), text: L("Tick at least one club to monitor, or go back and use the sample data."))
                 return
             }
             step = .primary
@@ -182,7 +185,7 @@ struct ClubPickerScreen: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            SectionBar(title: "Select Clubs to Monitor", meta: app.matchDataMeta)
+            SectionBar(title: L("Select Clubs to Monitor"), meta: app.matchDataMeta)
             TeamPickerView(leagueCode: $leagueCode)
         }
         .onAppear { leagueCode = app.headerTeam?.leagueCode ?? "ENG" }

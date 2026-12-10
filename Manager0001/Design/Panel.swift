@@ -32,7 +32,7 @@ struct EmptyStateLine: View {
 #Preview("Panel") {
     VStack(spacing: 10) {
         Panel {
-            Text("Liverpool have 3 new messages.")
+            Text(verbatim: "Liverpool have 3 new messages.")
                 .font(CMFont.body)
                 .foregroundStyle(CM.ink)
         }

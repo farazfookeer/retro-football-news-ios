@@ -49,14 +49,14 @@ final class OverlayCenter {
     var modal: ModalPanelModel?
 
     func alert(title: String, text: String) {
-        messageBox = MessageBoxModel(title: title, text: text, buttons: [MessageBoxButton(title: "OK")])
+        messageBox = MessageBoxModel(title: title, text: text, buttons: [MessageBoxButton(title: L("OK"))])
     }
 
-    func confirm(title: String, text: String, okTitle: String = "OK", onOK: @escaping () -> Void) {
+    func confirm(title: String, text: String, okTitle: String = L("OK"), onOK: @escaping () -> Void) {
         messageBox = MessageBoxModel(
             title: title,
             text: text,
-            buttons: [MessageBoxButton(title: okTitle, action: onOK), MessageBoxButton(title: "Cancel")]
+            buttons: [MessageBoxButton(title: okTitle, action: onOK), MessageBoxButton(title: L("Cancel"))]
         )
     }
 
@@ -107,7 +107,7 @@ struct PopupMenuButton: View {
             }
         )
         .accessibilityLabel(label)
-        .accessibilityHint("Opens a menu")
+        .accessibilityHint(L("Opens a menu"))
     }
 }
 
@@ -133,7 +133,7 @@ struct PopupMenuPanel: View {
             Color.black.opacity(0.001)
                 .contentShape(Rectangle())
                 .onTapGesture { dismiss() }
-                .accessibilityLabel("Close menu")
+                .accessibilityLabel(L("Close menu"))
                 .accessibilityAddTraits(.isButton)
             ScrollView {
                 VStack(spacing: 0) {
@@ -250,7 +250,7 @@ struct ModalPanel: View {
                     ClickSound.play()
                     dismiss()
                 } label: {
-                    Text("Close")
+                    Text(L("Close"))
                 }
                 .buttonStyle(BevelButtonStyle(minHeight: 44, horizontalPadding: 10))
             }
@@ -269,7 +269,7 @@ struct ModalPanel: View {
         CM.background.ignoresSafeArea()
         MessageBox(
             model: MessageBoxModel(
-                title: "Manager 00/01",
+                title: "Manager 26/27",
                 text: "You can monitor up to 5 clubs. Untick one before adding another.",
                 buttons: [MessageBoxButton(title: "OK"), MessageBoxButton(title: "Cancel")]
             ),

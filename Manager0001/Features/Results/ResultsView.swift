@@ -31,7 +31,7 @@ struct ResultsView: View {
         let tintHex = app.team(currentClub)?.primaryHex ?? app.headerTeam?.primaryHex
         let formTeams: [Team] = currentClub.flatMap { app.team($0) }.map { [$0] } ?? app.followed
         VStack(spacing: 0) {
-            SectionBar(title: "Results", meta: app.matchDataMeta, primaryHex: tintHex)
+            SectionBar(title: L("Results"), meta: app.matchDataMeta, primaryHex: tintHex)
             MissingDataNote(club: currentClub)
             MatchFilterBar(club: $club, competition: $competition, available: availableCompetitions)
             ScrollView {
@@ -40,7 +40,7 @@ struct ResultsView: View {
                         FormStrip(name: team.displayName(classic: settings.classicNames), swatchHex: team.primaryHex, form: app.matches.form(for: team.slug))
                     }
                     if results.isEmpty {
-                        EmptyStateLine(text: app.followed.isEmpty ? "No clubs selected." : "No results yet this season.")
+                        EmptyStateLine(text: app.followed.isEmpty ? L("No clubs selected.") : L("No results yet this season."))
                     }
                     ForEach(Array(results.enumerated()), id: \.element.key) { index, match in
                         let perspective = MatchDisplay.perspective(for: match, filter: currentClub, favourites: settings.favourites)

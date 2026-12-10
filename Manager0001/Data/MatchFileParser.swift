@@ -220,29 +220,58 @@ enum MatchFileParser {
 }
 
 extension MatchRecord {
-    /// Short note for knockout extras: "aet 1-1", "won 6-5 on pens", "agg 3-2".
+    /// Short note for knockout extras: "1-1 aet", "Liverpool won 6-5 on pens", "agg 3-2".
     func extrasNote(homeName: String, awayName: String) -> String? {
         var parts: [String] = []
         if let extraTime {
-            parts.append(extraTime)
+            if let parsed = MatchRecord.parseScore(extraTime) {
+                let score = "\(parsed.0)-\(parsed.1)"
+                parts.append(L("\(score) aet"))
+            } else {
+                parts.append(extraTime)
+            }
         }
         if let penalties, let parsed = MatchRecord.parseScore(penalties) {
             let winner = parsed.0 > parsed.1 ? homeName : awayName
-            let high = max(parsed.0, parsed.1)
-            let low = min(parsed.0, parsed.1)
-            parts.append("\(winner) won \(high)-\(low) on pens")
+            let score = "\(max(parsed.0, parsed.1))-\(min(parsed.0, parsed.1))"
+            parts.append(L("\(winner) won \(score) on pens"))
         }
         if let aggregate {
-            parts.append("agg \(aggregate)")
+            parts.append(L("agg \(aggregate)"))
         }
         return parts.isEmpty ? nil : parts.joined(separator: ", ")
     }
 
-    /// Round label with the leg added for two-legged ties.
+    /// Round label with the leg added for two-legged ties, in the app's language.
     var roundLabel: String {
+        let name = MatchRecord.localisedRound(round)
         switch leg {
-        case 1: return "\(round) 1st leg"
-        case 2: return "\(round) 2nd leg"
+        case 1: return L("\(name) 1st leg")
+        case 2: return L("\(name) 2nd leg")
+        default: return name
+        }
+    }
+
+    /// Rounds are stored in a fixed English form ("Matchday 15", "League phase MD6",
+    /// "Quarter-final") and put into the app's language only when shown.
+    static func localisedRound(_ round: String) -> String {
+        func number(after prefix: String) -> Int? {
+            guard round.hasPrefix(prefix) else { return nil }
+            return Int(round.dropFirst(prefix.count))
+        }
+        if let n = number(after: "Matchday ") { return L("Matchday \(n)") }
+        if let n = number(after: "League phase MD") { return L("League phase MD\(n)") }
+        switch round {
+        case "League": return L("League")
+        case "League phase": return L("League phase")
+        case "Knockout play-off": return L("Knockout play-off")
+        case "Round of 64": return L("Round of 64")
+        case "Round of 32": return L("Round of 32")
+        case "Round of 16": return L("Round of 16")
+        case "Quarter-final": return L("Quarter-final")
+        case "Semi-final": return L("Semi-final")
+        case "Final": return L("Final")
+        case "Champions League": return L("Champions League")
         default: return round
         }
     }

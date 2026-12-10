@@ -21,6 +21,16 @@ enum Confidence: String, Codable, CaseIterable {
         }
     }
 
+    /// The rating in the language the app is shown in. The raw value stays English because it
+    /// is what the AI is asked to write and what the validator checks.
+    var label: String {
+        switch self {
+        case .strong: return L("Strong")
+        case .mixed: return L("Mixed")
+        case .thin: return L("Thin")
+        }
+    }
+
     var rank: Int {
         switch self {
         case .strong: return 3
@@ -34,7 +44,7 @@ struct ConfidenceChip: View {
     var confidence: Confidence
 
     var body: some View {
-        Text(confidence.rawValue)
+        Text(confidence.label)
             .font(.custom("Verdana-Bold", size: 10, relativeTo: .caption2))
             .foregroundStyle(.black)
             .padding(.horizontal, 5)
@@ -42,7 +52,7 @@ struct ConfidenceChip: View {
             .background(confidence.colour)
             .overlay(Rectangle().stroke(Color.black, lineWidth: 1))
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Confidence \(confidence.rawValue)")
+            .accessibilityLabel(L("Confidence \(confidence.label)"))
     }
 }
 
@@ -62,15 +72,27 @@ struct ResultChip: View {
 
     private var spoken: String {
         switch letter {
-        case "W": return "Won"
-        case "D": return "Drew"
-        case "L": return "Lost"
-        default: return "Not played"
+        // Own keys: a single result reads differently from the "Won" and "Lost" column labels.
+        case "W": return String(localized: "result.won", defaultValue: "Won")
+        case "D": return String(localized: "result.drew", defaultValue: "Drew")
+        case "L": return String(localized: "result.lost", defaultValue: "Lost")
+        default: return L("Not played")
+        }
+    }
+
+    /// The letter shown on the chip. "W", "D" and "L" are the stored values; other languages
+    /// show their own letters (for example G, E and P in Spanish).
+    private var shown: String {
+        switch letter {
+        case "W": return L("W")
+        case "D": return L("D")
+        case "L": return L("L")
+        default: return letter
         }
     }
 
     var body: some View {
-        Text(letter)
+        Text(shown)
             .font(.custom("Verdana-Bold", fixedSize: size * 0.6))
             .foregroundStyle(.black)
             .frame(width: size, height: size)

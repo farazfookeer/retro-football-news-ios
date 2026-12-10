@@ -15,12 +15,13 @@ struct TeamColoursView: View {
     private var team: Team? { app.team(slug ?? app.headerTeam?.slug) }
 
     var body: some View {
+        let clubName = team.map { $0.shortName } ?? L("Choose club")
         VStack(spacing: 0) {
-            SectionBar(title: "Team Colours", meta: "Colours only. No crests are ever used.")
+            SectionBar(title: L("Team Colours"), meta: L("Colours only. No crests are ever used."))
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
                     PopupMenuButton(
-                        label: "Club: \(team.map { $0.shortName } ?? "Choose club")",
+                        label: L("Club: \(clubName)"),
                         items: clubItems,
                         expands: true
                     ) { id in
@@ -34,27 +35,27 @@ struct TeamColoursView: View {
                             secondaryHex: RGB(hex: secondary) == nil ? team.secondaryHex : secondary,
                             managerLine: app.positionText(for: team), isNew: settings.classicNames && !team.inClassicDatabase, compact: true
                         )
-                        label("Primary colour (hex)")
+                        label(L("Primary colour (hex)"))
                         SunkenField(placeholder: "C8102E", text: $primary)
                         swatchRow { primary = $0 }
-                        label("Secondary colour (hex)")
+                        label(L("Secondary colour (hex)"))
                         SunkenField(placeholder: "FFFFFF", text: $secondary)
                         swatchRow { secondary = $0 }
-                        label("Classic 2001/02 name")
+                        label(L("Classic 2001/02 name"))
                         if team.inClassicDatabase {
                             SunkenField(placeholder: team.shortName, text: $classic, autocapitalise: true)
                             if team.classicUnsure {
-                                SettingsNote(text: "This club may not have been in the 2001/02 database. The name needs checking.")
+                                SettingsNote(text: L("This club may not have been in the 2001/02 database. The name needs checking."))
                             }
                         } else {
-                            SettingsNote(text: "Not in the 2001/02 database: shown under its modern name with a NEW tag.")
+                            SettingsNote(text: L("Not in the 2001/02 database: shown under its modern name with a NEW tag."))
                         }
                         HStack(spacing: 6) {
-                            BevelButton(title: "Save", tint: .green) { save(team) }
-                            BevelButton(title: "Restore defaults") { restore(team) }
+                            BevelButton(title: L("Save"), tint: .green) { save(team) }
+                            BevelButton(title: L("Restore defaults")) { restore(team) }
                         }
                     } else {
-                        EmptyStateLine(text: "Choose a club to edit.")
+                        EmptyStateLine(text: L("Choose a club to edit."))
                     }
                 }
                 .padding(10)
@@ -67,7 +68,7 @@ struct TeamColoursView: View {
     private var clubItems: [PopupItem] {
         var items: [PopupItem] = []
         if !app.followed.isEmpty {
-            items.append(PopupItem(id: "h-fav", title: "Favourites", isHeading: true))
+            items.append(PopupItem(id: "h-fav", title: L("Favourites"), isHeading: true))
             items += app.followed.map { PopupItem(id: $0.slug, title: $0.shortName, isSelected: team?.slug == $0.slug, swatchHex: $0.primaryHex) }
         }
         for league in LeagueInfo.all {
@@ -100,7 +101,7 @@ struct TeamColoursView: View {
                             .bevel()
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Colour \(hex)")
+                    .accessibilityLabel(L("Colour \(hex)"))
                 }
             }
         }
@@ -115,7 +116,7 @@ struct TeamColoursView: View {
 
     private func save(_ team: Team) {
         guard let first = RGB(hex: primary), let second = RGB(hex: secondary) else {
-            overlays.alert(title: "Team Colours", text: "Enter each colour as six hex digits, for example C8102E.")
+            overlays.alert(title: L("Team Colours"), text: L("Enter each colour as six hex digits, for example C8102E."))
             return
         }
         team.primaryHex = first.hexString

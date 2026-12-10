@@ -61,7 +61,7 @@ enum ClubCalendarSource {
                 competition: competition.rawValue,
                 leagueCode: isLeague ? owner.leagueCode : nil,
                 season: season,
-                round: isLeague ? "League" : (competition == .other ? fixture.competitionText : competition.displayName),
+                round: isLeague ? "League" : (competition == .other ? fixture.competitionText : competition.englishName),
                 stage: isLeague ? MatchStage.league : (competition == .championsLeague ? MatchStage.leaguePhase : MatchStage.knockout),
                 date: fixture.start,
                 hasTime: fixture.hasTime,

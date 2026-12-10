@@ -29,8 +29,8 @@ enum AIMode: Equatable, Hashable {
 
     var displayName: String {
         switch self {
-        case .auto: return "Auto"
-        case .onDeviceOnly: return "On-device only"
+        case .auto: return L("Auto")
+        case .onDeviceOnly: return L("On-device only")
         case .cloud(let kind): return kind.settingsName
         }
     }
@@ -220,7 +220,8 @@ final class AIEngine {
         do {
             let text = try await provider.complete(system: "You are a connection test. Reply with the single word OK.", user: "Connection test.", maxTokens: 16, json: false)
             meter.record(promptCharacters: 80, responseCharacters: text.count)
-            return .success("Connection to \(kind.displayName) works.")
+            let name = kind.displayName
+            return .success(L("Connection to \(name) works."))
         } catch let error as AIError {
             return .failure(error)
         } catch {

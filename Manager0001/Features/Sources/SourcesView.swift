@@ -8,11 +8,14 @@ struct SourcesView: View {
 
     var body: some View {
         let catalogue = FeedCatalogue.load()
+        let on = app.feeds.filter { $0.isEnabled }.count
+        let total = app.feeds.count
+        let verified = catalogue.verified
         VStack(spacing: 0) {
-            SectionBar(title: "Sources", meta: app.editionMeta)
+            SectionBar(title: L("Sources"), meta: app.editionMeta)
             HStack(spacing: 6) {
-                BevelButton(title: "Add feed...") { app.go(.addFeed) }
-                Text("\(app.feeds.filter { $0.isEnabled }.count) of \(app.feeds.count) feeds on")
+                BevelButton(title: L("Add feed...")) { app.go(.addFeed) }
+                Text(L("\(on) of \(total) feeds on"))
                     .font(CMFont.meta)
                     .foregroundStyle(CM.ink)
                 Spacer(minLength: 0)
@@ -21,7 +24,7 @@ struct SourcesView: View {
             .background(CM.deep)
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
-                    group("Match data (openfootball, public domain)")
+                    group(L("Match data (openfootball, public domain)"))
                     matchData
                     ForEach(app.followed, id: \.slug) { team in
                         let feeds = app.feeds.filter { $0.teamSlug == team.slug && !$0.isUserAdded }
@@ -39,18 +42,18 @@ struct SourcesView: View {
                     }
                     let gossip = app.feeds.filter { $0.scope == "gossip" && $0.teamSlug == nil && !$0.isUserAdded }
                     if !gossip.isEmpty {
-                        group("Transfer gossip")
+                        group(L("Transfer gossip"))
                         ForEach(Array(gossip.enumerated()), id: \.element.url) { index, feed in feedRow(feed, index: index) }
                     }
                     let mine = app.feeds.filter { $0.isUserAdded }
                     if !mine.isEmpty {
-                        group("My feeds")
+                        group(L("My feeds"))
                         ForEach(Array(mine.enumerated()), id: \.element.url) { index, feed in feedRow(feed, index: index) }
                     }
                     if app.feeds.isEmpty {
-                        EmptyStateLine(text: "No feeds yet. Select a club to follow and its feeds appear here.")
+                        EmptyStateLine(text: L("No feeds yet. Select a club to follow and its feeds appear here."))
                     }
-                    group("Checked and left out (\(catalogue.verified))")
+                    group(L("Checked and left out (\(verified))"))
                     ForEach(catalogue.dropped, id: \.self) { dropped in
                         VStack(alignment: .leading, spacing: 2) {
                             Text(dropped.url).font(CMFont.small).foregroundStyle(CM.ink).lineLimit(2)
@@ -80,8 +83,9 @@ struct SourcesView: View {
     }
 
     @ViewBuilder private var matchData: some View {
+        let meta = app.matchDataMeta
         VStack(alignment: .leading, spacing: 3) {
-            Text(app.matchDataMeta + ". Community-maintained files can lag behind real results by days or weeks.")
+            Text(L("\(meta). Community-maintained files can lag behind real results by days or weeks."))
                 .font(CMFont.small)
                 .foregroundStyle(CM.ink)
             ForEach(settings.matchFileStatus.keys.sorted(), id: \.self) { label in
@@ -90,19 +94,20 @@ struct SourcesView: View {
                     Spacer()
                     Text(settings.matchFileStatus[label] ?? "")
                         .font(CMFont.small)
-                        .foregroundStyle((settings.matchFileStatus[label] ?? "").contains("No open data") ? CM.select : CM.dim)
+                        .foregroundStyle((settings.matchFileStatus[label] ?? "") == L("No open data found") ? CM.select : CM.dim)
                 }
             }
             ForEach(settings.unmatchedNames, id: \.self) { name in
-                Text("Unmatched club name: \(name)")
+                Text(L("Unmatched club name: \(name)"))
                     .font(CMFont.smallBold)
                     .foregroundStyle(CM.bad)
             }
             ForEach(app.followed, id: \.slug) { team in
+                let clubName = team.displayName(classic: settings.classicNames)
                 HStack {
-                    Text("\(team.displayName(classic: settings.classicNames)) calendar").font(CMFont.small).foregroundStyle(CM.ink)
+                    Text(L("\(clubName) calendar")).font(CMFont.small).foregroundStyle(CM.ink)
                     Spacer()
-                    Text((team.calendarURL ?? "").isEmpty ? "No calendar address set" : (settings.calendarStatus[team.slug] ?? "Not loaded yet"))
+                    Text((team.calendarURL ?? "").isEmpty ? L("No calendar address set") : (settings.calendarStatus[team.slug] ?? L("Not loaded yet")))
                         .font(CMFont.small)
                         .foregroundStyle(CM.dim)
                 }
@@ -125,7 +130,7 @@ struct SourcesView: View {
                         ClickSound.play()
                         app.removeFeed(feed)
                     } label: {
-                        Text("Remove")
+                        Text(L("Remove"))
                     }
                     .buttonStyle(BevelButtonStyle(minHeight: 36, horizontalPadding: 8, font: CMFont.smallBold))
                 }
@@ -149,10 +154,12 @@ struct SourcesView: View {
     }
 
     private func status(_ feed: Feed) -> String {
-        guard feed.isEnabled else { return "Off" }
-        guard let fetched = feed.lastFetched else { return "On. Not loaded yet." }
-        if let error = feed.lastError { return "On. Last try \(Wording.ago(fetched)): \(error)" }
-        return "On. Loaded \(Wording.ago(fetched)), \(feed.lastItemCount) \(feed.lastItemCount == 1 ? "item" : "items")."
+        guard feed.isEnabled else { return L("Off") }
+        guard let fetched = feed.lastFetched else { return L("On. Not loaded yet.") }
+        let ago = Wording.ago(fetched)
+        if let error = feed.lastError { return L("On. Last try \(ago): \(error)") }
+        let count = feed.lastItemCount
+        return count == 1 ? L("On. Loaded \(ago), 1 item.") : L("On. Loaded \(ago), \(count) items.")
     }
 }
 

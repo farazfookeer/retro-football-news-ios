@@ -30,8 +30,9 @@ struct FixturesView: View {
         let today = Calendar.current.startOfDay(for: Date())
         let past = matches.filter { $0.date < today }
         let upcoming = matches.filter { $0.date >= today }
+        let todayDate = Wording.gameDate(Date())
         VStack(spacing: 0) {
-            SectionBar(title: "Fixtures", meta: app.matchDataMeta, primaryHex: tintHex)
+            SectionBar(title: L("Fixtures"), meta: app.matchDataMeta, primaryHex: tintHex)
             MissingDataNote(club: currentClub)
             MatchFilterBar(club: $club, competition: $competition, available: availableCompetitions)
             ScrollViewReader { proxy in
@@ -41,7 +42,7 @@ struct FixturesView: View {
                             fixtureRow(match, index: index, tintHex: tintHex)
                         }
                         VStack(spacing: 0) {
-                            Text("Today, \(Wording.gameDate(Date()))")
+                            Text(L("Today, \(todayDate)"))
                                 .font(CMFont.metaBold)
                                 .foregroundStyle(.black)
                                 .frame(maxWidth: .infinity, minHeight: 26)
@@ -53,7 +54,7 @@ struct FixturesView: View {
                         }
                         .id("today")
                         if matches.isEmpty {
-                            EmptyStateLine(text: app.followed.isEmpty ? "No clubs selected." : "No fixtures found. Press and hold Continue to load match data.")
+                            EmptyStateLine(text: app.followed.isEmpty ? L("No clubs selected.") : L("No fixtures found. Press and hold Continue to load match data."))
                         }
                         ForEach(Array(upcoming.enumerated()), id: \.element.key) { index, match in
                             fixtureRow(match, index: index, tintHex: tintHex)

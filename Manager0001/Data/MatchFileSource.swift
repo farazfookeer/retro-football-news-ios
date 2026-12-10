@@ -88,7 +88,7 @@ struct MatchFileSource {
                     continue
                 }
                 guard (200..<300).contains(response.status) else {
-                    lastFailure = "The server answered \(response.status)."
+                    lastFailure = L("The server answered \(response.status).")
                     continue
                 }
                 let context: MatchFileContext
@@ -100,15 +100,15 @@ struct MatchFileSource {
                 let result = try MatchFileParser.parse(data: response.data, context: context, directory: directory)
                 return .parsed(result, etag: response.etag, url: url)
             } catch is MatchFileError {
-                lastFailure = "The match file could not be read."
+                lastFailure = L("The match file could not be read.")
             } catch let error as URLError where error.code == .notConnectedToInternet || error.code == .networkConnectionLost || error.code == .dataNotAllowed {
                 return .failed(FeedFetcher.offlineMessage)
             } catch {
-                lastFailure = "The match file could not be reached."
+                lastFailure = L("The match file could not be reached.")
             }
         }
         if let lastFailure { return .failed(lastFailure) }
-        return sawMissing || target.urls.isEmpty ? .missing : .failed("The match file could not be reached.")
+        return sawMissing || target.urls.isEmpty ? .missing : .failed(L("The match file could not be reached."))
     }
 
     /// When the season's files were last changed upstream, read from the repository's public commit

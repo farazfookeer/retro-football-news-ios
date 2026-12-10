@@ -32,7 +32,7 @@ struct NewsFilterButton: View {
 
     var body: some View {
         let current = Self.effective(filter, activeClub: settings.activeClub)
-        var items = [PopupItem(id: "all", title: "All clubs", isSelected: current == .all)]
+        var items = [PopupItem(id: "all", title: L("All clubs"), isSelected: current == .all)]
         for team in app.followed {
             items.append(PopupItem(id: "team:\(team.slug)", title: team.displayName(classic: settings.classicNames), isSelected: current == .team(team.slug), swatchHex: team.primaryHex))
         }
@@ -41,11 +41,11 @@ struct NewsFilterButton: View {
         }
         let label: String
         switch current {
-        case .all: label = "All clubs"
+        case .all: label = L("All clubs")
         case .team(let slug): label = app.displayName(slug)
         case .league(let code): label = LeagueInfo.name(for: code)
         }
-        return PopupMenuButton(label: "Show: \(label)", items: items, minHeight: 44) { id in
+        return PopupMenuButton(label: L("Show: \(label)"), items: items, minHeight: 44) { id in
             if id == "all" {
                 filter = .all
             } else if id.hasPrefix("team:") {
@@ -79,7 +79,7 @@ struct MessageList<Header: View>: View {
                             MessageDetailView(link: link, embedded: true)
                         } else {
                             VStack(spacing: 0) {
-                                EmptyStateLine(text: "Select a message to read it.")
+                                EmptyStateLine(text: L("Select a message to read it."))
                                 Spacer()
                             }
                         }
@@ -124,13 +124,22 @@ struct MessageList<Header: View>: View {
         let subject = slug.map { app.displayName($0) } ?? LeagueInfo.name(for: item.leagueCode)
         let category: String
         switch item.kind {
-        case NewsKind.gossip: category = "Gossip"
-        case NewsKind.league: category = "League"
-        default: category = "News"
+        case NewsKind.gossip: category = L("Gossip")
+        case NewsKind.league: category = L("League")
+        default: category = L("News")
         }
         let isToday = Calendar.current.isDateInToday(item.published)
-        let spoken = "\(item.isRead ? "Read" : "Unread"). \(subject). \(item.title). From \(item.source), \(Wording.ago(item.published))."
-            + (item.kind == NewsKind.gossip ? " Rumour, not confirmed." : "")
+        // Spoken line built from complete localised parts: "Unread. Liverpool. Title. From Sky Sports, 2 hours ago."
+        let source = item.source
+        let ago = Wording.ago(item.published)
+        var spokenParts = [
+            item.isRead ? L("Read.") : L("Unread."),
+            "\(subject).",
+            "\(item.title).",
+            L("From \(source), \(ago).")
+        ]
+        if item.kind == NewsKind.gossip { spokenParts.append(L("Rumour, not confirmed.")) }
+        let spoken = spokenParts.joined(separator: " ")
         return MessageRow(
             dateText: isToday ? Wording.time(item.published) : Wording.shortDay(item.published),
             subject: item.title,
@@ -139,7 +148,7 @@ struct MessageList<Header: View>: View {
             isSelected: app.selectedLink == item.link,
             isAlt: index % 2 == 1,
             language: item.language,
-            tag: item.kind == NewsKind.gossip ? "RUMOUR" : nil,
+            tag: item.kind == NewsKind.gossip ? L("RUMOUR") : nil,
             spoken: spoken
         )
     }

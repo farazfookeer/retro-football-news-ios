@@ -61,6 +61,36 @@ import Testing
         #expect(Deduper.dedupe([x, y]).count == 2)
     }
 
+    @Test func searchFeedItemsAreCappedPerClubNewestKept() {
+        var items: [NewsDraft] = []
+        for index in 0..<80 {
+            items.append(draft("Search \(index)", "https://news.google.com/rss/articles/liv\(index)", "Paper \(index)", hoursAgo: Double(index)))
+        }
+        for index in 0..<10 {
+            items.append(draft("Madrid \(index)", "https://news.google.com/rss/articles/rma\(index)", "Diario \(index)", hoursAgo: Double(index), teams: ["real-madrid"]))
+        }
+        // An old search item about both clubs: beyond Liverpool's cap, inside Real Madrid's.
+        items.append(draft("Both", "https://news.google.com/rss/articles/both", "Wire", hoursAgo: 70, teams: ["liverpool", "real-madrid"]))
+        // Publishers' own feeds are never capped, however many there are.
+        for index in 0..<60 {
+            items.append(draft("BBC \(index)", "https://www.bbc.co.uk/sport/football/articles/\(index)", "BBC Sport", hoursAgo: Double(index)))
+        }
+        let dropped = NewsCap.linksToDrop(items: items, followed: ["liverpool", "real-madrid"], cap: 50)
+        // 81 Liverpool search items, 50 kept: the 30 oldest plain ones go, the shared one stays.
+        #expect(dropped.count == 30)
+        #expect(!dropped.contains("https://news.google.com/rss/articles/liv0"))
+        #expect(!dropped.contains("https://news.google.com/rss/articles/liv49"))
+        #expect(dropped.contains("https://news.google.com/rss/articles/liv50"))
+        #expect(dropped.contains("https://news.google.com/rss/articles/liv79"))
+        #expect(!dropped.contains("https://news.google.com/rss/articles/both"))
+        #expect(!dropped.contains { $0.contains("rma") || $0.contains("bbc.co.uk") })
+        // Clubs that are not followed do not count, and a cap of zero switches the cap off.
+        #expect(NewsCap.linksToDrop(items: items, followed: ["arsenal"], cap: 50).isEmpty)
+        #expect(NewsCap.linksToDrop(items: items, followed: ["liverpool"], cap: 0).isEmpty)
+        #expect(NewsCap.isSearchItem("https://news.google.com/rss/articles/x"))
+        #expect(!NewsCap.isSearchItem("https://www.theguardian.com/football/x"))
+    }
+
     @Test func aStoredStoryAbsorbsALaterCopy() {
         var stored = draft("Inter monitoring Ligue 1 striker, reports say", "https://example.com/stored", "The Guardian", hoursAgo: 6)
         stored.alsoReportedBy = ["Tuttosport"]

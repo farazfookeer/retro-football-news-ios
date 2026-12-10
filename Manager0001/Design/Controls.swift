@@ -74,7 +74,7 @@ struct BevelCheckbox: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(detail.map { "\(label), \($0)" } ?? label)
-        .accessibilityValue(isOn ? "Ticked" : "Not ticked")
+        .accessibilityValue(isOn ? L("Ticked") : L("Not ticked"))
         .accessibilityAddTraits(.isButton)
     }
 }
@@ -120,8 +120,8 @@ struct BlockProgressBar: View {
         .background(Color.white)
         .bevel(raised: false)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Progress")
-        .accessibilityValue("\(Int(progress * 100)) per cent")
+        .accessibilityLabel(L("Progress"))
+        .accessibilityValue(L("\(Int(progress * 100)) per cent"))
     }
 }
 
@@ -132,7 +132,7 @@ struct ProcessingBox: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            DialogTitleStrip(title: "Processing...")
+            DialogTitleStrip(title: L("Processing..."))
             VStack(alignment: .leading, spacing: 10) {
                 Text(step)
                     .font(CMFont.body)
@@ -171,8 +171,8 @@ struct SortableHeader: View {
             .frame(maxWidth: .infinity, alignment: alignment)
         }
         .buttonStyle(BevelButtonStyle(selected: false, minHeight: 30, horizontalPadding: 3, font: CMFont.smallBold))
-        .accessibilityLabel("Sort by \(title)")
-        .accessibilityValue(isActive ? (ascending ? "Ascending" : "Descending") : "")
+        .accessibilityLabel(L("Sort by \(title)"))
+        .accessibilityValue(isActive ? (ascending ? L("Ascending") : L("Descending")) : "")
     }
 }
 

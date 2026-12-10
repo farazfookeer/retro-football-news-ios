@@ -69,10 +69,20 @@ struct WidgetFrame<Content: View>: View {
 enum WidgetText {
     static func day(_ date: Date, hasTime: Bool) -> String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_GB")
+        formatter.locale = AppLanguage.locale
         if !hasTime { formatter.timeZone = TimeZone(identifier: "UTC") }
         formatter.dateFormat = hasTime ? "EEE d MMM, HH:mm" : "EEE d MMM"
-        return formatter.string(from: date) + (hasTime ? "" : ", time TBC")
+        let day = formatter.string(from: date)
+        return hasTime ? day : L("\(day), time TBC")
+    }
+
+    /// The stored rating is English ("Strong", "Mixed", "Thin"); this is the word to show.
+    static func confidenceLabel(_ value: String) -> String {
+        switch value {
+        case "Strong": return L("Strong")
+        case "Mixed": return L("Mixed")
+        default: return L("Thin")
+        }
     }
 
     static func confidenceColour(_ value: String) -> Color {

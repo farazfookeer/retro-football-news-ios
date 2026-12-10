@@ -12,7 +12,7 @@ struct DesignGallery: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     item("TitleStrip and TopBar") {
-                        TitleStrip(title: "Manager 00/01 - News Inbox", dateText: "Thu 10 Dec 2026", primaryHex: "C8102E")
+                        TitleStrip(title: "Manager 26/27 - News Inbox", dateText: "Thu 10 Dec 2026", primaryHex: "C8102E")
                         TopBar(canGoBack: true, canGoForward: false, back: {}, forward: {}, quickAction: {}) {
                             BevelButton(title: "Club: Liverpool ▾", expands: true) {}
                         }
@@ -83,10 +83,10 @@ struct DesignGallery: View {
                         ProcessingBox(step: "Reading the papers", progress: 0.6)
                     }
                     item("MessageBox") {
-                        MessageBox(model: MessageBoxModel(title: "Manager 00/01", text: "You can monitor up to 5 clubs. Untick one before adding another.", buttons: [MessageBoxButton(title: "OK"), MessageBoxButton(title: "Cancel")]), dismiss: {})
+                        MessageBox(model: MessageBoxModel(title: "Manager 26/27", text: "You can monitor up to 5 clubs. Untick one before adding another.", buttons: [MessageBoxButton(title: "OK"), MessageBoxButton(title: "Cancel")]), dismiss: {})
                     }
                     item("Panel") {
-                        Panel { Text("Liverpool have 3 new messages.").font(CMFont.body).foregroundStyle(CM.ink) }
+                        Panel { Text(verbatim: "Liverpool have 3 new messages.").font(CMFont.body).foregroundStyle(CM.ink) }
                     }
                     item("StatusBar and OfflineBar") {
                         OfflineBar()
@@ -114,7 +114,7 @@ struct DesignGallery: View {
 private struct PopupGallerySample: View {
     var body: some View {
         VStack(spacing: 0) {
-            Text("Favourites 3 of 5")
+            Text(verbatim: "Favourites 3 of 5")
                 .font(CMFont.smallBold)
                 .foregroundStyle(Color(hex: 0x333333))
                 .frame(maxWidth: .infinity, minHeight: 26, alignment: .leading)

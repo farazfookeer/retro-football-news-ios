@@ -66,17 +66,17 @@ struct TopBar<Switcher: View>: View {
     var canGoForward: Bool
     var back: () -> Void
     var forward: () -> Void
-    var quickTitle: String = "Options"
+    var quickTitle: String = L("Options")
     var quickAction: () -> Void
     @ViewBuilder var switcher: () -> Switcher
 
     var body: some View {
         HStack(spacing: 3) {
-            BevelButton(title: "Back", action: back)
+            BevelButton(title: L("Back"), action: back)
                 .disabled(!canGoBack)
-            BevelButton(title: "Fwd", action: forward)
+            BevelButton(title: L("Fwd"), action: forward)
                 .disabled(!canGoForward)
-                .accessibilityLabel("Forward")
+                .accessibilityLabel(L("Forward"))
             switcher()
             BevelButton(title: quickTitle, action: quickAction)
         }
@@ -136,7 +136,7 @@ struct ScanlineOverlay: View {
 /// Yellow bar shown when the last refresh could not reach the network.
 struct OfflineBar: View {
     var body: some View {
-        Text("Offline: showing last edition")
+        Text(L("Offline: showing last edition"))
             .font(CMFont.metaBold)
             .foregroundStyle(.black)
             .frame(maxWidth: .infinity, minHeight: 24)
@@ -146,7 +146,7 @@ struct OfflineBar: View {
 }
 
 #Preview("GameWindow") {
-    GameWindow(title: "Manager 00/01 - News Inbox", dateText: "Thu 10 Dec 2026", primaryHex: "C8102E") {
+    GameWindow(title: "Manager 26/27 - News Inbox", dateText: "Thu 10 Dec 2026", primaryHex: "C8102E") {
         TopBar(canGoBack: true, canGoForward: false, back: {}, forward: {}, quickAction: {}) {
             BevelButton(title: "Club: Liverpool ▾", expands: true) {}
         }

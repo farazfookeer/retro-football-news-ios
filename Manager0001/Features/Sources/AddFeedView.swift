@@ -15,46 +15,46 @@ struct AddFeedView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            SectionBar(title: "Add Feed", meta: "RSS 2.0 or Atom")
+            SectionBar(title: L("Add Feed"), meta: L("RSS 2.0 or Atom"))
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
-                    label("Feed address")
+                    label(L("Feed address"))
                     SunkenField(placeholder: "https://example.com/feed.xml", text: $url, keyboard: .URL)
-                    label("Name shown as the source")
-                    SunkenField(placeholder: "My feed", text: $name, autocapitalise: true)
-                    label("What is it about?")
+                    label(L("Name shown as the source"))
+                    SunkenField(placeholder: L("My feed"), text: $name, autocapitalise: true)
+                    label(L("What is it about?"))
                     HStack(spacing: 3) {
-                        BevelButton(title: "A club", selected: scope == "team", expands: true) { scope = "team" }
-                        BevelButton(title: "A league", selected: scope == "league", expands: true) { scope = "league" }
-                        BevelButton(title: "Gossip", selected: scope == "gossip", expands: true) { scope = "gossip" }
+                        BevelButton(title: L("A club"), selected: scope == "team", expands: true) { scope = "team" }
+                        BevelButton(title: L("A league"), selected: scope == "league", expands: true) { scope = "league" }
+                        BevelButton(title: L("Gossip"), selected: scope == "gossip", expands: true) { scope = "gossip" }
                     }
                     if scope == "team" {
                         PopupMenuButton(
-                            label: teamSlug.map { app.displayName($0) } ?? "Choose club",
+                            label: teamSlug.map { app.displayName($0) } ?? L("Choose club"),
                             items: app.followed.map { PopupItem(id: $0.slug, title: $0.displayName(classic: settings.classicNames), isSelected: teamSlug == $0.slug, swatchHex: $0.primaryHex) },
                             expands: true
                         ) { teamSlug = $0 }
                     }
                     if scope == "league" {
                         PopupMenuButton(
-                            label: leagueCode.map { LeagueInfo.name(for: $0) } ?? "Choose league",
+                            label: leagueCode.map { LeagueInfo.name(for: $0) } ?? L("Choose league"),
                             items: LeagueInfo.all.map { PopupItem(id: $0.code, title: $0.name, isSelected: leagueCode == $0.code) },
                             expands: true
                         ) { leagueCode = $0 }
                     }
-                    label("Language")
+                    label(L("Language"))
                     HStack(spacing: 3) {
                         ForEach(["en", "es", "it", "de", "fr"], id: \.self) { code in
                             BevelButton(title: code.uppercased(), selected: language == code, expands: true) { language = code }
                         }
                     }
-                    Text("Only the headline, the feed's own short description, the source, the date and the link are kept. Check the publisher allows its feed to be used this way.")
+                    Text(L("Only the headline, the feed's own short description, the source, the date and the link are kept. Check the publisher allows its feed to be used this way."))
                         .font(CMFont.small)
                         .foregroundStyle(CM.dim)
                         .fixedSize(horizontal: false, vertical: true)
                     HStack(spacing: 6) {
-                        BevelButton(title: checking ? "Checking..." : "Add feed", tint: .green) { add() }
-                        BevelButton(title: "Cancel") { app.back() }
+                        BevelButton(title: checking ? L("Checking...") : L("Add feed"), tint: .green) { add() }
+                        BevelButton(title: L("Cancel")) { app.back() }
                     }
                 }
                 .padding(10)
@@ -70,11 +70,11 @@ struct AddFeedView: View {
     private func add() {
         guard !checking else { return }
         if scope == "team", teamSlug == nil {
-            overlays.alert(title: "Add Feed", text: "Choose the club this feed is about.")
+            overlays.alert(title: L("Add Feed"), text: L("Choose the club this feed is about."))
             return
         }
         if scope == "league", leagueCode == nil {
-            overlays.alert(title: "Add Feed", text: "Choose the league this feed is about.")
+            overlays.alert(title: L("Add Feed"), text: L("Choose the league this feed is about."))
             return
         }
         checking = true
@@ -85,7 +85,7 @@ struct AddFeedView: View {
             )
             checking = false
             if let problem {
-                overlays.alert(title: "Add Feed", text: problem)
+                overlays.alert(title: L("Add Feed"), text: problem)
             } else {
                 app.back()
             }

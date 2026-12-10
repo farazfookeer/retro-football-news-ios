@@ -12,7 +12,7 @@ struct ScoutReportPanel: View {
         let digest = app.latestDigest(kind: DigestKind.scout, teamSlug: teamSlug)
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Text("AI Scout Report")
+                Text(L("AI Scout Report"))
                     .font(CMFont.section)
                     .foregroundStyle(CM.ai)
                 if let digest, !digest.provider.isEmpty {
@@ -22,7 +22,7 @@ struct ScoutReportPanel: View {
                 }
                 Spacer(minLength: 0)
                 if app.aiBadgeLabel != nil {
-                    BevelButton(title: "Ask the scout") { app.refresh(trigger: .askScout) }
+                    BevelButton(title: L("Ask the scout")) { app.refresh(trigger: .askScout) }
                 }
             }
             if app.aiBadgeLabel == nil {
@@ -40,7 +40,8 @@ struct ScoutReportPanel: View {
                         itemView(item)
                     }
                 }
-                Text("Written \(Wording.ago(digest.created)).")
+                let ago = Wording.ago(digest.created)
+                Text(L("Written \(ago)."))
                     .font(CMFont.small)
                     .foregroundStyle(CM.dim)
             } else if let problem = settings.lastAIError {
@@ -49,7 +50,7 @@ struct ScoutReportPanel: View {
                     .foregroundStyle(CM.select)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
-                Text("No report yet. Tap Ask the scout.")
+                Text(L("No report yet. Tap Ask the scout."))
                     .font(CMFont.meta)
                     .foregroundStyle(CM.ink)
             }
@@ -85,10 +86,10 @@ struct ScoutReportPanel: View {
                         ClickSound.play()
                         app.open(link)
                     } label: {
-                        Text(app.item(link: link)?.source ?? "Source")
+                        Text(app.item(link: link)?.source ?? L("Source"))
                     }
                     .buttonStyle(BevelButtonStyle(minHeight: 30, horizontalPadding: 8, font: CMFont.smallBold))
-                    .accessibilityHint("Opens the source article")
+                    .accessibilityHint(L("Opens the source article"))
                 }
             }
         }

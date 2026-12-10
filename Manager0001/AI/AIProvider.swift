@@ -5,21 +5,21 @@ enum AIProviderKind: String, CaseIterable, Codable {
 
     var displayName: String {
         switch self {
-        case .appleOnDevice: return "on-device"
+        case .appleOnDevice: return L("on-device")
         case .anthropic: return "Anthropic"
         case .openai: return "OpenAI"
         case .gemini: return "Gemini"
-        case .openAICompatible: return "Custom"
+        case .openAICompatible: return L("Custom")
         }
     }
 
     var settingsName: String {
         switch self {
-        case .appleOnDevice: return "Apple on-device"
+        case .appleOnDevice: return L("Apple on-device")
         case .anthropic: return "Anthropic (Claude)"
         case .openai: return "OpenAI"
         case .gemini: return "Google Gemini"
-        case .openAICompatible: return "OpenAI-compatible endpoint"
+        case .openAICompatible: return L("OpenAI-compatible endpoint")
         }
     }
 
@@ -63,23 +63,23 @@ enum AIError: Error, Equatable {
         case .noProvider:
             return Prompts.noAIMessage
         case .keyRejected(let provider):
-            return "Your key was rejected by \(provider)."
+            return L("Your key was rejected by \(provider).")
         case .rateLimited(let provider):
-            return "\(provider) says you have sent too many requests. Try again later."
+            return L("\(provider) says you have sent too many requests. Try again later.")
         case .providerBusy(let provider):
-            return "\(provider) is busy or having problems. Try again later."
+            return L("\(provider) is busy or having problems. Try again later.")
         case .billing(let provider):
-            return "\(provider) reports a billing problem with your account."
+            return L("\(provider) reports a billing problem with your account.")
         case .network:
-            return "The AI provider could not be reached. Check your connection."
+            return L("The AI provider could not be reached. Check your connection.")
         case .badResponse(let detail):
-            return detail.isEmpty ? "The AI provider sent an answer the app could not read." : detail
+            return detail.isEmpty ? L("The AI provider sent an answer the app could not read.") : detail
         case .refused:
-            return "The AI declined to write this."
+            return L("The AI declined to write this.")
         case .capReached(let cap):
-            return "Daily limit of \(cap) cloud AI calls reached. It resets tomorrow, or change it in Settings."
+            return L("Daily limit of \(cap) cloud AI calls reached. It resets tomorrow, or change it in Settings.")
         case .validationFailed:
-            return "The scout found nothing solid today."
+            return L("The scout found nothing solid today.")
         case .unavailable(let message):
             return message
         case .notConfigured(let detail):
@@ -131,6 +131,10 @@ enum CloudHTTP {
         return object
     }
 
+    static func emptyAnswer(_ provider: String) -> String {
+        L("\(provider) sent an empty answer. Try again.")
+    }
+
     /// Maps HTTP failures to plain-words errors. The key itself is never included in a message.
     static func error(status: Int, body: [String: Any]?, provider: String) -> AIError {
         let detail = body?["error"] as? [String: Any]
@@ -144,7 +148,7 @@ enum CloudHTTP {
         if status == 402 || type == "billing_error" || code == "insufficient_quota" { return .billing(provider) }
         if status == 429 { return .rateLimited(provider) }
         if status >= 500 { return .providerBusy(provider) }
-        if status == 404 { return .badResponse("\(provider) did not recognise the model name. Check it in Settings.") }
-        return .badResponse("\(provider) rejected the request (\(status)). Check the model name in Settings.")
+        if status == 404 { return .badResponse(L("\(provider) did not recognise the model name. Check it in Settings.")) }
+        return .badResponse(L("\(provider) rejected the request (\(status)). Check the model name in Settings."))
     }
 }

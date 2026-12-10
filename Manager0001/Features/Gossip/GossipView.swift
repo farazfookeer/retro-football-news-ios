@@ -22,10 +22,10 @@ struct GossipView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            SectionBar(title: "Transfer Gossip", meta: app.editionMeta)
+            SectionBar(title: L("Transfer Gossip"), meta: app.editionMeta)
             HStack(spacing: 6) {
                 NewsFilterButton(filter: $filter)
-                Text("Rumours, not confirmed news.")
+                Text(L("Rumours, not confirmed news."))
                     .font(CMFont.meta)
                     .foregroundStyle(CM.select)
                     .lineLimit(2)
@@ -34,7 +34,7 @@ struct GossipView: View {
             }
             .padding(3)
             .background(CM.deep)
-            MessageList(items: items, emptyText: "No rumours for these clubs in this edition.") {
+            MessageList(items: items, emptyText: L("No rumours for these clubs in this edition.")) {
                 ScoutReportPanel(teamSlug: scoutTeam)
             }
         }

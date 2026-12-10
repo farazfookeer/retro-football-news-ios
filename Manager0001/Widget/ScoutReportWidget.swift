@@ -20,17 +20,17 @@ struct ScoutReportWidgetView: View {
 
     var body: some View {
         let snapshot = entry.snapshot
-        WidgetFrame(title: snapshot.scoutIsAI ? "AI Scout Report" : "Transfer Gossip", snapshot: snapshot) {
+        WidgetFrame(title: snapshot.scoutIsAI ? L("AI Scout Report") : L("Transfer Gossip"), snapshot: snapshot) {
             VStack(alignment: .leading, spacing: 6) {
                 if snapshot.scoutLines.isEmpty {
-                    Text("No rumours in this edition.")
+                    Text(L("No rumours in this edition."))
                         .font(.custom("Verdana", size: 12))
                         .foregroundStyle(CM.ink)
                 }
                 ForEach(Array(snapshot.scoutLines.prefix(2).enumerated()), id: \.offset) { _, line in
                     HStack(alignment: .top, spacing: 6) {
                         if let confidence = line.confidence {
-                            Text(confidence)
+                            Text(WidgetText.confidenceLabel(confidence))
                                 .font(.custom("Verdana-Bold", size: 9))
                                 .foregroundStyle(.black)
                                 .padding(.horizontal, 4)
@@ -48,13 +48,13 @@ struct ScoutReportWidgetView: View {
                 Spacer(minLength: 0)
                 HStack(spacing: 6) {
                     if snapshot.scoutIsAI {
-                        Text("AI · \(snapshot.aiProviderLabel ?? "scout")")
+                        Text(verbatim: "AI · " + (snapshot.aiProviderLabel ?? L("scout")))
                             .font(.custom("Verdana-Bold", size: 9))
                             .foregroundStyle(.black)
                             .padding(.horizontal, 4)
                             .background(CM.ai)
                     }
-                    Text("Rumours, not confirmed news.")
+                    Text(L("Rumours, not confirmed news."))
                         .font(.custom("Verdana", size: 9))
                         .foregroundStyle(CM.dim)
                         .lineLimit(1)

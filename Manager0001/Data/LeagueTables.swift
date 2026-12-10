@@ -30,7 +30,8 @@ enum LeagueTables {
     static func positionText(slug: String, leagueCode: String, tables: [String: [TableRow]]) -> String {
         let league = LeagueInfo.name(for: leagueCode)
         guard let position = position(of: slug, leagueCode: leagueCode, tables: tables) else { return league }
-        return "\(Wording.ordinal(position)) in \(league)"
+        let place = Wording.ordinal(position)
+        return L("\(place) in \(league)")
     }
 
     /// The next fixture for a club: the earliest unplayed match from now on.

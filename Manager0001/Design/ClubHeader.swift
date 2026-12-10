@@ -52,14 +52,14 @@ struct ClubHeader: View {
 /// Small tag for clubs that were not in the 2001/02 game database.
 struct NewTag: View {
     var body: some View {
-        Text("NEW")
+        Text(L("NEW"))
             .font(.custom("Verdana-Bold", fixedSize: 9))
             .foregroundStyle(.black)
             .padding(.horizontal, 3)
             .padding(.vertical, 1)
             .background(CM.select)
             .overlay(Rectangle().stroke(Color.black, lineWidth: 1))
-            .accessibilityLabel("New club, not in the classic database")
+            .accessibilityLabel(L("New club, not in the classic database"))
     }
 }
 

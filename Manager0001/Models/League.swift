@@ -27,11 +27,11 @@ struct LeagueInfo: Identifiable, Hashable {
     var id: String { code }
 
     static let all: [LeagueInfo] = [
-        LeagueInfo(code: "ENG", name: "Premier League", country: "England", language: "en", googleRegion: "GB", fileCode: "en.1", timeZoneID: "Europe/London", cupCompetitions: [.faCup, .eflCup]),
-        LeagueInfo(code: "ESP", name: "La Liga", country: "Spain", language: "es", googleRegion: "ES", fileCode: "es.1", timeZoneID: "Europe/Madrid", cupCompetitions: [.copaDelRey]),
-        LeagueInfo(code: "ITA", name: "Serie A", country: "Italy", language: "it", googleRegion: "IT", fileCode: "it.1", timeZoneID: "Europe/Rome", cupCompetitions: [.coppaItalia]),
-        LeagueInfo(code: "GER", name: "Bundesliga", country: "Germany", language: "de", googleRegion: "DE", fileCode: "de.1", timeZoneID: "Europe/Berlin", cupCompetitions: [.dfbPokal]),
-        LeagueInfo(code: "FRA", name: "Ligue 1", country: "France", language: "fr", googleRegion: "FR", fileCode: "fr.1", timeZoneID: "Europe/Paris", cupCompetitions: [.coupeDeFrance])
+        LeagueInfo(code: "ENG", name: "Premier League", country: L("England"), language: "en", googleRegion: "GB", fileCode: "en.1", timeZoneID: "Europe/London", cupCompetitions: [.faCup, .eflCup]),
+        LeagueInfo(code: "ESP", name: "La Liga", country: L("Spain"), language: "es", googleRegion: "ES", fileCode: "es.1", timeZoneID: "Europe/Madrid", cupCompetitions: [.copaDelRey]),
+        LeagueInfo(code: "ITA", name: "Serie A", country: L("Italy"), language: "it", googleRegion: "IT", fileCode: "it.1", timeZoneID: "Europe/Rome", cupCompetitions: [.coppaItalia]),
+        LeagueInfo(code: "GER", name: "Bundesliga", country: L("Germany"), language: "de", googleRegion: "DE", fileCode: "de.1", timeZoneID: "Europe/Berlin", cupCompetitions: [.dfbPokal]),
+        LeagueInfo(code: "FRA", name: "Ligue 1", country: L("France"), language: "fr", googleRegion: "FR", fileCode: "fr.1", timeZoneID: "Europe/Paris", cupCompetitions: [.coupeDeFrance])
     ]
 
     static func find(_ code: String?) -> LeagueInfo? {
@@ -56,7 +56,18 @@ enum Competition: String, CaseIterable, Codable {
     case coupeDeFrance = "COUPE_DE_FRANCE"
     case other = "OTHER"
 
+    /// Name in the language the app is shown in. Cup names are proper nouns and stay as they are.
     var displayName: String {
+        switch self {
+        case .league: return L("League")
+        case .championsLeague: return L("Champions League")
+        case .other: return L("Other")
+        default: return englishName
+        }
+    }
+
+    /// Fixed English name, used where a value is stored rather than shown.
+    var englishName: String {
         switch self {
         case .league: return "League"
         case .championsLeague: return "Champions League"

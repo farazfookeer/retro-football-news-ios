@@ -11,7 +11,10 @@ struct ClubSeasonSheet: View {
     var body: some View {
         let team = app.team(row.teamSlug)
         let name = app.displayName(row.teamSlug, fallback: row.teamName)
-        let league = leagueCode == LeagueTables.championsLeagueKey ? "Champions League league phase" : LeagueInfo.name(for: leagueCode)
+        let league = leagueCode == LeagueTables.championsLeagueKey ? L("Champions League league phase") : LeagueInfo.name(for: leagueCode)
+        let ordinal = Wording.ordinal(row.position)
+        let signedAdjustment = row.adjustment > 0 ? "+\(row.adjustment)" : "\(row.adjustment)"
+        let adjustmentReason = row.adjustmentReason ?? ""
         let recent = app.matches
             .filter { $0.involves(row.teamSlug) && $0.isPlayed && (leagueCode == LeagueTables.championsLeagueKey ? $0.competition == Competition.championsLeague.rawValue : $0.competition == Competition.league.rawValue) }
             .sorted { $0.date > $1.date }
@@ -21,29 +24,29 @@ struct ClubSeasonSheet: View {
                 if let team {
                     ClubHeader(
                         name: name, code: team.code, founded: team.founded, primaryHex: team.primaryHex,
-                        secondaryHex: team.secondaryHex, managerLine: "\(Wording.ordinal(row.position)) in \(league)",
+                        secondaryHex: team.secondaryHex, managerLine: L("\(ordinal) in \(league)"),
                         isNew: app.names.isNew(team.slug), compact: true
                     )
                 } else {
-                    Text("\(name): \(Wording.ordinal(row.position)) in \(league)")
+                    Text(L("\(name): \(ordinal) in \(league)"))
                         .font(CMFont.bodyBold)
                         .foregroundStyle(CM.ink)
                 }
                 HStack(spacing: 12) {
-                    stat("Played", "\(row.played)")
-                    stat("Won", "\(row.won)", CM.good)
-                    stat("Drawn", "\(row.drawn)")
-                    stat("Lost", "\(row.lost)", CM.bad)
-                    stat("Points", "\(row.points)", CM.select)
+                    stat(L("Played"), "\(row.played)")
+                    stat(L("Won"), "\(row.won)", CM.good)
+                    stat(L("Drawn"), "\(row.drawn)")
+                    stat(L("Lost"), "\(row.lost)", CM.bad)
+                    stat(L("Points"), "\(row.points)", CM.select)
                 }
                 HStack(spacing: 12) {
-                    stat("For", "\(row.goalsFor)")
-                    stat("Against", "\(row.goalsAgainst)")
-                    stat("Goal diff", row.goalDifference > 0 ? "+\(row.goalDifference)" : "\(row.goalDifference)", row.goalDifference > 0 ? CM.good : (row.goalDifference < 0 ? CM.bad : CM.ink))
+                    stat(L("For"), "\(row.goalsFor)")
+                    stat(L("Against"), "\(row.goalsAgainst)")
+                    stat(L("Goal diff"), row.goalDifference > 0 ? "+\(row.goalDifference)" : "\(row.goalDifference)", row.goalDifference > 0 ? CM.good : (row.goalDifference < 0 ? CM.bad : CM.ink))
                 }
-                FormStrip(name: "Form, newest first", swatchHex: team?.primaryHex ?? "1D2F78", form: row.form)
+                FormStrip(name: L("Form, newest first"), swatchHex: team?.primaryHex ?? "1D2F78", form: row.form)
                 if row.adjustment != 0 {
-                    Text("Points adjustment: \(row.adjustment > 0 ? "+" : "")\(row.adjustment). \(row.adjustmentReason ?? "")")
+                    Text(L("Points adjustment: \(signedAdjustment). \(adjustmentReason)"))
                         .font(CMFont.meta)
                         .foregroundStyle(CM.select)
                 }
