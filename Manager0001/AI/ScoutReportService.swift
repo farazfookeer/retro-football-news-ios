@@ -99,8 +99,8 @@ enum ScoutValidator {
     /// The app never shows em-dashes, whatever the model wrote.
     static func tidy(_ text: String) -> String {
         text
-            .replacingOccurrences(of: " — ", with: ", ")
-            .replacingOccurrences(of: "—", with: ", ")
+            .replacingOccurrences(of: " \u{2014} ", with: ", ")
+            .replacingOccurrences(of: "\u{2014}", with: ", ")
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }
