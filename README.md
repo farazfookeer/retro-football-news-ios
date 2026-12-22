@@ -1,6 +1,12 @@
-# Manager (working title)
+# Manager 26/27: a retro football news app for iOS, in SwiftUI
 
-A native iOS app (SwiftUI, iOS 17 and later) that shows football news, transfer gossip, fixtures, results and league tables for up to five followed clubs from Europe's top five leagues, styled as a from-scratch homage to a 2000-era PC football management game.
+A native iOS app (SwiftUI, iOS 17 and later) that shows football (soccer) news, transfer gossip, fixtures, results and league tables for up to five followed clubs from Europe's top five leagues, styled as a from-scratch homage to a 2000-era PC football management game.
+
+- **Leagues:** Premier League, La Liga, Serie A, Bundesliga and Ligue 1, plus the Champions League.
+- **News:** headlines and transfer rumours from RSS and Atom feeds, sorted into a per-club inbox. Only headlines and links are kept, never article text.
+- **Matches:** fixtures, results and league tables from free JSON feeds, with no account or API key.
+- **Extras:** a Home Screen widget, background refresh, an optional AI scout report (on-device, or your own key for a cloud provider), and an interface in English, Spanish, Italian, German and French.
+- **Built with:** SwiftUI, SwiftData, WidgetKit, Swift Testing and XcodeGen. No third-party packages.
 
 The working title carries today's season: the app calls itself "Manager 26/27" during 2026/27 and moves on by itself each July. The home screen name and the icon are fixed at build time, so each summer update `CFBundleDisplayName` in `project.yml` and re-run the icon script. The code and folder names keep the original project name, `Manager0001`. The specification is `docs/Manager-0001-iOS-Build-Brief.md`.
 
