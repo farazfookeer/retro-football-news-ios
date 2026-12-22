@@ -4,11 +4,23 @@ A native iOS app (SwiftUI, iOS 17 and later) that shows football news, transfer 
 
 The working title carries today's season: the app calls itself "Manager 26/27" during 2026/27 and moves on by itself each July. The home screen name and the icon are fixed at build time, so each summer update `CFBundleDisplayName` in `project.yml` and re-run the icon script. The code and folder names keep the original project name, `Manager0001`. The specification is `docs/Manager-0001-iOS-Build-Brief.md`.
 
+## Screenshots
+
+Taken in the iOS Simulator with the app's built-in sample data, so every headline and score shown is invented.
+
+| News inbox | Fixtures | Results | League tables |
+|---|---|---|---|
+| <img src="docs/screenshots/iphone-inbox.png" width="200" alt="News inbox for Liverpool with rumour tags"> | <img src="docs/screenshots/iphone-fixtures.png" width="200" alt="Fixtures list with league, cup and Champions League matches"> | <img src="docs/screenshots/iphone-results.png" width="200" alt="Results list with win, draw and loss chips"> | <img src="docs/screenshots/iphone-tables.png" width="200" alt="Premier League table with the followed club highlighted"> |
+
+| Choosing clubs | In Spanish | iPad, two panes |
+|---|---|---|
+| <img src="docs/screenshots/iphone-onboarding.png" width="200" alt="First-run screen for choosing a league"> | <img src="docs/screenshots/iphone-fixtures-es.png" width="200" alt="Fixtures screen with the interface in Spanish"> | <img src="docs/screenshots/ipad-two-pane-inbox.png" width="420" alt="iPad layout with the message list on the left and the reader on the right"> |
+
 ## Status
 
 Shelved on 22 December 2026. The app builds, its 144 unit tests pass, and it runs in the iOS Simulator with live data. It has never been run on a physical iPhone, and it is not on TestFlight or the App Store.
 
-This is a personal project. The feeds it reads are free for personal use only, so check each source's terms before using the app for anything else. No licence has been chosen for the code yet.
+This is a personal project. The feeds it reads are free for personal use only, so check each source's terms before using the app for anything else. The code is under the MIT licence (see `LICENSE`); that covers the code only, not the news and match data the app reads.
 
 What a public release would still need:
 
