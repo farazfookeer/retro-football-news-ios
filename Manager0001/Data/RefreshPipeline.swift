@@ -51,11 +51,11 @@ final class RefreshPipeline {
     static let resultNewsWindow: TimeInterval = 4 * 86_400
 
     /// True when the feed looks out of date: several matches from the last ten days that should have
-    /// finished (kick-off more than two days ago) still have no score. A few postponed matches do
-    /// not trip it.
+    /// finished (kick-off more than a day ago) still have no score. A few postponed matches do not
+    /// trip it. On 2026-12-22 the feed was seen a day and a half behind after a full weekend.
     nonisolated static func feedIsBehind(_ records: [MatchRecord], now: Date) -> Bool {
         let from = now.addingTimeInterval(-10 * 86_400)
-        let to = now.addingTimeInterval(-2 * 86_400)
+        let to = now.addingTimeInterval(-86_400)
         return records.filter { !$0.isPlayed && $0.date > from && $0.date < to }.count >= 5
     }
 

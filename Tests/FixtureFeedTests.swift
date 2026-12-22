@@ -193,8 +193,10 @@ import Testing
         #expect(!RefreshPipeline.feedIsBehind((0..<2).map { unplayed($0, daysAgo: 4) }, now: now))
         // A whole weekend without scores is not.
         #expect(RefreshPipeline.feedIsBehind((0..<8).map { unplayed($0, daysAgo: 4) }, now: now))
-        // Yesterday's matches and long-postponed ones do not count.
-        #expect(!RefreshPipeline.feedIsBehind((0..<8).map { unplayed($0, daysAgo: 1) }, now: now))
+        // A day and a half without scores counts too.
+        #expect(RefreshPipeline.feedIsBehind((0..<8).map { unplayed($0, daysAgo: 1.5) }, now: now))
+        // Last night's matches and long-postponed ones do not count.
+        #expect(!RefreshPipeline.feedIsBehind((0..<8).map { unplayed($0, daysAgo: 0.5) }, now: now))
         #expect(!RefreshPipeline.feedIsBehind((0..<8).map { unplayed($0, daysAgo: 30) }, now: now))
     }
 }
