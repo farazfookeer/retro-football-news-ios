@@ -4,6 +4,20 @@ A native iOS app (SwiftUI, iOS 17 and later) that shows football news, transfer 
 
 The working title carries today's season: the app calls itself "Manager 26/27" during 2026/27 and moves on by itself each July. The home screen name and the icon are fixed at build time, so each summer update `CFBundleDisplayName` in `project.yml` and re-run the icon script. The code and folder names keep the original project name, `Manager0001`. The specification is `docs/Manager-0001-iOS-Build-Brief.md`.
 
+## Status
+
+Shelved on 22 December 2026. The app builds, its 144 unit tests pass, and it runs in the iOS Simulator with live data. It has never been run on a physical iPhone, and it is not on TestFlight or the App Store.
+
+This is a personal project. The feeds it reads are free for personal use only, so check each source's terms before using the app for anything else. No licence has been chosen for the code yet.
+
+What a public release would still need:
+
+- **News.** The Google News and BBC feeds the app relies on allow personal, non-commercial use only. A release needs a paid headline service (roughly 19 to 49 US dollars a month) or permission from individual publishers.
+- **Match data.** fixturedownload.com is personal use only. [football-data.org](https://www.football-data.org) allows use in a published app with a credit line and covers the five leagues and the Champions League on its free tier, but it needs a key, and a key needs a small relay server because it cannot ship inside the app. Domestic cups have no free source.
+- **Testing on a device.** The on-device AI has not been run end to end (the simulator has no model), and nothing has been tried on iOS 17.
+- **Translations.** Spanish, Italian, German and French are machine-made and unchecked by native speakers.
+- **Release settings.** Real bundle IDs in place of `com.example`, a privacy manifest and a privacy policy page.
+
 ## Build and run
 
 Requirements: Xcode 16 or later (built and tested with Xcode 27.1) and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
